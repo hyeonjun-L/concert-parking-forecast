@@ -1,0 +1,31 @@
+# 원본 자료: 용량이 크고 서비스키로 다시 받을 수 있음
+raw/
+
+# 키·환경 설정
+.env
+.env.*
+!.env.example
+
+# 실행 중에 생기는 파일
+*.tmp
+*.log
+*.pid
+
+# OS·도구
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+dist/
+
+# 기관 누리집 페이지 원문 사본 (숫자는 realtime/kspo_forecast.csv에 따로 저장)
+realtime/forecast_html/
+
+# KOPIS 원본 응답 (fetch-kopis.mjs로 다시 받을 수 있음. 정리본 kopis/olympicpark_daily.csv는 올림)
+kopis/*.xml
+kopis/daily/
+
+# 분석에 쓰지 않는 원본 응답 (inout_p1.json은 raw/inout_p0001.json과 같은 파일)
+inout_p1.json
+perf.json
+rent.json

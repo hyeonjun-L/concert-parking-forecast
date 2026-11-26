@@ -1,0 +1,4492 @@
+{
+ "title": "올림픽공원 본 주차장(동2·남2·북2문) 문별 흐름, 2025년 입출차 기록",
+ "created_at_kst": "2026-11-26T15:35:05+09:00",
+ "method": [
+  "공연일: 연계 데이터에 19시 이후까지 공연이 있고 퇴장 물결(환산) 300대 이상인 2025년 날",
+  "퇴장 물결: 퇴장이 가장 가파른 60분의 시작(퇴장 시작) 10분 전부터 120분 뒤까지 나간 본 주차장 차 중 30분 이상 머문 차",
+  "비중은 날마다 구한 뒤 평균(월별 표본 비율과 무관). 대수는 받은 비율로 환산",
+  "평소: 공연이 없는 날 18~23시에 나간 차(출구), 하루 동안 들어온 차(입구)",
+  "입출차 자료 135/242쪽 기준(예보 v1·v2와 같은 자료)"
+ ],
+ "days": 107,
+ "exit_share_event": {
+  "동2": 0.432,
+  "남2": 0.232,
+  "북2": 0.336
+ },
+ "exit_share_normal_evening": {
+  "동2": 0.427,
+  "남2": 0.149,
+  "북2": 0.424
+ },
+ "entry_share_event": {
+  "동2": 0.359,
+  "남2": 0.22,
+  "북2": 0.421
+ },
+ "entry_share_normal": {
+  "동2": 0.348,
+  "남2": 0.212,
+  "북2": 0.44
+ },
+ "same_gate_share": {
+  "event": 0.55,
+  "normal_evening": 0.689
+ },
+ "od_event": {
+  "rows": "입구",
+  "cols": "출구",
+  "gates": [
+   "동2",
+   "남2",
+   "북2"
+  ],
+  "matrix": [
+   [
+    0.233,
+    0.055,
+    0.071
+   ],
+   [
+    0.09,
+    0.091,
+    0.039
+   ],
+   [
+    0.109,
+    0.086,
+    0.226
+   ]
+  ]
+ },
+ "od_normal_evening": {
+  "rows": "입구",
+  "cols": "출구",
+  "gates": [
+   "동2",
+   "남2",
+   "북2"
+  ],
+  "matrix": [
+   [
+    0.256,
+    0.019,
+    0.052
+   ],
+   [
+    0.092,
+    0.092,
+    0.031
+   ],
+   [
+    0.078,
+    0.038,
+    0.341
+   ]
+  ]
+ },
+ "exit_share_vs_wave": {
+  "note": "출구 비중 = a + b × 퇴장 물결 대수(공연일 직선 맞춤)",
+  "동2": {
+   "a": 0.5779,
+   "b_per_1000": -0.1331,
+   "corr": -0.74
+  },
+  "남2": {
+   "a": 0.0651,
+   "b_per_1000": 0.1518,
+   "corr": 0.8
+  },
+  "북2": {
+   "a": 0.3571,
+   "b_per_1000": -0.0188,
+   "corr": -0.17
+  }
+ },
+ "clear_min_median": {
+  "동2": {
+   "half": 33,
+   "p90": 81,
+   "half_wave1500+": 36,
+   "p90_wave1500+": 72
+  },
+  "남2": {
+   "half": 26,
+   "p90": 56,
+   "half_wave1500+": 28,
+   "p90_wave1500+": 55
+  },
+  "북2": {
+   "half": 29,
+   "p90": 68,
+   "half_wave1500+": 31,
+   "p90_wave1500+": 63
+  }
+ },
+ "peak10_complete_days": {
+  "동2": {
+   "2025-10-03": 66,
+   "2025-10-04": 60,
+   "2025-10-05": 65,
+   "2025-12-05": 80,
+   "2025-12-06": 93,
+   "2025-12-07": 89
+  },
+  "남2": {
+   "2025-10-03": 45,
+   "2025-10-04": 16,
+   "2025-10-05": 68,
+   "2025-12-05": 122,
+   "2025-12-06": 123,
+   "2025-12-07": 112
+  },
+  "북2": {
+   "2025-10-03": 69,
+   "2025-10-04": 59,
+   "2025-10-05": 68,
+   "2025-12-05": 70,
+   "2025-12-06": 93,
+   "2025-12-07": 75
+  }
+ },
+ "per_day": [
+  {
+   "date": "2025-01-01",
+   "dow": "수",
+   "exit_start": "15:10",
+   "wave_cars": 459,
+   "sample": 269,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.572,
+    "남2": 0.186,
+    "북2": 0.242
+   },
+   "entry_share": {
+    "동2": 0.461,
+    "남2": 0.294,
+    "북2": 0.245
+   },
+   "clear_min": {
+    "동2": [
+     56,
+     102
+    ],
+    "남2": [
+     53,
+     104
+    ],
+    "북2": [
+     57,
+     110
+    ]
+   },
+   "peak10": {
+    "동2": 44,
+    "남2": 10,
+    "북2": 15
+   },
+   "events": [
+    "김희재 콘서트 HEERE WE GO"
+   ]
+  },
+  {
+   "date": "2025-01-04",
+   "dow": "토",
+   "exit_start": "15:00",
+   "wave_cars": 431,
+   "sample": 253,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.549,
+    "남2": 0.158,
+    "북2": 0.292
+   },
+   "entry_share": {
+    "동2": 0.447,
+    "남2": 0.233,
+    "북2": 0.32
+   },
+   "clear_min": {
+    "동2": [
+     62,
+     110
+    ],
+    "북2": [
+     60,
+     104
+    ]
+   },
+   "peak10": {
+    "동2": 36,
+    "남2": 14,
+    "북2": 17
+   },
+   "events": [
+    "김희재 콘서트 HEERE WE GO"
+   ]
+  },
+  {
+   "date": "2025-01-05",
+   "dow": "일",
+   "exit_start": "14:50",
+   "wave_cars": 346,
+   "sample": 203,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.453,
+    "남2": 0.192,
+    "북2": 0.355
+   },
+   "entry_share": {
+    "동2": 0.419,
+    "남2": 0.241,
+    "북2": 0.34
+   },
+   "clear_min": {
+    "동2": [
+     61,
+     95
+    ],
+    "북2": [
+     60,
+     112
+    ]
+   },
+   "peak10": {
+    "동2": 22,
+    "남2": 9,
+    "북2": 19
+   },
+   "events": [
+    "김희재 콘서트 HEERE WE GO"
+   ]
+  },
+  {
+   "date": "2025-01-10",
+   "dow": "금",
+   "exit_start": "22:10",
+   "wave_cars": 1376,
+   "sample": 807,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.343,
+    "남2": 0.284,
+    "북2": 0.373
+   },
+   "entry_share": {
+    "동2": 0.337,
+    "남2": 0.165,
+    "북2": 0.498
+   },
+   "clear_min": {
+    "동2": [
+     31,
+     57
+    ],
+    "남2": [
+     29,
+     49
+    ],
+    "북2": [
+     29,
+     53
+    ]
+   },
+   "peak10": {
+    "동2": 82,
+    "남2": 95,
+    "북2": 95
+   },
+   "events": [
+    "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)"
+   ]
+  },
+  {
+   "date": "2025-01-11",
+   "dow": "토",
+   "exit_start": "22:10",
+   "wave_cars": 1304,
+   "sample": 765,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.341,
+    "남2": 0.325,
+    "북2": 0.333
+   },
+   "entry_share": {
+    "동2": 0.362,
+    "남2": 0.226,
+    "북2": 0.412
+   },
+   "clear_min": {
+    "동2": [
+     32,
+     52
+    ],
+    "남2": [
+     25,
+     43
+    ],
+    "북2": [
+     31,
+     51
+    ]
+   },
+   "peak10": {
+    "동2": 94,
+    "남2": 126,
+    "북2": 94
+   },
+   "events": [
+    "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)"
+   ]
+  },
+  {
+   "date": "2025-01-12",
+   "dow": "일",
+   "exit_start": "22:30",
+   "wave_cars": 1330,
+   "sample": 780,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.321,
+    "남2": 0.306,
+    "북2": 0.373
+   },
+   "entry_share": {
+    "동2": 0.351,
+    "남2": 0.201,
+    "북2": 0.447
+   },
+   "clear_min": {
+    "동2": [
+     32,
+     77
+    ],
+    "남2": [
+     23,
+     42
+    ],
+    "북2": [
+     32,
+     57
+    ]
+   },
+   "peak10": {
+    "동2": 77,
+    "남2": 95,
+    "북2": 87
+   },
+   "events": [
+    "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)",
+    "벤슨 분 첫 단독 내한공연"
+   ]
+  },
+  {
+   "date": "2025-01-17",
+   "dow": "금",
+   "exit_start": "22:40",
+   "wave_cars": 556,
+   "sample": 326,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.586,
+    "남2": 0.135,
+    "북2": 0.279
+   },
+   "entry_share": {
+    "동2": 0.347,
+    "남2": 0.417,
+    "북2": 0.236
+   },
+   "clear_min": {
+    "동2": [
+     31,
+     62
+    ],
+    "북2": [
+     27,
+     36
+    ]
+   },
+   "peak10": {
+    "동2": 75,
+    "남2": 32,
+    "북2": 70
+   },
+   "events": [
+    "GFRIEND 10th Anniversary < Season of Mem",
+    "I.M WORLD TOUR 〈Off The Beat〉 FINAL IN S"
+   ]
+  },
+  {
+   "date": "2025-01-18",
+   "dow": "토",
+   "exit_start": "21:00",
+   "wave_cars": 1483,
+   "sample": 870,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.384,
+    "남2": 0.267,
+    "북2": 0.349
+   },
+   "entry_share": {
+    "동2": 0.295,
+    "남2": 0.251,
+    "북2": 0.454
+   },
+   "clear_min": {
+    "동2": [
+     33,
+     70
+    ],
+    "남2": [
+     29,
+     43
+    ],
+    "북2": [
+     28,
+     49
+    ]
+   },
+   "peak10": {
+    "동2": 90,
+    "남2": 116,
+    "북2": 97
+   },
+   "events": [
+    "GFRIEND 10th Anniversary < Season of Mem",
+    "I.M WORLD TOUR 〈Off The Beat〉 FINAL IN S",
+    "2025 DAVICHI CONCERT 〈A Stitch in Time〉"
+   ]
+  },
+  {
+   "date": "2025-01-19",
+   "dow": "일",
+   "exit_start": "20:00",
+   "wave_cars": 1701,
+   "sample": 998,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.361,
+    "남2": 0.309,
+    "북2": 0.331
+   },
+   "entry_share": {
+    "동2": 0.318,
+    "남2": 0.229,
+    "북2": 0.453
+   },
+   "clear_min": {
+    "동2": [
+     38,
+     71
+    ],
+    "남2": [
+     30,
+     54
+    ],
+    "북2": [
+     35,
+     61
+    ]
+   },
+   "peak10": {
+    "동2": 89,
+    "남2": 119,
+    "북2": 92
+   },
+   "events": [
+    "2025 DAVICHI CONCERT 〈A Stitch in Time〉",
+    "GFRIEND 10th Anniversary < Season of Mem",
+    "I.M WORLD TOUR 〈Off The Beat〉 FINAL IN S"
+   ]
+  },
+  {
+   "date": "2025-01-25",
+   "dow": "토",
+   "exit_start": "20:20",
+   "wave_cars": 1195,
+   "sample": 701,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.471,
+    "남2": 0.203,
+    "북2": 0.327
+   },
+   "entry_share": {
+    "동2": 0.34,
+    "남2": 0.248,
+    "북2": 0.412
+   },
+   "clear_min": {
+    "동2": [
+     36,
+     99
+    ],
+    "남2": [
+     20,
+     59
+    ],
+    "북2": [
+     30,
+     81
+    ]
+   },
+   "peak10": {
+    "동2": 82,
+    "남2": 58,
+    "북2": 87
+   },
+   "events": [
+    "2025 SUHO CONCERT 〈SU:HOMME〉 ENCORE",
+    "터치드(TOUCHED) 단독 콘서트 HIGHLIGHT Ⅲ",
+    "2025 BABYMONSTER 1st WORLD TOUR 〈HELLO M"
+   ]
+  },
+  {
+   "date": "2025-01-26",
+   "dow": "일",
+   "exit_start": "19:00",
+   "wave_cars": 1255,
+   "sample": 736,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.418,
+    "남2": 0.213,
+    "북2": 0.368
+   },
+   "entry_share": {
+    "동2": 0.342,
+    "남2": 0.235,
+    "북2": 0.423
+   },
+   "clear_min": {
+    "동2": [
+     38,
+     93
+    ],
+    "남2": [
+     26,
+     80
+    ],
+    "북2": [
+     32,
+     92
+    ]
+   },
+   "peak10": {
+    "동2": 66,
+    "남2": 63,
+    "북2": 68
+   },
+   "events": [
+    "2025 SUHO CONCERT 〈SU:HOMME〉 ENCORE",
+    "터치드(TOUCHED) 단독 콘서트 HIGHLIGHT Ⅲ",
+    "2025 BABYMONSTER 1st WORLD TOUR 〈HELLO M"
+   ]
+  },
+  {
+   "date": "2025-02-01",
+   "dow": "토",
+   "exit_start": "16:40",
+   "wave_cars": 914,
+   "sample": 833,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.409,
+    "남2": 0.238,
+    "북2": 0.353
+   },
+   "entry_share": {
+    "동2": 0.351,
+    "남2": 0.232,
+    "북2": 0.418
+   },
+   "clear_min": {
+    "동2": [
+     63,
+     102
+    ],
+    "남2": [
+     74,
+     98
+    ],
+    "북2": [
+     46,
+     96
+    ]
+   },
+   "peak10": {
+    "동2": 56,
+    "남2": 43,
+    "북2": 37
+   },
+   "events": [
+    "THE BOYZ FAN-CON 〈THE B LAND〉"
+   ]
+  },
+  {
+   "date": "2025-02-02",
+   "dow": "일",
+   "exit_start": "15:20",
+   "wave_cars": 914,
+   "sample": 833,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.411,
+    "남2": 0.262,
+    "북2": 0.328
+   },
+   "entry_share": {
+    "동2": 0.343,
+    "남2": 0.263,
+    "북2": 0.394
+   },
+   "clear_min": {
+    "동2": [
+     51,
+     105
+    ],
+    "남2": [
+     28,
+     102
+    ],
+    "북2": [
+     60,
+     105
+    ]
+   },
+   "peak10": {
+    "동2": 49,
+    "남2": 48,
+    "북2": 36
+   },
+   "events": [
+    "THE BOYZ FAN-CON 〈THE B LAND〉"
+   ]
+  },
+  {
+   "date": "2025-02-07",
+   "dow": "금",
+   "exit_start": "22:40",
+   "wave_cars": 875,
+   "sample": 797,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.516,
+    "남2": 0.218,
+    "북2": 0.266
+   },
+   "entry_share": {
+    "동2": 0.41,
+    "남2": 0.309,
+    "북2": 0.281
+   },
+   "clear_min": {
+    "동2": [
+     32,
+     64
+    ],
+    "남2": [
+     17,
+     28
+    ],
+    "북2": [
+     20,
+     43
+    ]
+   },
+   "peak10": {
+    "동2": 69,
+    "남2": 65,
+    "북2": 64
+   },
+   "events": [
+    "2025 검정치마 단독공연 SONGS TO BRING YOU HOME",
+    "2025 LEECHANGSUB SOLO CONCERT 〈The Wayfa"
+   ]
+  },
+  {
+   "date": "2025-02-08",
+   "dow": "토",
+   "exit_start": "20:50",
+   "wave_cars": 1212,
+   "sample": 1104,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.417,
+    "남2": 0.269,
+    "북2": 0.314
+   },
+   "entry_share": {
+    "동2": 0.435,
+    "남2": 0.231,
+    "북2": 0.334
+   },
+   "clear_min": {
+    "동2": [
+     33,
+     70
+    ],
+    "남2": [
+     19,
+     45
+    ],
+    "북2": [
+     25,
+     60
+    ]
+   },
+   "peak10": {
+    "동2": 65,
+    "남2": 69,
+    "북2": 76
+   },
+   "events": [
+    "2025 황영웅 앨범 발매 쇼케이스 PANORAMA : SHOWKING",
+    "2025 LEECHANGSUB SOLO CONCERT 〈The Wayfa",
+    "2025 검정치마 단독공연 SONGS TO BRING YOU HOME"
+   ]
+  },
+  {
+   "date": "2025-02-09",
+   "dow": "일",
+   "exit_start": "20:40",
+   "wave_cars": 1378,
+   "sample": 1255,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.398,
+    "남2": 0.321,
+    "북2": 0.28
+   },
+   "entry_share": {
+    "동2": 0.414,
+    "남2": 0.233,
+    "북2": 0.352
+   },
+   "clear_min": {
+    "동2": [
+     34,
+     71
+    ],
+    "남2": [
+     30,
+     52
+    ],
+    "북2": [
+     20,
+     56
+    ]
+   },
+   "peak10": {
+    "동2": 70,
+    "남2": 86,
+    "북2": 71
+   },
+   "events": [
+    "2025 황영웅 앨범 발매 쇼케이스 PANORAMA : SHOWKING",
+    "2025 LEECHANGSUB SOLO CONCERT 〈The Wayfa",
+    "2025 검정치마 단독공연 SONGS TO BRING YOU HOME"
+   ]
+  },
+  {
+   "date": "2025-02-14",
+   "dow": "금",
+   "exit_start": "22:10",
+   "wave_cars": 878,
+   "sample": 800,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.487,
+    "남2": 0.141,
+    "북2": 0.371
+   },
+   "entry_share": {
+    "동2": 0.371,
+    "남2": 0.19,
+    "북2": 0.439
+   },
+   "clear_min": {
+    "동2": [
+     27,
+     69
+    ],
+    "남2": [
+     25,
+     51
+    ],
+    "북2": [
+     16,
+     38
+    ]
+   },
+   "peak10": {
+    "동2": 79,
+    "남2": 25,
+    "북2": 85
+   },
+   "events": [
+    "2025 TWS 1ST FANMEETING 〈42:CLUB〉 IN SEO",
+    "2025 윤하 앵콜 콘서트 〈GROWTH THEORY : Final Ed"
+   ]
+  },
+  {
+   "date": "2025-02-15",
+   "dow": "토",
+   "exit_start": "21:30",
+   "wave_cars": 1019,
+   "sample": 928,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.476,
+    "남2": 0.173,
+    "북2": 0.35
+   },
+   "entry_share": {
+    "동2": 0.379,
+    "남2": 0.166,
+    "북2": 0.455
+   },
+   "clear_min": {
+    "동2": [
+     30,
+     86
+    ],
+    "남2": [
+     19,
+     34
+    ],
+    "북2": [
+     19,
+     38
+    ]
+   },
+   "peak10": {
+    "동2": 77,
+    "남2": 56,
+    "북2": 93
+   },
+   "events": [
+    "2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP",
+    "2025 TWS 1ST FANMEETING 〈42:CLUB〉 IN SEO",
+    "2025 윤하 앵콜 콘서트 〈GROWTH THEORY : Final Ed"
+   ]
+  },
+  {
+   "date": "2025-02-16",
+   "dow": "일",
+   "exit_start": "20:40",
+   "wave_cars": 1130,
+   "sample": 1029,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.467,
+    "남2": 0.195,
+    "북2": 0.337
+   },
+   "entry_share": {
+    "동2": 0.383,
+    "남2": 0.215,
+    "북2": 0.402
+   },
+   "clear_min": {
+    "동2": [
+     33,
+     101
+    ],
+    "남2": [
+     14,
+     68
+    ],
+    "북2": [
+     20,
+     63
+    ]
+   },
+   "peak10": {
+    "동2": 74,
+    "남2": 66,
+    "북2": 78
+   },
+   "events": [
+    "2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP",
+    "2025 TWS 1ST FANMEETING 〈42:CLUB〉 IN SEO",
+    "2025 윤하 앵콜 콘서트 〈GROWTH THEORY : Final Ed"
+   ]
+  },
+  {
+   "date": "2025-02-21",
+   "dow": "금",
+   "exit_start": "21:30",
+   "wave_cars": 732,
+   "sample": 667,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.535,
+    "남2": 0.121,
+    "북2": 0.343
+   },
+   "entry_share": {
+    "동2": 0.313,
+    "남2": 0.289,
+    "북2": 0.397
+   },
+   "clear_min": {
+    "동2": [
+     36,
+     68
+    ],
+    "남2": [
+     28,
+     49
+    ],
+    "북2": [
+     31,
+     49
+    ]
+   },
+   "peak10": {
+    "동2": 78,
+    "남2": 20,
+    "북2": 74
+   },
+   "events": [
+    "2025 ONEW CONCERT [ONEW THE LIVE : CONNE"
+   ]
+  },
+  {
+   "date": "2025-02-22",
+   "dow": "토",
+   "exit_start": "18:20",
+   "wave_cars": 1074,
+   "sample": 978,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.415,
+    "남2": 0.192,
+    "북2": 0.393
+   },
+   "entry_share": {
+    "동2": 0.4,
+    "남2": 0.147,
+    "북2": 0.453
+   },
+   "clear_min": {
+    "동2": [
+     38,
+     111
+    ],
+    "남2": [
+     22,
+     58
+    ],
+    "북2": [
+     26,
+     58
+    ]
+   },
+   "peak10": {
+    "동2": 64,
+    "남2": 57,
+    "북2": 71
+   },
+   "events": [
+    "2025 영탁 단독 콘서트 TAK SHOW3 - 앙코르",
+    "2025 ONEW CONCERT [ONEW THE LIVE : CONNE"
+   ]
+  },
+  {
+   "date": "2025-02-23",
+   "dow": "일",
+   "exit_start": "18:20",
+   "wave_cars": 1120,
+   "sample": 1020,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.402,
+    "남2": 0.235,
+    "북2": 0.363
+   },
+   "entry_share": {
+    "동2": 0.408,
+    "남2": 0.175,
+    "북2": 0.418
+   },
+   "clear_min": {
+    "동2": [
+     32,
+     74
+    ],
+    "남2": [
+     20,
+     46
+    ],
+    "북2": [
+     26,
+     60
+    ]
+   },
+   "peak10": {
+    "동2": 68,
+    "남2": 60,
+    "북2": 68
+   },
+   "events": [
+    "2025 영탁 단독 콘서트 TAK SHOW3 - 앙코르",
+    "2025 ONEW CONCERT [ONEW THE LIVE : CONNE"
+   ]
+  },
+  {
+   "date": "2025-03-01",
+   "dow": "토",
+   "exit_start": "20:40",
+   "wave_cars": 1199,
+   "sample": 773,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.408,
+    "남2": 0.229,
+    "북2": 0.364
+   },
+   "entry_share": {
+    "동2": 0.34,
+    "남2": 0.256,
+    "북2": 0.404
+   },
+   "clear_min": {
+    "동2": [
+     32,
+     76
+    ],
+    "남2": [
+     21,
+     66
+    ],
+    "북2": [
+     23,
+     68
+    ]
+   },
+   "peak10": {
+    "동2": 81,
+    "남2": 57,
+    "북2": 65
+   },
+   "events": [
+    "j-hope Tour HOPE ON THE STAGE in SEOUL",
+    "keshi: REQUIEM TOUR IN SEOU"
+   ]
+  },
+  {
+   "date": "2025-03-02",
+   "dow": "일",
+   "exit_start": "19:30",
+   "wave_cars": 1073,
+   "sample": 692,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.384,
+    "남2": 0.251,
+    "북2": 0.364
+   },
+   "entry_share": {
+    "동2": 0.392,
+    "남2": 0.163,
+    "북2": 0.445
+   },
+   "clear_min": {
+    "동2": [
+     39,
+     86
+    ],
+    "남2": [
+     30,
+     59
+    ],
+    "북2": [
+     35,
+     81
+    ]
+   },
+   "peak10": {
+    "동2": 67,
+    "남2": 57,
+    "북2": 73
+   },
+   "events": [
+    "j-hope Tour HOPE ON THE STAGE in SEOUL"
+   ]
+  },
+  {
+   "date": "2025-03-06",
+   "dow": "목",
+   "exit_start": "21:40",
+   "wave_cars": 624,
+   "sample": 402,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.478,
+    "남2": 0.104,
+    "북2": 0.418
+   },
+   "entry_share": {
+    "동2": 0.266,
+    "남2": 0.249,
+    "북2": 0.485
+   },
+   "clear_min": {
+    "동2": [
+     26,
+     72
+    ],
+    "북2": [
+     30,
+     47
+    ]
+   },
+   "peak10": {
+    "동2": 53,
+    "남2": 17,
+    "북2": 70
+   },
+   "events": [
+    "KEHLANI - CRASH WORLD TOUR in Seoul"
+   ]
+  },
+  {
+   "date": "2025-03-07",
+   "dow": "금",
+   "exit_start": "22:40",
+   "wave_cars": 745,
+   "sample": 480,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.444,
+    "남2": 0.196,
+    "북2": 0.36
+   },
+   "entry_share": {
+    "동2": 0.333,
+    "남2": 0.179,
+    "북2": 0.487
+   },
+   "clear_min": {
+    "동2": [
+     23,
+     55
+    ],
+    "남2": [
+     15,
+     24
+    ],
+    "북2": [
+     15,
+     37
+    ]
+   },
+   "peak10": {
+    "동2": 67,
+    "남2": 82,
+    "북2": 85
+   },
+   "events": [
+    "TAEYEON CONCERT - The TENSE"
+   ]
+  },
+  {
+   "date": "2025-03-08",
+   "dow": "토",
+   "exit_start": "20:30",
+   "wave_cars": 862,
+   "sample": 556,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.41,
+    "남2": 0.237,
+    "북2": 0.353
+   },
+   "entry_share": {
+    "동2": 0.329,
+    "남2": 0.257,
+    "북2": 0.414
+   },
+   "clear_min": {
+    "동2": [
+     31,
+     91
+    ],
+    "남2": [
+     22,
+     55
+    ],
+    "북2": [
+     28,
+     52
+    ]
+   },
+   "peak10": {
+    "동2": 64,
+    "남2": 68,
+    "북2": 62
+   },
+   "events": [
+    "TAEYEON CONCERT - The TENSE"
+   ]
+  },
+  {
+   "date": "2025-03-09",
+   "dow": "일",
+   "exit_start": "19:10",
+   "wave_cars": 949,
+   "sample": 612,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.484,
+    "남2": 0.154,
+    "북2": 0.363
+   },
+   "entry_share": {
+    "동2": 0.417,
+    "남2": 0.178,
+    "북2": 0.405
+   },
+   "clear_min": {
+    "동2": [
+     50,
+     96
+    ],
+    "남2": [
+     46,
+     98
+    ],
+    "북2": [
+     52,
+     91
+    ]
+   },
+   "peak10": {
+    "동2": 79,
+    "남2": 36,
+    "북2": 59
+   },
+   "events": [
+    "TAEYEON CONCERT - The TENSE"
+   ]
+  },
+  {
+   "date": "2025-03-15",
+   "dow": "토",
+   "exit_start": "21:00",
+   "wave_cars": 1495,
+   "sample": 964,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.392,
+    "남2": 0.33,
+    "북2": 0.278
+   },
+   "entry_share": {
+    "동2": 0.362,
+    "남2": 0.212,
+    "북2": 0.426
+   },
+   "clear_min": {
+    "동2": [
+     35,
+     69
+    ],
+    "남2": [
+     36,
+     59
+    ],
+    "북2": [
+     31,
+     57
+    ]
+   },
+   "peak10": {
+    "동2": 73,
+    "남2": 87,
+    "북2": 70
+   },
+   "events": [
+    "2025년 이승환 콘서트 〈HEAVEN〉 - 서울",
+    "2024-25 aespa LIVE TOUR－SYNK：PARALLEL LI",
+    "보이위드우크 첫 단독 내한공연 BoyWithUke BURNOUT WORL"
+   ]
+  },
+  {
+   "date": "2025-03-16",
+   "dow": "일",
+   "exit_start": "20:00",
+   "wave_cars": 1301,
+   "sample": 839,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.414,
+    "남2": 0.294,
+    "북2": 0.292
+   },
+   "entry_share": {
+    "동2": 0.434,
+    "남2": 0.159,
+    "북2": 0.408
+   },
+   "clear_min": {
+    "동2": [
+     30,
+     79
+    ],
+    "남2": [
+     27,
+     47
+    ],
+    "북2": [
+     28,
+     60
+    ]
+   },
+   "peak10": {
+    "동2": 76,
+    "남2": 76,
+    "북2": 68
+   },
+   "events": [
+    "2025년 이승환 콘서트 〈HEAVEN〉 - 서울",
+    "2024-25 aespa LIVE TOUR－SYNK：PARALLEL LI"
+   ]
+  },
+  {
+   "date": "2025-03-22",
+   "dow": "토",
+   "exit_start": "21:00",
+   "wave_cars": 486,
+   "sample": 313,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.559,
+    "남2": 0.102,
+    "북2": 0.339
+   },
+   "entry_share": {
+    "동2": 0.342,
+    "남2": 0.316,
+    "북2": 0.342
+   },
+   "clear_min": {
+    "동2": [
+     21,
+     70
+    ],
+    "북2": [
+     22,
+     60
+    ]
+   },
+   "peak10": {
+    "동2": 56,
+    "남2": 25,
+    "북2": 36
+   },
+   "events": [
+    "2025 ATEEZ WORLD TOUR [TOWARDS THE LIGHT",
+    "2025 NCT WISH ASIA TOUR LOG in SEOUL",
+    "2025 BTOB FAN-CON 3,2,1 GO! MELympic 콘서트"
+   ]
+  },
+  {
+   "date": "2025-03-23",
+   "dow": "일",
+   "exit_start": "16:30",
+   "wave_cars": 1267,
+   "sample": 817,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.393,
+    "남2": 0.241,
+    "북2": 0.366
+   },
+   "entry_share": {
+    "동2": 0.299,
+    "남2": 0.279,
+    "북2": 0.422
+   },
+   "clear_min": {
+    "동2": [
+     54,
+     98
+    ],
+    "남2": [
+     65,
+     104
+    ],
+    "북2": [
+     52,
+     102
+    ]
+   },
+   "peak10": {
+    "동2": 53,
+    "남2": 33,
+    "북2": 48
+   },
+   "events": [
+    "2025 NCT WISH ASIA TOUR LOG in SEOUL",
+    "2025 ATEEZ WORLD TOUR [TOWARDS THE LIGHT",
+    "2025 BTOB FAN-CON 3,2,1 GO! MELympic 콘서트"
+   ]
+  },
+  {
+   "date": "2025-03-28",
+   "dow": "금",
+   "exit_start": "21:40",
+   "wave_cars": 665,
+   "sample": 429,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.524,
+    "남2": 0.179,
+    "북2": 0.296
+   },
+   "entry_share": {
+    "동2": 0.303,
+    "남2": 0.396,
+    "북2": 0.301
+   },
+   "clear_min": {
+    "동2": [
+     22,
+     59
+    ],
+    "남2": [
+     13,
+     35
+    ],
+    "북2": [
+     18,
+     38
+    ]
+   },
+   "peak10": {
+    "동2": 78,
+    "남2": 36,
+    "북2": 51
+   },
+   "events": [
+    "정동원棟동 이야기話화 3rd 전국투어 콘서트 - 서울"
+   ]
+  },
+  {
+   "date": "2025-03-29",
+   "dow": "토",
+   "exit_start": "20:50",
+   "wave_cars": 648,
+   "sample": 418,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.51,
+    "남2": 0.175,
+    "북2": 0.316
+   },
+   "entry_share": {
+    "동2": 0.529,
+    "남2": 0.156,
+    "북2": 0.316
+   },
+   "clear_min": {
+    "동2": [
+     31,
+     67
+    ],
+    "남2": [
+     24,
+     56
+    ],
+    "북2": [
+     28,
+     63
+    ]
+   },
+   "peak10": {
+    "동2": 70,
+    "남2": 54,
+    "북2": 60
+   },
+   "events": [
+    "정동원棟동 이야기話화 3rd 전국투어 콘서트 - 서울",
+    "〈미스터트롯3〉 전국투어 콘서트"
+   ]
+  },
+  {
+   "date": "2025-03-30",
+   "dow": "일",
+   "exit_start": "21:00",
+   "wave_cars": 704,
+   "sample": 454,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.581,
+    "남2": 0.192,
+    "북2": 0.227
+   },
+   "entry_share": {
+    "동2": 0.513,
+    "남2": 0.163,
+    "북2": 0.324
+   },
+   "clear_min": {
+    "동2": [
+     25,
+     65
+    ],
+    "남2": [
+     17,
+     51
+    ],
+    "북2": [
+     19,
+     63
+    ]
+   },
+   "peak10": {
+    "동2": 74,
+    "남2": 37,
+    "북2": 40
+   },
+   "events": [
+    "〈미스터트롯3〉 전국투어 콘서트",
+    "정동원棟동 이야기話화 3rd 전국투어 콘서트 - 서울"
+   ]
+  },
+  {
+   "date": "2025-04-05",
+   "dow": "토",
+   "exit_start": "21:40",
+   "wave_cars": 1694,
+   "sample": 587,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.336,
+    "남2": 0.371,
+    "북2": 0.293
+   },
+   "entry_share": {
+    "동2": 0.37,
+    "남2": 0.181,
+    "북2": 0.45
+   },
+   "clear_min": {
+    "동2": [
+     24,
+     57
+    ],
+    "남2": [
+     24,
+     55
+    ],
+    "북2": [
+     24,
+     51
+    ]
+   },
+   "peak10": {
+    "동2": 87,
+    "남2": 107,
+    "북2": 87
+   },
+   "events": [
+    "EUNHYUK LIVE TOUR 2025 -Limitless: Time-",
+    "2025 IVE THE 3RD FAN CONCERT 〈IVE SCOUT〉"
+   ]
+  },
+  {
+   "date": "2025-04-06",
+   "dow": "일",
+   "exit_start": "19:40",
+   "wave_cars": 2162,
+   "sample": 749,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.34,
+    "남2": 0.352,
+    "북2": 0.307
+   },
+   "entry_share": {
+    "동2": 0.397,
+    "남2": 0.187,
+    "북2": 0.417
+   },
+   "clear_min": {
+    "동2": [
+     44,
+     102
+    ],
+    "남2": [
+     38,
+     88
+    ],
+    "북2": [
+     34,
+     76
+    ]
+   },
+   "peak10": {
+    "동2": 107,
+    "남2": 101,
+    "북2": 95
+   },
+   "events": [
+    "EUNHYUK LIVE TOUR 2025 -Limitless: Time-",
+    "2025 IVE THE 3RD FAN CONCERT 〈IVE SCOUT〉"
+   ]
+  },
+  {
+   "date": "2025-04-12",
+   "dow": "토",
+   "exit_start": "20:30",
+   "wave_cars": 1380,
+   "sample": 478,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.385,
+    "남2": 0.316,
+    "북2": 0.299
+   },
+   "entry_share": {
+    "동2": 0.287,
+    "남2": 0.241,
+    "북2": 0.473
+   },
+   "clear_min": {
+    "동2": [
+     29,
+     81
+    ],
+    "남2": [
+     27,
+     62
+    ],
+    "북2": [
+     31,
+     85
+    ]
+   },
+   "peak10": {
+    "동2": 75,
+    "남2": 75,
+    "북2": 78
+   },
+   "events": [
+    "2025 STAYC TOUR STAY TUNED",
+    "2025 2NE1 CONCERT ［WELCOME BACK］ ENCORE "
+   ]
+  },
+  {
+   "date": "2025-04-13",
+   "dow": "일",
+   "exit_start": "19:20",
+   "wave_cars": 1241,
+   "sample": 430,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.407,
+    "남2": 0.223,
+    "북2": 0.37
+   },
+   "entry_share": {
+    "동2": 0.274,
+    "남2": 0.237,
+    "북2": 0.488
+   },
+   "clear_min": {
+    "동2": [
+     42,
+     87
+    ],
+    "남2": [
+     36,
+     74
+    ],
+    "북2": [
+     43,
+     95
+    ]
+   },
+   "peak10": {
+    "동2": 75,
+    "남2": 81,
+    "북2": 69
+   },
+   "events": [
+    "2025 STAYC TOUR STAY TUNED",
+    "2025 2NE1 CONCERT ［WELCOME BACK］ ENCORE "
+   ]
+  },
+  {
+   "date": "2025-04-18",
+   "dow": "금",
+   "exit_start": "22:20",
+   "wave_cars": 753,
+   "sample": 261,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.452,
+    "남2": 0.153,
+    "북2": 0.395
+   },
+   "entry_share": {
+    "동2": 0.295,
+    "남2": 0.195,
+    "북2": 0.51
+   },
+   "clear_min": {
+    "동2": [
+     30,
+     90
+    ],
+    "남2": [
+     20,
+     72
+    ],
+    "북2": [
+     11,
+     31
+    ]
+   },
+   "peak10": {
+    "동2": 64,
+    "남2": 29,
+    "북2": 92
+   },
+   "events": [
+    "2025 ZEROBASEONE FAN-CON［BLUE MANSION］"
+   ]
+  },
+  {
+   "date": "2025-04-19",
+   "dow": "토",
+   "exit_start": "21:00",
+   "wave_cars": 1108,
+   "sample": 384,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.458,
+    "남2": 0.229,
+    "북2": 0.312
+   },
+   "entry_share": {
+    "동2": 0.333,
+    "남2": 0.234,
+    "북2": 0.432
+   },
+   "clear_min": {
+    "동2": [
+     36,
+     76
+    ],
+    "남2": [
+     22,
+     53
+    ],
+    "북2": [
+     18,
+     59
+    ]
+   },
+   "peak10": {
+    "동2": 64,
+    "남2": 58,
+    "북2": 66
+   },
+   "events": [
+    "2025 OH MY GIRL CONCERT [Milky Way]",
+    "2025 ZEROBASEONE FAN-CON［BLUE MANSION］"
+   ]
+  },
+  {
+   "date": "2025-04-20",
+   "dow": "일",
+   "exit_start": "20:40",
+   "wave_cars": 1129,
+   "sample": 391,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.458,
+    "남2": 0.22,
+    "북2": 0.322
+   },
+   "entry_share": {
+    "동2": 0.417,
+    "남2": 0.243,
+    "북2": 0.34
+   },
+   "clear_min": {
+    "동2": [
+     19,
+     84
+    ],
+    "남2": [
+     18,
+     57
+    ],
+    "북2": [
+     20,
+     67
+    ]
+   },
+   "peak10": {
+    "동2": 95,
+    "남2": 52,
+    "북2": 72
+   },
+   "events": [
+    "2025 OH MY GIRL CONCERT [Milky Way]",
+    "2025 ZEROBASEONE FAN-CON［BLUE MANSION］"
+   ]
+  },
+  {
+   "date": "2025-04-26",
+   "dow": "토",
+   "exit_start": "19:00",
+   "wave_cars": 1143,
+   "sample": 396,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.465,
+    "남2": 0.184,
+    "북2": 0.351
+   },
+   "entry_share": {
+    "동2": 0.394,
+    "남2": 0.237,
+    "북2": 0.369
+   },
+   "clear_min": {
+    "동2": [
+     54,
+     108
+    ],
+    "남2": [
+     54,
+     108
+    ],
+    "북2": [
+     57,
+     106
+    ]
+   },
+   "peak10": {
+    "동2": 64,
+    "남2": 35,
+    "북2": 66
+   },
+   "events": [
+    "2024-25 TAEMIN WORLD TOUR [Ephemeral Gaz",
+    "DAESUNG 2025 ASIA TOUR：D’s WAVE IN SEOUL"
+   ]
+  },
+  {
+   "date": "2025-04-27",
+   "dow": "일",
+   "exit_start": "16:30",
+   "wave_cars": 1709,
+   "sample": 592,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.432,
+    "남2": 0.204,
+    "북2": 0.363
+   },
+   "entry_share": {
+    "동2": 0.4,
+    "남2": 0.188,
+    "북2": 0.412
+   },
+   "clear_min": {
+    "동2": [
+     46,
+     106
+    ],
+    "남2": [
+     45,
+     102
+    ],
+    "북2": [
+     49,
+     103
+    ]
+   },
+   "peak10": {
+    "동2": 72,
+    "남2": 52,
+    "북2": 87
+   },
+   "events": [
+    "2024-25 TAEMIN WORLD TOUR [Ephemeral Gaz",
+    "DAESUNG 2025 ASIA TOUR：D’s WAVE IN SEOUL"
+   ]
+  },
+  {
+   "date": "2025-05-02",
+   "dow": "금",
+   "exit_start": "21:40",
+   "wave_cars": 690,
+   "sample": 249,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.522,
+    "남2": 0.149,
+    "북2": 0.329
+   },
+   "entry_share": {
+    "동2": 0.273,
+    "남2": 0.301,
+    "북2": 0.426
+   },
+   "clear_min": {
+    "동2": [
+     31,
+     79
+    ],
+    "남2": [
+     36,
+     52
+    ],
+    "북2": [
+     20,
+     35
+    ]
+   },
+   "peak10": {
+    "동2": 72,
+    "남2": 33,
+    "북2": 64
+   },
+   "events": [
+    "Xdinary Heroes〈Beautiful Mind〉World Tour"
+   ]
+  },
+  {
+   "date": "2025-05-03",
+   "dow": "토",
+   "exit_start": "19:50",
+   "wave_cars": 1394,
+   "sample": 503,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.416,
+    "남2": 0.272,
+    "북2": 0.312
+   },
+   "entry_share": {
+    "동2": 0.314,
+    "남2": 0.278,
+    "북2": 0.408
+   },
+   "clear_min": {
+    "동2": [
+     38,
+     91
+    ],
+    "남2": [
+     26,
+     87
+    ],
+    "북2": [
+     30,
+     90
+    ]
+   },
+   "peak10": {
+    "동2": 91,
+    "남2": 108,
+    "북2": 78
+   },
+   "events": [
+    "YUURI ARENA LIVE 2025 at SEOUL",
+    "Xdinary Heroes〈Beautiful Mind〉World Tour"
+   ]
+  },
+  {
+   "date": "2025-05-04",
+   "dow": "일",
+   "exit_start": "19:00",
+   "wave_cars": 1529,
+   "sample": 552,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.389,
+    "남2": 0.268,
+    "북2": 0.342
+   },
+   "entry_share": {
+    "동2": 0.353,
+    "남2": 0.236,
+    "북2": 0.411
+   },
+   "clear_min": {
+    "동2": [
+     41,
+     86
+    ],
+    "남2": [
+     22,
+     73
+    ],
+    "북2": [
+     31,
+     80
+    ]
+   },
+   "peak10": {
+    "동2": 75,
+    "남2": 94,
+    "북2": 78
+   },
+   "events": [
+    "YUURI ARENA LIVE 2025 at SEOUL",
+    "Xdinary Heroes〈Beautiful Mind〉World Tour"
+   ]
+  },
+  {
+   "date": "2025-05-05",
+   "dow": "월",
+   "exit_start": "16:50",
+   "wave_cars": 704,
+   "sample": 254,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.417,
+    "남2": 0.201,
+    "북2": 0.382
+   },
+   "entry_share": {
+    "동2": 0.358,
+    "남2": 0.205,
+    "북2": 0.437
+   },
+   "clear_min": {
+    "동2": [
+     28,
+     90
+    ],
+    "남2": [
+     21,
+     85
+    ],
+    "북2": [
+     37,
+     83
+    ]
+   },
+   "peak10": {
+    "동2": 53,
+    "남2": 30,
+    "북2": 55
+   },
+   "events": [
+    "Xdinary Heroes〈Beautiful Mind〉World Tour"
+   ]
+  },
+  {
+   "date": "2025-05-09",
+   "dow": "금",
+   "exit_start": "22:40",
+   "wave_cars": 1529,
+   "sample": 552,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.37,
+    "남2": 0.389,
+    "북2": 0.241
+   },
+   "entry_share": {
+    "동2": 0.328,
+    "남2": 0.226,
+    "북2": 0.446
+   },
+   "clear_min": {
+    "동2": [
+     36,
+     64
+    ],
+    "남2": [
+     28,
+     53
+    ],
+    "북2": [
+     32,
+     57
+    ]
+   },
+   "peak10": {
+    "동2": 100,
+    "남2": 122,
+    "북2": 80
+   },
+   "events": [
+    "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE"
+   ]
+  },
+  {
+   "date": "2025-05-10",
+   "dow": "토",
+   "exit_start": "21:40",
+   "wave_cars": 1510,
+   "sample": 545,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.35,
+    "남2": 0.314,
+    "북2": 0.336
+   },
+   "entry_share": {
+    "동2": 0.297,
+    "남2": 0.222,
+    "북2": 0.481
+   },
+   "clear_min": {
+    "동2": [
+     33,
+     66
+    ],
+    "남2": [
+     24,
+     43
+    ],
+    "북2": [
+     24,
+     57
+    ]
+   },
+   "peak10": {
+    "동2": 78,
+    "남2": 89,
+    "북2": 89
+   },
+   "events": [
+    "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE",
+    "2025 N.Flying LIVE ＆CON4 : FULL CIRCLE"
+   ]
+  },
+  {
+   "date": "2025-05-11",
+   "dow": "일",
+   "exit_start": "20:40",
+   "wave_cars": 1610,
+   "sample": 581,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.337,
+    "남2": 0.336,
+    "북2": 0.327
+   },
+   "entry_share": {
+    "동2": 0.346,
+    "남2": 0.213,
+    "북2": 0.441
+   },
+   "clear_min": {
+    "동2": [
+     36,
+     78
+    ],
+    "남2": [
+     29,
+     50
+    ],
+    "북2": [
+     36,
+     77
+    ]
+   },
+   "peak10": {
+    "동2": 78,
+    "남2": 108,
+    "북2": 91
+   },
+   "events": [
+    "2025 N.Flying LIVE ＆CON4 : FULL CIRCLE",
+    "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE"
+   ]
+  },
+  {
+   "date": "2025-05-16",
+   "dow": "금",
+   "exit_start": "22:40",
+   "wave_cars": 1676,
+   "sample": 605,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.322,
+    "남2": 0.345,
+    "북2": 0.332
+   },
+   "entry_share": {
+    "동2": 0.302,
+    "남2": 0.217,
+    "북2": 0.481
+   },
+   "clear_min": {
+    "동2": [
+     41,
+     73
+    ],
+    "남2": [
+     32,
+     57
+    ],
+    "북2": [
+     29,
+     63
+    ]
+   },
+   "peak10": {
+    "동2": 78,
+    "남2": 105,
+    "북2": 91
+   },
+   "events": [
+    "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE",
+    "2025 BIBI 1st WORLD TOUR ［EVE］ IN SEOUL"
+   ]
+  },
+  {
+   "date": "2025-05-17",
+   "dow": "토",
+   "exit_start": "21:30",
+   "wave_cars": 1421,
+   "sample": 513,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.357,
+    "남2": 0.349,
+    "북2": 0.294
+   },
+   "entry_share": {
+    "동2": 0.341,
+    "남2": 0.22,
+    "북2": 0.439
+   },
+   "clear_min": {
+    "동2": [
+     37,
+     89
+    ],
+    "남2": [
+     26,
+     49
+    ],
+    "북2": [
+     29,
+     57
+    ]
+   },
+   "peak10": {
+    "동2": 72,
+    "남2": 103,
+    "북2": 72
+   },
+   "events": [
+    "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE",
+    "2025 BIBI 1st WORLD TOUR ［EVE］ IN SEOUL",
+    "2025 KAI SOLO CONCERT TOUR 〈KAION〉 IN SE"
+   ]
+  },
+  {
+   "date": "2025-05-18",
+   "dow": "일",
+   "exit_start": "21:20",
+   "wave_cars": 1480,
+   "sample": 534,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.38,
+    "남2": 0.316,
+    "북2": 0.303
+   },
+   "entry_share": {
+    "동2": 0.335,
+    "남2": 0.189,
+    "북2": 0.476
+   },
+   "clear_min": {
+    "동2": [
+     37,
+     88
+    ],
+    "남2": [
+     18,
+     40
+    ],
+    "북2": [
+     32,
+     83
+    ]
+   },
+   "peak10": {
+    "동2": 72,
+    "남2": 133,
+    "북2": 80
+   },
+   "events": [
+    "2025 KAI SOLO CONCERT TOUR 〈KAION〉 IN SE",
+    "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE",
+    "2025 BIBI 1st WORLD TOUR ［EVE］ IN SEOUL"
+   ]
+  },
+  {
+   "date": "2025-05-23",
+   "dow": "금",
+   "exit_start": "22:30",
+   "wave_cars": 1172,
+   "sample": 423,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.378,
+    "남2": 0.298,
+    "북2": 0.324
+   },
+   "entry_share": {
+    "동2": 0.279,
+    "남2": 0.303,
+    "북2": 0.418
+   },
+   "clear_min": {
+    "동2": [
+     37,
+     76
+    ],
+    "남2": [
+     26,
+     46
+    ],
+    "북2": [
+     25,
+     51
+    ]
+   },
+   "peak10": {
+    "동2": 83,
+    "남2": 72,
+    "북2": 86
+   },
+   "events": [
+    "SHINee WORLD Ⅶ [E.S.S.A.Y] (Every Stage ",
+    "[서울] 2025 멜로망스 전국투어 콘서트 〈Romance Station"
+   ]
+  },
+  {
+   "date": "2025-05-24",
+   "dow": "토",
+   "exit_start": "21:30",
+   "wave_cars": 950,
+   "sample": 343,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.472,
+    "남2": 0.201,
+    "북2": 0.327
+   },
+   "entry_share": {
+    "동2": 0.341,
+    "남2": 0.227,
+    "북2": 0.431
+   },
+   "clear_min": {
+    "동2": [
+     26,
+     80
+    ],
+    "남2": [
+     23,
+     44
+    ],
+    "북2": [
+     24,
+     42
+    ]
+   },
+   "peak10": {
+    "동2": 75,
+    "남2": 47,
+    "북2": 72
+   },
+   "events": [
+    "2025 Jay Park World Tour [Serenades & Bo",
+    "SHINee WORLD Ⅶ [E.S.S.A.Y] (Every Stage ",
+    "[서울] 2025 멜로망스 전국투어 콘서트 〈Romance Station"
+   ]
+  },
+  {
+   "date": "2025-05-25",
+   "dow": "일",
+   "exit_start": "20:50",
+   "wave_cars": 1158,
+   "sample": 418,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.431,
+    "남2": 0.261,
+    "북2": 0.309
+   },
+   "entry_share": {
+    "동2": 0.347,
+    "남2": 0.225,
+    "북2": 0.428
+   },
+   "clear_min": {
+    "동2": [
+     42,
+     107
+    ],
+    "남2": [
+     36,
+     57
+    ],
+    "북2": [
+     29,
+     68
+    ]
+   },
+   "peak10": {
+    "동2": 86,
+    "남2": 72,
+    "북2": 64
+   },
+   "events": [
+    "2025 Jay Park World Tour [Serenades & Bo",
+    "[서울] 2025 멜로망스 전국투어 콘서트 〈Romance Station",
+    "SHINee WORLD Ⅶ [E.S.S.A.Y] (Every Stage "
+   ]
+  },
+  {
+   "date": "2025-06-07",
+   "dow": "토",
+   "exit_start": "20:40",
+   "wave_cars": 1287,
+   "sample": 433,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.409,
+    "남2": 0.247,
+    "북2": 0.344
+   },
+   "entry_share": {
+    "동2": 0.337,
+    "남2": 0.208,
+    "북2": 0.455
+   },
+   "clear_min": {
+    "동2": [
+     38,
+     95
+    ],
+    "남2": [
+     30,
+     69
+    ],
+    "북2": [
+     34,
+     77
+    ]
+   },
+   "peak10": {
+    "동2": 74,
+    "남2": 59,
+    "북2": 83
+   },
+   "events": [
+    "윤종신 전국투어 콘서트 그때 - 서울",
+    "2025 BAEKHYUN WORLD TOUR 〈Reverie〉 in SE",
+    "2025 ILLIT GLITTER DAY IN SEOUL"
+   ]
+  },
+  {
+   "date": "2025-06-08",
+   "dow": "일",
+   "exit_start": "19:00",
+   "wave_cars": 1212,
+   "sample": 408,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.4,
+    "남2": 0.267,
+    "북2": 0.333
+   },
+   "entry_share": {
+    "동2": 0.309,
+    "남2": 0.181,
+    "북2": 0.51
+   },
+   "clear_min": {
+    "동2": [
+     39,
+     95
+    ],
+    "남2": [
+     21,
+     82
+    ],
+    "북2": [
+     42,
+     86
+    ]
+   },
+   "peak10": {
+    "동2": 65,
+    "남2": 77,
+    "북2": 45
+   },
+   "events": [
+    "윤종신 전국투어 콘서트 그때 - 서울",
+    "2025 BAEKHYUN WORLD TOUR 〈Reverie〉 in SE",
+    "2025 ILLIT GLITTER DAY IN SEOUL"
+   ]
+  },
+  {
+   "date": "2025-06-14",
+   "dow": "토",
+   "exit_start": "22:00",
+   "wave_cars": 663,
+   "sample": 223,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.453,
+    "남2": 0.152,
+    "북2": 0.395
+   },
+   "entry_share": {
+    "동2": 0.265,
+    "남2": 0.242,
+    "북2": 0.493
+   },
+   "clear_min": {
+    "동2": [
+     33,
+     64
+    ],
+    "남2": [
+     28,
+     47
+    ],
+    "북2": [
+     31,
+     57
+    ]
+   },
+   "peak10": {
+    "동2": 65,
+    "남2": 27,
+    "북2": 59
+   },
+   "events": [
+    "뷰티풀 민트 라이프 2025",
+    "2025 IRENE & SEULGI Concert Tour [ BALAN"
+   ]
+  },
+  {
+   "date": "2025-06-15",
+   "dow": "일",
+   "exit_start": "21:50",
+   "wave_cars": 960,
+   "sample": 323,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.433,
+    "남2": 0.251,
+    "북2": 0.316
+   },
+   "entry_share": {
+    "동2": 0.325,
+    "남2": 0.248,
+    "북2": 0.427
+   },
+   "clear_min": {
+    "동2": [
+     38,
+     64
+    ],
+    "남2": [
+     35,
+     51
+    ],
+    "북2": [
+     34,
+     62
+    ]
+   },
+   "peak10": {
+    "동2": 101,
+    "남2": 74,
+    "북2": 68
+   },
+   "events": [
+    "뷰티풀 민트 라이프 2025",
+    "2025 IRENE & SEULGI Concert Tour [ BALAN"
+   ]
+  },
+  {
+   "date": "2025-06-20",
+   "dow": "금",
+   "exit_start": "21:40",
+   "wave_cars": 740,
+   "sample": 249,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.51,
+    "남2": 0.173,
+    "북2": 0.317
+   },
+   "entry_share": {
+    "동2": 0.325,
+    "남2": 0.325,
+    "북2": 0.349
+   },
+   "clear_min": {
+    "동2": [
+     27,
+     64
+    ],
+    "남2": [
+     16,
+     41
+    ],
+    "북2": [
+     23,
+     50
+    ]
+   },
+   "peak10": {
+    "동2": 77,
+    "남2": 48,
+    "북2": 59
+   },
+   "events": [
+    "[서울 앵콜] 2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP"
+   ]
+  },
+  {
+   "date": "2025-06-21",
+   "dow": "토",
+   "exit_start": "21:00",
+   "wave_cars": 695,
+   "sample": 234,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.47,
+    "남2": 0.15,
+    "북2": 0.38
+   },
+   "entry_share": {
+    "동2": 0.393,
+    "남2": 0.167,
+    "북2": 0.44
+   },
+   "clear_min": {
+    "동2": [
+     29,
+     96
+    ],
+    "남2": [
+     42,
+     77
+    ],
+    "북2": [
+     25,
+     70
+    ]
+   },
+   "peak10": {
+    "동2": 51,
+    "남2": 24,
+    "북2": 65
+   },
+   "events": [
+    "[서울 앵콜] 2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP"
+   ]
+  },
+  {
+   "date": "2025-06-22",
+   "dow": "일",
+   "exit_start": "19:00",
+   "wave_cars": 951,
+   "sample": 320,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.528,
+    "남2": 0.225,
+    "북2": 0.247
+   },
+   "entry_share": {
+    "동2": 0.459,
+    "남2": 0.259,
+    "북2": 0.281
+   },
+   "clear_min": {
+    "동2": [
+     49,
+     100
+    ],
+    "남2": [
+     48,
+     109
+    ],
+    "북2": [
+     47,
+     86
+    ]
+   },
+   "peak10": {
+    "동2": 68,
+    "남2": 36,
+    "북2": 42
+   },
+   "events": [
+    "[서울 앵콜] 2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP",
+    "［서울］뮤지컬 번개맨 시즌2 - 여름맞이 특별공연"
+   ]
+  },
+  {
+   "date": "2025-06-27",
+   "dow": "금",
+   "exit_start": "22:30",
+   "wave_cars": 529,
+   "sample": 178,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.64,
+    "남2": 0.118,
+    "북2": 0.242
+   },
+   "entry_share": {
+    "동2": 0.365,
+    "남2": 0.376,
+    "북2": 0.258
+   },
+   "clear_min": {
+    "동2": [
+     22,
+     72
+    ],
+    "북2": [
+     10,
+     45
+    ]
+   },
+   "peak10": {
+    "동2": 68,
+    "남2": 30,
+    "북2": 39
+   },
+   "events": [
+    "2025 PALMTREE ISLAND 3rd GALA CONCERT"
+   ]
+  },
+  {
+   "date": "2025-06-28",
+   "dow": "토",
+   "exit_start": "21:00",
+   "wave_cars": 1361,
+   "sample": 458,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.441,
+    "남2": 0.26,
+    "북2": 0.299
+   },
+   "entry_share": {
+    "동2": 0.384,
+    "남2": 0.264,
+    "북2": 0.352
+   },
+   "clear_min": {
+    "동2": [
+     36,
+     106
+    ],
+    "남2": [
+     26,
+     106
+    ],
+    "북2": [
+     36,
+     106
+    ]
+   },
+   "peak10": {
+    "동2": 83,
+    "남2": 77,
+    "북2": 59
+   },
+   "events": [
+    "2025 서울파크뮤직페스티벌",
+    "2025 PALMTREE ISLAND 3rd GALA CONCERT"
+   ]
+  },
+  {
+   "date": "2025-06-29",
+   "dow": "일",
+   "exit_start": "20:40",
+   "wave_cars": 1287,
+   "sample": 433,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.469,
+    "남2": 0.222,
+    "북2": 0.309
+   },
+   "entry_share": {
+    "동2": 0.376,
+    "남2": 0.3,
+    "북2": 0.323
+   },
+   "clear_min": {
+    "동2": [
+     33,
+     94
+    ],
+    "남2": [
+     22,
+     80
+    ],
+    "북2": [
+     37,
+     96
+    ]
+   },
+   "peak10": {
+    "동2": 89,
+    "남2": 53,
+    "북2": 59
+   },
+   "events": [
+    "2025 서울파크뮤직페스티벌",
+    "2025 PALMTREE ISLAND 3rd GALA CONCERT"
+   ]
+  },
+  {
+   "date": "2025-07-04",
+   "dow": "금",
+   "exit_start": "22:50",
+   "wave_cars": 759,
+   "sample": 516,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.399,
+    "남2": 0.209,
+    "북2": 0.391
+   },
+   "entry_share": {
+    "동2": 0.324,
+    "남2": 0.167,
+    "북2": 0.51
+   },
+   "clear_min": {
+    "동2": [
+     31,
+     72
+    ],
+    "남2": [
+     27,
+     46
+    ],
+    "북2": [
+     28,
+     59
+    ]
+   },
+   "peak10": {
+    "동2": 53,
+    "남2": 43,
+    "북2": 51
+   },
+   "events": [
+    "2025 RIIZE CONCERT TOUR [RIIZING LOUD] I"
+   ]
+  },
+  {
+   "date": "2025-07-05",
+   "dow": "토",
+   "exit_start": "20:40",
+   "wave_cars": 1114,
+   "sample": 758,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.454,
+    "남2": 0.235,
+    "북2": 0.311
+   },
+   "entry_share": {
+    "동2": 0.394,
+    "남2": 0.166,
+    "북2": 0.439
+   },
+   "clear_min": {
+    "동2": [
+     37,
+     85
+    ],
+    "남2": [
+     33,
+     74
+    ],
+    "북2": [
+     33,
+     72
+    ]
+   },
+   "peak10": {
+    "동2": 76,
+    "남2": 60,
+    "북2": 59
+   },
+   "events": [
+    "2025 RIIZE CONCERT TOUR [RIIZING LOUD] I"
+   ]
+  },
+  {
+   "date": "2025-07-06",
+   "dow": "일",
+   "exit_start": "18:40",
+   "wave_cars": 1235,
+   "sample": 840,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.442,
+    "남2": 0.195,
+    "북2": 0.363
+   },
+   "entry_share": {
+    "동2": 0.36,
+    "남2": 0.235,
+    "북2": 0.406
+   },
+   "clear_min": {
+    "동2": [
+     42,
+     105
+    ],
+    "남2": [
+     64,
+     104
+    ],
+    "북2": [
+     46,
+     101
+    ]
+   },
+   "peak10": {
+    "동2": 66,
+    "남2": 59,
+    "북2": 59
+   },
+   "events": [
+    "2025 RIIZE CONCERT TOUR [RIIZING LOUD] I"
+   ]
+  },
+  {
+   "date": "2025-07-11",
+   "dow": "금",
+   "exit_start": "22:30",
+   "wave_cars": 807,
+   "sample": 549,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.472,
+    "남2": 0.157,
+    "북2": 0.372
+   },
+   "entry_share": {
+    "동2": 0.326,
+    "남2": 0.155,
+    "북2": 0.519
+   },
+   "clear_min": {
+    "동2": [
+     30,
+     76
+    ],
+    "남2": [
+     17,
+     36
+    ],
+    "북2": [
+     19,
+     64
+    ]
+   },
+   "peak10": {
+    "동2": 71,
+    "남2": 63,
+    "북2": 75
+   },
+   "events": [
+    "HIGHLIGHT LIVE 2025 [RIDE OR DIE]"
+   ]
+  },
+  {
+   "date": "2025-07-12",
+   "dow": "토",
+   "exit_start": "20:50",
+   "wave_cars": 1132,
+   "sample": 770,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.421,
+    "남2": 0.197,
+    "북2": 0.382
+   },
+   "entry_share": {
+    "동2": 0.331,
+    "남2": 0.181,
+    "북2": 0.488
+   },
+   "clear_min": {
+    "동2": [
+     40,
+     99
+    ],
+    "남2": [
+     38,
+     60
+    ],
+    "북2": [
+     41,
+     84
+    ]
+   },
+   "peak10": {
+    "동2": 81,
+    "남2": 57,
+    "북2": 88
+   },
+   "events": [
+    "HIGHLIGHT LIVE 2025 [RIDE OR DIE]"
+   ]
+  },
+  {
+   "date": "2025-07-13",
+   "dow": "일",
+   "exit_start": "20:30",
+   "wave_cars": 1267,
+   "sample": 862,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.427,
+    "남2": 0.226,
+    "북2": 0.347
+   },
+   "entry_share": {
+    "동2": 0.376,
+    "남2": 0.173,
+    "북2": 0.451
+   },
+   "clear_min": {
+    "동2": [
+     34,
+     92
+    ],
+    "남2": [
+     21,
+     51
+    ],
+    "북2": [
+     28,
+     77
+    ]
+   },
+   "peak10": {
+    "동2": 74,
+    "남2": 96,
+    "북2": 76
+   },
+   "events": [
+    "HIGHLIGHT LIVE 2025 [RIDE OR DIE]"
+   ]
+  },
+  {
+   "date": "2025-07-18",
+   "dow": "금",
+   "exit_start": "23:20",
+   "wave_cars": 809,
+   "sample": 550,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.429,
+    "남2": 0.225,
+    "북2": 0.345
+   },
+   "entry_share": {
+    "동2": 0.362,
+    "남2": 0.164,
+    "북2": 0.475
+   },
+   "clear_min": {
+    "동2": [
+     28,
+     100
+    ],
+    "남2": [
+     21,
+     36
+    ],
+    "북2": [
+     27,
+     91
+    ]
+   },
+   "peak10": {
+    "동2": 68,
+    "남2": 57,
+    "북2": 54
+   },
+   "events": [
+    "2025 MONSTA X CONNECT X"
+   ]
+  },
+  {
+   "date": "2025-07-19",
+   "dow": "토",
+   "exit_start": "21:00",
+   "wave_cars": 1014,
+   "sample": 690,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.409,
+    "남2": 0.22,
+    "북2": 0.371
+   },
+   "entry_share": {
+    "동2": 0.355,
+    "남2": 0.142,
+    "북2": 0.503
+   },
+   "clear_min": {
+    "동2": [
+     26,
+     68
+    ],
+    "남2": [
+     20,
+     37
+    ],
+    "북2": [
+     24,
+     66
+    ]
+   },
+   "peak10": {
+    "동2": 74,
+    "남2": 60,
+    "북2": 68
+   },
+   "events": [
+    "2025 MONSTA X CONNECT X"
+   ]
+  },
+  {
+   "date": "2025-07-20",
+   "dow": "일",
+   "exit_start": "19:00",
+   "wave_cars": 1050,
+   "sample": 714,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.493,
+    "남2": 0.189,
+    "북2": 0.318
+   },
+   "entry_share": {
+    "동2": 0.38,
+    "남2": 0.171,
+    "북2": 0.45
+   },
+   "clear_min": {
+    "동2": [
+     47,
+     104
+    ],
+    "남2": [
+     36,
+     95
+    ],
+    "북2": [
+     45,
+     103
+    ]
+   },
+   "peak10": {
+    "동2": 72,
+    "남2": 50,
+    "북2": 56
+   },
+   "events": [
+    "2025 MONSTA X CONNECT X"
+   ]
+  },
+  {
+   "date": "2025-07-25",
+   "dow": "금",
+   "exit_start": "22:10",
+   "wave_cars": 1147,
+   "sample": 780,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.433,
+    "남2": 0.208,
+    "북2": 0.359
+   },
+   "entry_share": {
+    "동2": 0.354,
+    "남2": 0.219,
+    "북2": 0.427
+   },
+   "clear_min": {
+    "동2": [
+     34,
+     83
+    ],
+    "남2": [
+     20,
+     44
+    ],
+    "북2": [
+     24,
+     64
+    ]
+   },
+   "peak10": {
+    "동2": 78,
+    "남2": 57,
+    "북2": 76
+   },
+   "events": [
+    "BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL",
+    "2025 WINNER CONCERT ［IN OUR CIRCLE］"
+   ]
+  },
+  {
+   "date": "2025-07-26",
+   "dow": "토",
+   "exit_start": "21:00",
+   "wave_cars": 1084,
+   "sample": 737,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.442,
+    "남2": 0.22,
+    "북2": 0.338
+   },
+   "entry_share": {
+    "동2": 0.355,
+    "남2": 0.194,
+    "북2": 0.45
+   },
+   "clear_min": {
+    "동2": [
+     36,
+     84
+    ],
+    "남2": [
+     27,
+     74
+    ],
+    "북2": [
+     28,
+     75
+    ]
+   },
+   "peak10": {
+    "동2": 76,
+    "남2": 50,
+    "북2": 63
+   },
+   "events": [
+    "BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL",
+    "2025 WINNER CONCERT ［IN OUR CIRCLE］"
+   ]
+  },
+  {
+   "date": "2025-07-27",
+   "dow": "일",
+   "exit_start": "20:30",
+   "wave_cars": 1003,
+   "sample": 682,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.452,
+    "남2": 0.191,
+    "북2": 0.358
+   },
+   "entry_share": {
+    "동2": 0.4,
+    "남2": 0.18,
+    "북2": 0.419
+   },
+   "clear_min": {
+    "동2": [
+     29,
+     92
+    ],
+    "남2": [
+     16,
+     83
+    ],
+    "북2": [
+     28,
+     90
+    ]
+   },
+   "peak10": {
+    "동2": 79,
+    "남2": 43,
+    "북2": 56
+   },
+   "events": [
+    "BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL",
+    "2025 WINNER CONCERT ［IN OUR CIRCLE］"
+   ]
+  },
+  {
+   "date": "2025-08-02",
+   "dow": "토",
+   "exit_start": "20:20",
+   "wave_cars": 1341,
+   "sample": 296,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.432,
+    "남2": 0.216,
+    "북2": 0.351
+   },
+   "entry_share": {
+    "동2": 0.351,
+    "남2": 0.216,
+    "북2": 0.432
+   },
+   "clear_min": {
+    "동2": [
+     39,
+     86
+    ],
+    "남2": [
+     29,
+     70
+    ],
+    "북2": [
+     27,
+     60
+    ]
+   },
+   "peak10": {
+    "동2": 104,
+    "남2": 91,
+    "북2": 86
+   },
+   "events": [
+    "그룹사운드 잔나비 앵콜 콘서트 <모든소년소녀들 2125>",
+    "2025 WayV Concert Tour [NO Way OUT] in S",
+    "2025 ONEW WORLD TOUR [ONEW THE LIVE : PE"
+   ]
+  },
+  {
+   "date": "2025-08-03",
+   "dow": "일",
+   "exit_start": "20:30",
+   "wave_cars": 1124,
+   "sample": 248,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.395,
+    "남2": 0.21,
+    "북2": 0.395
+   },
+   "entry_share": {
+    "동2": 0.331,
+    "남2": 0.177,
+    "북2": 0.492
+   },
+   "clear_min": {
+    "동2": [
+     33,
+     76
+    ],
+    "남2": [
+     26,
+     45
+    ],
+    "북2": [
+     32,
+     71
+    ]
+   },
+   "peak10": {
+    "동2": 100,
+    "남2": 77,
+    "북2": 82
+   },
+   "events": [
+    "2025 WayV Concert Tour [NO Way OUT] in S",
+    "2025 ONEW WORLD TOUR [ONEW THE LIVE : PE",
+    "그룹사운드 잔나비 앵콜 콘서트 <모든소년소녀들 2125>"
+   ]
+  },
+  {
+   "date": "2025-08-08",
+   "dow": "금",
+   "exit_start": "21:50",
+   "wave_cars": 757,
+   "sample": 167,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.461,
+    "남2": 0.114,
+    "북2": 0.425
+   },
+   "entry_share": {
+    "동2": 0.329,
+    "남2": 0.156,
+    "북2": 0.515
+   },
+   "clear_min": {
+    "동2": [
+     30,
+     91
+    ],
+    "남2": [
+     25,
+     34
+    ],
+    "북2": [
+     20,
+     73
+    ]
+   },
+   "peak10": {
+    "동2": 86,
+    "남2": 32,
+    "북2": 86
+   },
+   "events": [
+    "THE BOYZ〈THE BLAZE〉WORLD TOUR in SEOUL"
+   ]
+  },
+  {
+   "date": "2025-08-09",
+   "dow": "토",
+   "exit_start": "20:30",
+   "wave_cars": 1128,
+   "sample": 249,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.434,
+    "남2": 0.209,
+    "북2": 0.357
+   },
+   "entry_share": {
+    "동2": 0.398,
+    "남2": 0.205,
+    "북2": 0.398
+   },
+   "clear_min": {
+    "동2": [
+     38,
+     88
+    ],
+    "남2": [
+     26,
+     80
+    ],
+    "북2": [
+     32,
+     68
+    ]
+   },
+   "peak10": {
+    "동2": 77,
+    "남2": 59,
+    "북2": 100
+   },
+   "events": [
+    "THE BOYZ〈THE BLAZE〉WORLD TOUR in SEOUL",
+    "2025 10CM 단독공연 〈5.0〉",
+    "2025 KANGDANIEL CONCERT ［ACT : NEW EPISO"
+   ]
+  },
+  {
+   "date": "2025-08-10",
+   "dow": "일",
+   "exit_start": "21:40",
+   "wave_cars": 616,
+   "sample": 136,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.566,
+    "남2": 0.066,
+    "북2": 0.368
+   },
+   "entry_share": {
+    "동2": 0.338,
+    "남2": 0.169,
+    "북2": 0.493
+   },
+   "clear_min": {
+    "동2": [
+     31,
+     109
+    ],
+    "북2": [
+     19,
+     83
+    ]
+   },
+   "peak10": {
+    "동2": 63,
+    "남2": 18,
+    "북2": 68
+   },
+   "events": [
+    "THE BOYZ〈THE BLAZE〉WORLD TOUR in SEOUL",
+    "2025 10CM 단독공연 〈5.0〉",
+    "2025 KANGDANIEL CONCERT ［ACT : NEW EPISO"
+   ]
+  },
+  {
+   "date": "2025-08-15",
+   "dow": "금",
+   "exit_start": "22:30",
+   "wave_cars": 893,
+   "sample": 197,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.452,
+    "남2": 0.152,
+    "북2": 0.396
+   },
+   "entry_share": {
+    "동2": 0.355,
+    "남2": 0.188,
+    "북2": 0.457
+   },
+   "clear_min": {
+    "동2": [
+     31,
+     66
+    ],
+    "남2": [
+     26,
+     44
+    ],
+    "북2": [
+     29,
+     58
+    ]
+   },
+   "peak10": {
+    "동2": 86,
+    "남2": 41,
+    "북2": 77
+   },
+   "events": [
+    "2025 PLAVE Asia Tour ［DASH: Quantum Leap"
+   ]
+  },
+  {
+   "date": "2025-08-16",
+   "dow": "토",
+   "exit_start": "21:00",
+   "wave_cars": 974,
+   "sample": 215,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.553,
+    "남2": 0.158,
+    "북2": 0.288
+   },
+   "entry_share": {
+    "동2": 0.391,
+    "남2": 0.209,
+    "북2": 0.4
+   },
+   "clear_min": {
+    "동2": [
+     33,
+     70
+    ],
+    "남2": [
+     18,
+     69
+    ],
+    "북2": [
+     22,
+     68
+    ]
+   },
+   "peak10": {
+    "동2": 91,
+    "남2": 41,
+    "북2": 54
+   },
+   "events": [
+    "2025 TAEMIN FANMEETING [CLASS-MATE]",
+    "2025 NAM WOO HYUN CONCERT <식목일5 - 나무高 :T",
+    "2025 PLAVE Asia Tour ［DASH: Quantum Leap"
+   ]
+  },
+  {
+   "date": "2025-08-17",
+   "dow": "일",
+   "exit_start": "20:00",
+   "wave_cars": 1083,
+   "sample": 239,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.473,
+    "남2": 0.201,
+    "북2": 0.326
+   },
+   "entry_share": {
+    "동2": 0.347,
+    "남2": 0.23,
+    "북2": 0.423
+   },
+   "clear_min": {
+    "동2": [
+     32,
+     77
+    ],
+    "남2": [
+     18,
+     38
+    ],
+    "북2": [
+     28,
+     65
+    ]
+   },
+   "peak10": {
+    "동2": 95,
+    "남2": 77,
+    "북2": 73
+   },
+   "events": [
+    "2025 TAEMIN FANMEETING [CLASS-MATE]",
+    "2025 NAM WOO HYUN CONCERT <식목일5 - 나무高 :T",
+    "2025 PLAVE Asia Tour ［DASH: Quantum Leap"
+   ]
+  },
+  {
+   "date": "2025-08-22",
+   "dow": "금",
+   "exit_start": "23:30",
+   "wave_cars": 367,
+   "sample": 81,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.457,
+    "남2": 0.21,
+    "북2": 0.333
+   },
+   "entry_share": {
+    "동2": 0.37,
+    "남2": 0.111,
+    "북2": 0.519
+   },
+   "clear_min": {
+    "동2": [
+     20,
+     58
+    ],
+    "북2": [
+     9,
+     30
+    ]
+   },
+   "peak10": {
+    "동2": 41,
+    "남2": 41,
+    "북2": 36
+   },
+   "events": [
+    "SUPER JUNIOR 20th Anniversary TOUR 〈SUPE"
+   ]
+  },
+  {
+   "date": "2025-08-23",
+   "dow": "토",
+   "exit_start": "15:00",
+   "wave_cars": 852,
+   "sample": 188,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.399,
+    "남2": 0.234,
+    "북2": 0.367
+   },
+   "entry_share": {
+    "동2": 0.293,
+    "남2": 0.239,
+    "북2": 0.468
+   },
+   "clear_min": {
+    "동2": [
+     55,
+     89
+    ],
+    "남2": [
+     50,
+     105
+    ],
+    "북2": [
+     45,
+     99
+    ]
+   },
+   "peak10": {
+    "동2": 59,
+    "남2": 27,
+    "북2": 36
+   },
+   "events": [
+    "SUPER JUNIOR 20th Anniversary TOUR 〈SUPE"
+   ]
+  },
+  {
+   "date": "2025-08-24",
+   "dow": "일",
+   "exit_start": "15:00",
+   "wave_cars": 847,
+   "sample": 187,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.412,
+    "남2": 0.246,
+    "북2": 0.342
+   },
+   "entry_share": {
+    "동2": 0.353,
+    "남2": 0.246,
+    "북2": 0.401
+   },
+   "clear_min": {
+    "동2": [
+     54,
+     100
+    ],
+    "남2": [
+     48,
+     90
+    ],
+    "북2": [
+     64,
+     111
+    ]
+   },
+   "peak10": {
+    "동2": 68,
+    "남2": 45,
+    "북2": 50
+   },
+   "events": [
+    "SUPER JUNIOR 20th Anniversary TOUR 〈SUPE"
+   ]
+  },
+  {
+   "date": "2025-08-29",
+   "dow": "금",
+   "exit_start": "22:40",
+   "wave_cars": 780,
+   "sample": 172,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.378,
+    "남2": 0.262,
+    "북2": 0.36
+   },
+   "entry_share": {
+    "동2": 0.291,
+    "남2": 0.174,
+    "북2": 0.535
+   },
+   "clear_min": {
+    "동2": [
+     28,
+     73
+    ],
+    "남2": [
+     20,
+     36
+    ],
+    "북2": [
+     23,
+     46
+    ]
+   },
+   "peak10": {
+    "동2": 77,
+    "남2": 77,
+    "북2": 63
+   },
+   "events": [
+    "2025 aespa LIVE TOUR - SYNK : aeXIS LINE"
+   ]
+  },
+  {
+   "date": "2025-08-30",
+   "dow": "토",
+   "exit_start": "21:00",
+   "wave_cars": 1156,
+   "sample": 255,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.4,
+    "남2": 0.263,
+    "북2": 0.337
+   },
+   "entry_share": {
+    "동2": 0.392,
+    "남2": 0.212,
+    "북2": 0.396
+   },
+   "clear_min": {
+    "동2": [
+     28,
+     60
+    ],
+    "남2": [
+     20,
+     39
+    ],
+    "북2": [
+     16,
+     47
+    ]
+   },
+   "peak10": {
+    "동2": 86,
+    "남2": 63,
+    "북2": 77
+   },
+   "events": [
+    "2025 aespa LIVE TOUR - SYNK : aeXIS LINE",
+    "이승환 35주년 콘서트 HEAVEN [ ENCORE ] - 서울"
+   ]
+  },
+  {
+   "date": "2025-09-06",
+   "dow": "토",
+   "exit_start": "20:50",
+   "wave_cars": 1073,
+   "sample": 245,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.388,
+    "남2": 0.269,
+    "북2": 0.343
+   },
+   "entry_share": {
+    "동2": 0.265,
+    "남2": 0.233,
+    "북2": 0.502
+   },
+   "clear_min": {
+    "동2": [
+     24,
+     83
+    ],
+    "남2": [
+     18,
+     55
+    ],
+    "북2": [
+     22,
+     70
+    ]
+   },
+   "peak10": {
+    "동2": 79,
+    "남2": 83,
+    "북2": 83
+   },
+   "events": [
+    "Someday Festival 2025 - week 1",
+    "크리스토퍼 내한공연 CHRISTOPHER LIVE IN SEOUL 202"
+   ]
+  },
+  {
+   "date": "2025-09-07",
+   "dow": "일",
+   "exit_start": "20:40",
+   "wave_cars": 723,
+   "sample": 165,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.461,
+    "남2": 0.224,
+    "북2": 0.315
+   },
+   "entry_share": {
+    "동2": 0.424,
+    "남2": 0.176,
+    "북2": 0.4
+   },
+   "clear_min": {
+    "동2": [
+     31,
+     99
+    ],
+    "남2": [
+     32,
+     64
+    ],
+    "북2": [
+     44,
+     93
+    ]
+   },
+   "peak10": {
+    "동2": 48,
+    "남2": 26,
+    "북2": 66
+   },
+   "events": [
+    "Someday Festival 2025 - week 1"
+   ]
+  },
+  {
+   "date": "2025-09-13",
+   "dow": "토",
+   "exit_start": "20:10",
+   "wave_cars": 1590,
+   "sample": 363,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.342,
+    "남2": 0.311,
+    "북2": 0.347
+   },
+   "entry_share": {
+    "동2": 0.369,
+    "남2": 0.201,
+    "북2": 0.43
+   },
+   "clear_min": {
+    "동2": [
+     30,
+     80
+    ],
+    "남2": [
+     21,
+     54
+    ],
+    "북2": [
+     24,
+     74
+    ]
+   },
+   "peak10": {
+    "동2": 109,
+    "남2": 114,
+    "북2": 92
+   },
+   "events": [
+    "KB 조이올팍 페스티벌 2025",
+    "Gen Hoshino presents MAD HOPE Asia Tour "
+   ]
+  },
+  {
+   "date": "2025-09-14",
+   "dow": "일",
+   "exit_start": "19:20",
+   "wave_cars": 1476,
+   "sample": 337,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.341,
+    "남2": 0.326,
+    "북2": 0.332
+   },
+   "entry_share": {
+    "동2": 0.383,
+    "남2": 0.199,
+    "북2": 0.418
+   },
+   "clear_min": {
+    "동2": [
+     42,
+     76
+    ],
+    "남2": [
+     36,
+     64
+    ],
+    "북2": [
+     38,
+     73
+    ]
+   },
+   "peak10": {
+    "동2": 83,
+    "남2": 88,
+    "북2": 105
+   },
+   "events": [
+    "KB 조이올팍 페스티벌 2025",
+    "Gen Hoshino presents MAD HOPE Asia Tour "
+   ]
+  },
+  {
+   "date": "2025-09-20",
+   "dow": "토",
+   "exit_start": "20:40",
+   "wave_cars": 1480,
+   "sample": 338,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.334,
+    "남2": 0.278,
+    "북2": 0.388
+   },
+   "entry_share": {
+    "동2": 0.453,
+    "남2": 0.201,
+    "북2": 0.346
+   },
+   "clear_min": {
+    "동2": [
+     50,
+     111
+    ],
+    "남2": [
+     36,
+     89
+    ],
+    "북2": [
+     42,
+     106
+    ]
+   },
+   "peak10": {
+    "동2": 66,
+    "남2": 61,
+    "북2": 83
+   },
+   "events": [
+    "KB 조이올팍 페스티벌 2025"
+   ]
+  },
+  {
+   "date": "2025-09-21",
+   "dow": "일",
+   "exit_start": "20:50",
+   "wave_cars": 1362,
+   "sample": 311,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.36,
+    "남2": 0.267,
+    "북2": 0.373
+   },
+   "entry_share": {
+    "동2": 0.437,
+    "남2": 0.248,
+    "북2": 0.315
+   },
+   "clear_min": {
+    "동2": [
+     42,
+     88
+    ],
+    "남2": [
+     25,
+     58
+    ],
+    "북2": [
+     40,
+     86
+    ]
+   },
+   "peak10": {
+    "동2": 66,
+    "남2": 61,
+    "북2": 61
+   },
+   "events": [
+    "KB 조이올팍 페스티벌 2025"
+   ]
+  },
+  {
+   "date": "2025-09-26",
+   "dow": "금",
+   "exit_start": "21:20",
+   "wave_cars": 1239,
+   "sample": 283,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.41,
+    "남2": 0.24,
+    "북2": 0.35
+   },
+   "entry_share": {
+    "동2": 0.371,
+    "남2": 0.24,
+    "북2": 0.389
+   },
+   "clear_min": {
+    "동2": [
+     36,
+     74
+    ],
+    "남2": [
+     29,
+     49
+    ],
+    "북2": [
+     28,
+     57
+    ]
+   },
+   "peak10": {
+    "동2": 79,
+    "남2": 74,
+    "북2": 66
+   },
+   "events": [
+    "2025 KEYLAND : Uncanny Valley"
+   ]
+  },
+  {
+   "date": "2025-09-27",
+   "dow": "토",
+   "exit_start": "20:20",
+   "wave_cars": 1423,
+   "sample": 325,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.434,
+    "남2": 0.292,
+    "북2": 0.274
+   },
+   "entry_share": {
+    "동2": 0.338,
+    "남2": 0.314,
+    "북2": 0.348
+   },
+   "clear_min": {
+    "동2": [
+     38,
+     96
+    ],
+    "남2": [
+     44,
+     77
+    ],
+    "북2": [
+     43,
+     83
+    ]
+   },
+   "peak10": {
+    "동2": 83,
+    "남2": 61,
+    "북2": 79
+   },
+   "events": [
+    "2025 KEYLAND : Uncanny Valley"
+   ]
+  },
+  {
+   "date": "2025-09-28",
+   "dow": "일",
+   "exit_start": "21:00",
+   "wave_cars": 937,
+   "sample": 214,
+   "complete_day": false,
+   "exit_share": {
+    "동2": 0.369,
+    "남2": 0.299,
+    "북2": 0.332
+   },
+   "entry_share": {
+    "동2": 0.35,
+    "남2": 0.294,
+    "북2": 0.355
+   },
+   "clear_min": {
+    "동2": [
+     21,
+     59
+    ],
+    "남2": [
+     24,
+     55
+    ],
+    "북2": [
+     22,
+     72
+    ]
+   },
+   "peak10": {
+    "동2": 83,
+    "남2": 57,
+    "북2": 66
+   },
+   "events": [
+    "2025 KEYLAND : Uncanny Valley"
+   ]
+  },
+  {
+   "date": "2025-10-03",
+   "dow": "금",
+   "exit_start": "22:20",
+   "wave_cars": 802,
+   "sample": 802,
+   "complete_day": true,
+   "exit_share": {
+    "동2": 0.459,
+    "남2": 0.157,
+    "북2": 0.384
+   },
+   "entry_share": {
+    "동2": 0.365,
+    "남2": 0.136,
+    "북2": 0.499
+   },
+   "clear_min": {
+    "동2": [
+     28,
+     72
+    ],
+    "남2": [
+     18,
+     32
+    ],
+    "북2": [
+     21,
+     63
+    ]
+   },
+   "peak10": {
+    "동2": 66,
+    "남2": 45,
+    "북2": 69
+   },
+   "events": [
+    "2025 QWER 1ST WORLDTOUR [ROCKATION]",
+    "허용별 콘서트 : 보컬 전쟁 시즌2 The War of Vocalists",
+    "2025 ZEROBASEONE WORLD TOUR ［HERE ＆ NOW］"
+   ]
+  },
+  {
+   "date": "2025-10-04",
+   "dow": "토",
+   "exit_start": "20:50",
+   "wave_cars": 705,
+   "sample": 705,
+   "complete_day": true,
+   "exit_share": {
+    "동2": 0.475,
+    "남2": 0.105,
+    "북2": 0.42
+   },
+   "entry_share": {
+    "동2": 0.389,
+    "남2": 0.169,
+    "북2": 0.443
+   },
+   "clear_min": {
+    "동2": [
+     28,
+     82
+    ],
+    "북2": [
+     26,
+     72
+    ]
+   },
+   "peak10": {
+    "동2": 60,
+    "남2": 16,
+    "북2": 59
+   },
+   "events": [
+    "2025 QWER 1ST WORLDTOUR [ROCKATION]",
+    "2025 ZEROBASEONE WORLD TOUR ［HERE ＆ NOW］"
+   ]
+  },
+  {
+   "date": "2025-10-05",
+   "dow": "일",
+   "exit_start": "20:10",
+   "wave_cars": 1073,
+   "sample": 1073,
+   "complete_day": true,
+   "exit_share": {
+    "동2": 0.418,
+    "남2": 0.218,
+    "북2": 0.363
+   },
+   "entry_share": {
+    "동2": 0.396,
+    "남2": 0.181,
+    "북2": 0.423
+   },
+   "clear_min": {
+    "동2": [
+     29,
+     81
+    ],
+    "남2": [
+     12,
+     62
+    ],
+    "북2": [
+     27,
+     85
+    ]
+   },
+   "peak10": {
+    "동2": 65,
+    "남2": 68,
+    "북2": 68
+   },
+   "events": [
+    "2025 QWER 1ST WORLDTOUR [ROCKATION]",
+    "2025 ZEROBASEONE WORLD TOUR ［HERE ＆ NOW］"
+   ]
+  },
+  {
+   "date": "2025-12-05",
+   "dow": "금",
+   "exit_start": "23:40",
+   "wave_cars": 1876,
+   "sample": 1876,
+   "complete_day": true,
+   "exit_share": {
+    "동2": 0.335,
+    "남2": 0.397,
+    "북2": 0.269
+   },
+   "entry_share": {
+    "동2": 0.341,
+    "남2": 0.201,
+    "북2": 0.458
+   },
+   "clear_min": {
+    "동2": [
+     35,
+     72
+    ],
+    "남2": [
+     26,
+     58
+    ],
+    "북2": [
+     34,
+     69
+    ]
+   },
+   "peak10": {
+    "동2": 80,
+    "남2": 122,
+    "북2": 70
+   },
+   "events": [
+    "2025 god CONCERT < ICONIC BOX > - 서울",
+    "2025 정승환의 안녕",
+    "겨울"
+   ]
+  },
+  {
+   "date": "2025-12-06",
+   "dow": "토",
+   "exit_start": "21:40",
+   "wave_cars": 2073,
+   "sample": 2073,
+   "complete_day": true,
+   "exit_share": {
+    "동2": 0.345,
+    "남2": 0.358,
+    "북2": 0.297
+   },
+   "entry_share": {
+    "동2": 0.316,
+    "남2": 0.174,
+    "북2": 0.51
+   },
+   "clear_min": {
+    "동2": [
+     37,
+     70
+    ],
+    "남2": [
+     30,
+     57
+    ],
+    "북2": [
+     27,
+     58
+    ]
+   },
+   "peak10": {
+    "동2": 93,
+    "남2": 123,
+    "북2": 93
+   },
+   "events": [
+    "2025 god CONCERT < ICONIC BOX > - 서울",
+    "2025 정승환의 안녕",
+    "겨울",
+    "2025 손태진 전국투어 콘서트 〈It‘s Son Time〉"
+   ]
+  },
+  {
+   "date": "2025-12-07",
+   "dow": "일",
+   "exit_start": "21:00",
+   "wave_cars": 1636,
+   "sample": 1636,
+   "complete_day": true,
+   "exit_share": {
+    "동2": 0.317,
+    "남2": 0.38,
+    "북2": 0.303
+   },
+   "entry_share": {
+    "동2": 0.322,
+    "남2": 0.164,
+    "북2": 0.514
+   },
+   "clear_min": {
+    "동2": [
+     35,
+     59
+    ],
+    "남2": [
+     24,
+     48
+    ],
+    "북2": [
+     29,
+     55
+    ]
+   },
+   "peak10": {
+    "동2": 89,
+    "남2": 112,
+    "북2": 75
+   },
+   "events": [
+    "2025 손태진 전국투어 콘서트 〈It‘s Son Time〉",
+    "2025 god CONCERT < ICONIC BOX > - 서울",
+    "2025 정승환의 안녕",
+    "겨울"
+   ]
+  }
+ ]
+}

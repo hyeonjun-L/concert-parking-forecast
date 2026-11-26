@@ -1,0 +1,746 @@
+{
+ "type": "FeatureCollection",
+ "name": "olympic_park_places",
+ "properties": {
+  "created": "2026-11-26",
+  "version": 2,
+  "sources": "© OpenStreetMap contributors(ODbL), Overpass API 2026-06-01 기준 자료 / 올림픽공원 안내도(www.ksponco.or.kr/map) 출입구·주차장 위치 / 올림픽공원 누리집 주차 안내",
+  "georeference": "안내도 화면 좌표(data-x, data-y)를 OSM 건물 11곳(KSPO DOME, 핸드볼경기장, 우리금융아트홀, 벨로드롬, 올림픽홀, 테니스경기장, 수영장, 88호수 수변무대, 소마미술관, 한성백제박물관, 세계평화의문)에 1차 변환으로 맞춤. 기준점 잔차 32~71m, OSM 위치를 아는 문 4곳으로 확인한 오차 52~121m",
+  "confidence": "높음: OSM 이름 일치 / 중간: OSM 근처 지물로 대신 / 개략(약 100m): 안내도 위치를 지도에 맞춘 값",
+  "not_included": "P11(안내도 목록에 없음)"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.123812,
+     37.526
+    ]
+   },
+   "properties": {
+    "kind": "gate",
+    "name": "북1문",
+    "source": "OpenStreetMap node/436812044",
+    "confidence": "높음",
+    "role": "보행(추정)",
+    "map_xy": [
+     262,
+     15
+    ],
+    "map_info": "올림픽공원역 1번 출구에서 한국체육대학을 돌아 강동대로 방면 성내유수지 체육공원 가기전"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.128041,
+     37.524095
+    ]
+   },
+   "properties": {
+    "kind": "gate",
+    "name": "북2문",
+    "source": "OpenStreetMap node/2477239844",
+    "confidence": "높음",
+    "role": "차량·보행, 본 주차장",
+    "map_xy": [
+     485,
+     15
+    ],
+    "map_info": "올림픽공원역 1번 출구에서 한국체육대학을 돌아 강동대로 방면"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.131192,
+     37.516072
+    ]
+   },
+   "properties": {
+    "kind": "gate",
+    "name": "동1문",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "role": "보행(추정)",
+    "map_xy": [
+     885,
+     275
+    ],
+    "map_info": "양재대로 1233 올림픽공원역"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.13056,
+     37.515215
+    ]
+   },
+   "properties": {
+    "kind": "gate",
+    "name": "동2문",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "role": "차량·보행, 본 주차장",
+    "map_xy": [
+     885,
+     335
+    ],
+    "map_info": "양재대로 1233 올림픽공원역"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.127874,
+     37.511575
+    ]
+   },
+   "properties": {
+    "kind": "gate",
+    "name": "동3문",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "role": "보행(추정)",
+    "map_xy": [
+     885,
+     590
+    ],
+    "map_info": "장미광장 근처"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.127063,
+     37.511599
+    ]
+   },
+   "properties": {
+    "kind": "gate",
+    "name": "남1문",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "role": "보행(추정)",
+    "map_xy": [
+     850,
+     610
+    ],
+    "map_info": "장미광장 근처"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.12197,
+     37.51449
+    ]
+   },
+   "properties": {
+    "kind": "gate",
+    "name": "남2문",
+    "source": "OpenStreetMap node/357888238 버스정류장 「올림픽공원남2문」",
+    "confidence": "중간(약 50m)",
+    "role": "차량·보행, 본 주차장",
+    "map_xy": [
+     570,
+     610
+    ],
+    "map_info": "한성백제박물관과 들꽃마루 사이(밸로드롬 입구)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.11883,
+     37.515851
+    ]
+   },
+   "properties": {
+    "kind": "gate",
+    "name": "남3문",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "role": "차량, 소마미술관 지하주차장",
+    "map_xy": [
+     370,
+     610
+    ],
+    "map_info": "소마미술관과 한성백제박물관 사이"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.115988,
+     37.51639
+    ]
+   },
+   "properties": {
+    "kind": "gate",
+    "name": "남4문",
+    "source": "OpenStreetMap node/414684795",
+    "confidence": "높음",
+    "role": "차량, 남4문 주차장",
+    "map_xy": [
+     225,
+     610
+    ],
+    "map_info": "한성백제역 2번 출구 근처"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.114038,
+     37.520593
+    ]
+   },
+   "properties": {
+    "kind": "gate",
+    "name": "서1문",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "role": "차량(별도 주차장, 추정)",
+    "map_xy": [
+     20,
+     495
+    ],
+    "map_info": "올림픽회관 근처"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.115123,
+     37.522064
+    ]
+   },
+   "properties": {
+    "kind": "gate",
+    "name": "서2문",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "role": "차량, 서2문 주차장",
+    "map_xy": [
+     20,
+     392
+    ],
+    "map_info": "올림픽파크텔 근처"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.124692,
+     37.515288
+    ]
+   },
+   "properties": {
+    "kind": "parking_zone",
+    "name": "P1",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "map_xy": [
+     635,
+     485
+    ],
+    "map_info": "우리금융아트홀에서 국민체육진흥공단쪽으로 오른편",
+    "lot": "본 주차장",
+    "spaces": 562,
+    "serves": "K-아트홀",
+    "gate_order": "남2문/동2문/북2문",
+    "spaces_source": "올림픽공원 누리집 주차 안내(2026-11-26 확인)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.124194,
+     37.514934
+    ]
+   },
+   "properties": {
+    "kind": "parking_zone",
+    "name": "P1A",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "map_xy": [
+     625,
+     516
+    ],
+    "map_info": "국민체육진흥공단 뒷편(사전무인정산기 17·18 위치)",
+    "lot": "본 주차장",
+    "note": "P1 안의 구역으로 보임(면수 미상)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.125663,
+     37.515319
+    ]
+   },
+   "properties": {
+    "kind": "parking_zone",
+    "name": "P1B",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "map_xy": [
+     675,
+     458
+    ],
+    "map_info": "국민체육진흥공단 뒷편(사전무인정산기 14~16 위치)",
+    "lot": "본 주차장",
+    "note": "P1 안의 구역으로 보임(면수 미상)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.127355,
+     37.515687
+    ]
+   },
+   "properties": {
+    "kind": "parking_zone",
+    "name": "P2",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "map_xy": [
+     735,
+     395
+    ],
+    "map_info": "핸드볼경기장과 올림픽테니스경기장 사이",
+    "lot": "본 주차장",
+    "spaces": 320,
+    "serves": "올림픽홀(올림픽홀 지하주차장 포함)",
+    "gate_order": "동2문/남2문/북2문",
+    "spaces_source": "올림픽공원 누리집 주차 안내(2026-11-26 확인)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.126226,
+     37.522087
+    ]
+   },
+   "properties": {
+    "kind": "parking_zone",
+    "name": "P4",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "map_xy": [
+     488,
+     100
+    ],
+    "map_info": "북2문으로 들어와 올림픽수영장 방면",
+    "lot": "본 주차장",
+    "spaces": 117,
+    "serves": "올림픽수영경기장",
+    "gate_order": "북2문/동2문/남2문",
+    "spaces_source": "올림픽공원 누리집 주차 안내(2026-11-26 확인)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.127926,
+     37.518547
+    ]
+   },
+   "properties": {
+    "kind": "parking_zone",
+    "name": "P5",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "map_xy": [
+     670,
+     235
+    ],
+    "map_info": "올림픽체조경기장 오른편",
+    "lot": "본 주차장",
+    "spaces": 176,
+    "serves": "KSPO DOME",
+    "gate_order": "북2문/동2문/남2문",
+    "spaces_source": "올림픽공원 누리집 주차 안내(2026-11-26 확인)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.126162,
+     37.516639
+    ]
+   },
+   "properties": {
+    "kind": "parking_zone",
+    "name": "P6",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "map_xy": [
+     655,
+     378
+    ],
+    "map_info": "핸드볼경기장 오른편",
+    "lot": "본 주차장",
+    "spaces": 167,
+    "serves": "티켓링크 라이브 아레나",
+    "gate_order": "동2문/북2문/남2문",
+    "spaces_source": "올림픽공원 누리집 주차 안내(2026-11-26 확인)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.123926,
+     37.516177
+    ]
+   },
+   "properties": {
+    "kind": "parking_zone",
+    "name": "P7",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "map_xy": [
+     575,
+     460
+    ],
+    "map_info": "우리금융아트홀과 벨로드롬 사이",
+    "lot": "본 주차장",
+    "spaces": 137,
+    "serves": "우리금융아트홀",
+    "gate_order": "남2문/동2문/북2문",
+    "spaces_source": "올림픽공원 누리집 주차 안내(2026-11-26 확인)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.127469,
+     37.519231
+    ]
+   },
+   "properties": {
+    "kind": "venue",
+    "name": "KSPO DOME(올림픽체조경기장)",
+    "source": "OpenStreetMap way/75956855 (OSM 이름: 올림픽체조경기장)",
+    "confidence": "높음",
+    "nearest_zone": "P5",
+    "zone_spaces": 176,
+    "walk": "1분",
+    "gate_order": "북2문/동2문/남2문",
+    "zone_source": "올림픽공원 누리집 주차 안내(2026-11-26 확인)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1264,
+     37.517346
+    ]
+   },
+   "properties": {
+    "kind": "venue",
+    "name": "티켓링크 라이브 아레나(핸드볼경기장)",
+    "source": "OpenStreetMap way/75956853 (OSM 이름: SK올림픽핸드볼경기장)",
+    "confidence": "높음",
+    "nearest_zone": "P6",
+    "zone_spaces": 167,
+    "walk": "1~2분",
+    "gate_order": "동2문/북2문/남2문",
+    "zone_source": "올림픽공원 누리집 주차 안내(2026-11-26 확인)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.127587,
+     37.514732
+    ]
+   },
+   "properties": {
+    "kind": "venue",
+    "name": "올림픽홀·뮤즈라이브",
+    "source": "OpenStreetMap way/75956846 (OSM 이름: 올림픽홀)",
+    "confidence": "높음",
+    "nearest_zone": "P2, 올림픽홀 지하주차장",
+    "zone_spaces": 320,
+    "walk": "1~2분",
+    "gate_order": "동2문/남2문/북2문",
+    "zone_source": "올림픽공원 누리집 주차 안내(2026-11-26 확인)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.125052,
+     37.516728
+    ]
+   },
+   "properties": {
+    "kind": "venue",
+    "name": "우리금융아트홀(올림픽역도경기장)",
+    "source": "OpenStreetMap way/75956852 (OSM 이름: 우리금융아트홀)",
+    "confidence": "높음",
+    "nearest_zone": "P7",
+    "zone_spaces": 137,
+    "walk": "1~2분",
+    "gate_order": "남2문/동2문/북2문",
+    "zone_source": "올림픽공원 누리집 주차 안내(2026-11-26 확인)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.12664,
+     37.520913
+    ]
+   },
+   "properties": {
+    "kind": "venue",
+    "name": "올림픽수영경기장",
+    "source": "OpenStreetMap way/75956856 (OSM 이름: 올림픽수영경기장)",
+    "confidence": "높음",
+    "nearest_zone": "P4",
+    "zone_spaces": 117,
+    "walk": "1분",
+    "gate_order": "북2문/동2문/남2문",
+    "zone_source": "올림픽공원 누리집 주차 안내(2026-11-26 확인)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.128402,
+     37.515428
+    ]
+   },
+   "properties": {
+    "kind": "venue",
+    "name": "올림픽테니스경기장",
+    "source": "OpenStreetMap relation/8679966 (OSM 이름: 올림픽공원 테니스경기장)",
+    "confidence": "높음",
+    "nearest_zone": "P11",
+    "zone_spaces": 190,
+    "walk": "1~2분",
+    "gate_order": "동2문/남2문/북2문",
+    "zone_source": "올림픽공원 누리집 주차 안내(2026-11-26 확인)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.126695,
+     37.513604
+    ]
+   },
+   "properties": {
+    "kind": "venue",
+    "name": "K-아트홀(태권도공연장)",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "nearest_zone": "P1",
+    "zone_spaces": 562,
+    "walk": "3~4분",
+    "gate_order": "남2문/동2문/북2문",
+    "zone_source": "올림픽공원 누리집 주차 안내(2026-11-26 확인)",
+    "map_xy": [
+     772,
+     518
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.125445,
+     37.521164
+    ]
+   },
+   "properties": {
+    "kind": "venue",
+    "name": "88호수 수변무대",
+    "source": "OpenStreetMap way/609827759",
+    "confidence": "높음"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.123334,
+     37.516907
+    ]
+   },
+   "properties": {
+    "kind": "venue",
+    "name": "벨로드롬",
+    "source": "OpenStreetMap way/75956859",
+    "confidence": "높음"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.115394,
+     37.518313
+    ]
+   },
+   "properties": {
+    "kind": "landmark",
+    "name": "세계평화의문",
+    "source": "OpenStreetMap relation/16563734",
+    "confidence": "높음"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.129651,
+     37.516809
+    ]
+   },
+   "properties": {
+    "kind": "landmark",
+    "name": "만남의 광장",
+    "source": "올림픽공원 안내도(www.ksponco.or.kr/map) 위치를 OSM 기준점 11곳으로 맞춘 값",
+    "confidence": "개략(약 100m)",
+    "map_xy": [
+     797,
+     278
+    ],
+    "map_info": "올림픽공원역 3번출구 방면"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.13072,
+     37.51617
+    ]
+   },
+   "properties": {
+    "kind": "station_exit",
+    "name": "올림픽공원역 3번 출구(5·9호선)",
+    "source": "OpenStreetMap node/3401446009",
+    "confidence": "중간",
+    "note": "OSM 출입구 번호 일치, 역 이름은 위치로 판단(기관 오시는 길 안내의 출구)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.13078,
+     37.51643
+    ]
+   },
+   "properties": {
+    "kind": "station_exit",
+    "name": "올림픽공원역 4번 출구(5·9호선)",
+    "source": "OpenStreetMap node/8227072104",
+    "confidence": "중간",
+    "note": "OSM 출입구 번호 일치, 역 이름은 위치로 판단(기관 오시는 길 안내의 출구)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.11329,
+     37.51771
+    ]
+   },
+   "properties": {
+    "kind": "station_exit",
+    "name": "몽촌토성역 1번 출구(8호선)",
+    "source": "OpenStreetMap node/5873076167",
+    "confidence": "중간",
+    "note": "OSM 출입구 번호 일치, 역 이름은 위치로 판단(기관 오시는 길 안내의 출구)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.11645,
+     37.51668
+    ]
+   },
+   "properties": {
+    "kind": "station_exit",
+    "name": "한성백제역 2번 출구(9호선)",
+    "source": "OpenStreetMap node/6102706378",
+    "confidence": "중간",
+    "note": "OSM 출입구 번호 일치, 역 이름은 위치로 판단(기관 오시는 길 안내의 출구)"
+   }
+  }
+ ]
+}
