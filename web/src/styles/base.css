@@ -1,0 +1,48 @@
+/* 공통 규칙 (구현 메모 0절·7절) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--navy);
+}
+
+a:hover {
+  color: var(--navy-hover);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:where(a, button, [role='tab']):focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}

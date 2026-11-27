@@ -1,0 +1,118 @@
+/* D안 토큰 (web/design/implementation-memo-D.md 1절). 다크 모드는 없어요. */
+:root {
+  /* 색 */
+  --bg: #f2f4f6;
+  --surface: #ffffff;
+  --surface-soft: #f6f7f9;
+  --chip: #eef2f7;
+  --line: #e5e8eb;
+  --border: #e1e5ea;
+  --navy: #1c3d62;
+  --navy-hover: #0f2440;
+  --ink: #191919;
+  --text-sub: #666666;
+  --text-dim: #4a4f57;
+  --text-body2: #444444;
+  --chart-band: #d9e5f2;
+  --chart-ref: #5b636e;
+  --chart-event: #8c96a3;
+  --chart-base: #c9d0d8;
+  --chart-bar: #7d96b4;
+  --gate-east: #257de0;
+  --gate-south: #f47230;
+  --gate-north: #00b894;
+  --outside: #4a4f57;
+  --lot-featured-border: #c9d6e4;
+  --toggle-border: #d5dbe2;
+  --map-bg: #eef1f4; /* 배경 지도 바탕(메모 5-1) */
+  --map-road-label: #5f6874; /* 큰길 이름(메모 5-1) */
+  --empty-dash: #98a2b3;
+  --caution-bg: #fff4d6;
+  --caution-text: #6b4a00;
+  --caution-icon: #8a6100;
+  --badge-pending-bg: #f1f3f5;
+  --badge-pending-text: #4a4f57;
+  --badge-correct-bg: #1c3d62;
+  --badge-correct-text: #ffffff;
+  --badge-split-bg: #f1edff;
+  --badge-split-text: #5b3cc4;
+  --badge-wrong-bg: #ffeded;
+  --badge-wrong-text: #b42318;
+  --badge-void-bg: #ffffff;
+  --badge-void-text: #4a4f57;
+  --badge-void-border: #98a2b3;
+
+  /* 글꼴 */
+  --font-sans: 'Noto Sans KR Variable', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+  /* 글자: 크기 / 줄높이 / 자간 (굵기는 쓰는 곳에서). 데스크톱 값은 아래 미디어 쿼리 */
+  --display-size: 48px;
+  --display-lh: 52px;
+  --display-ls: -1.6px;
+  --display-exit-size: 40px;
+  --display-exit-lh: 46px;
+  --display-exit-ls: -1.2px;
+  --display-compare-size: 36px;
+  --display-compare-lh: 42px;
+  --display-compare-ls: -1px;
+  --display-suffix-size: 22px;
+  --display-suffix-lh: 30px;
+  --number-m-size: 26px;
+  --number-m-lh: 32px;
+  --number-m-ls: -0.8px;
+  --app-title-size: 18px;
+  --app-title-lh: 24px;
+  --app-title-ls: -0.3px;
+  --app-desc-size: 13px;
+  --app-desc-lh: 18px;
+  --card-title-size: 16px;
+  --card-title-lh: 22px;
+  --lot-title-size: 17px;
+  --lot-title-lh: 24px;
+  --metric-title-size: 15px;
+  --metric-title-lh: 21px;
+  --group-title-size: 14px;
+  --group-title-lh: 20px;
+  --date-size: 15px;
+  --date-lh: 20px;
+  --body-size: 14px;
+  --body-lh: 20px;
+  --label-size: 13px;
+  --label-lh: 18px;
+  --caption-size: 12px;
+  --caption-lh: 16px;
+
+  /* 간격 (4 단위) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* 모서리 */
+  --radius-section: 20px;
+  --radius-card: 16px;
+  --radius-control: 14px;
+  --radius-box: 12px;
+  --radius-pill: 999px;
+
+  /* 배치 */
+  --content-max: 1200px;
+  --narrow-max: 600px; /* 768~1023px: 시안이 없어 모바일 배치에 최대 폭만 둬요 */
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --display-size: 56px;
+    --display-lh: 60px;
+    --display-suffix-size: 26px;
+    --display-suffix-lh: 30px;
+    --app-title-size: 24px;
+    --app-title-lh: 32px;
+    --app-desc-size: 15px;
+    --app-desc-lh: 22px;
+  }
+}
