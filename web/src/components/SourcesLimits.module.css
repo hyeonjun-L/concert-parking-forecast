@@ -1,0 +1,90 @@
+/* 자료와 한계 (MobileFull·Desktop 아트보드) */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-section);
+  background: var(--surface);
+}
+
+.title {
+  font-size: var(--card-title-size);
+  line-height: var(--card-title-lh);
+  font-weight: 800;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.notices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-body2);
+}
+
+.notices li {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.bullet {
+  flex: none;
+  width: 4px;
+  height: 4px;
+  margin-top: 9px;
+  border-radius: 50%;
+  background: var(--empty-dash);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-body2);
+}
+
+/* 자료: 데이터(meta.sources) 한 줄씩 */
+.sources {
+  display: flex;
+  flex-direction: column;
+}
+
+.sources strong,
+.label {
+  color: var(--ink);
+}
+
+.side a {
+  overflow-wrap: anywhere;
+}
+
+.entry {
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-box);
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+@media (min-width: 1024px) {
+  .card {
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: var(--space-4) var(--space-10);
+  }
+}
