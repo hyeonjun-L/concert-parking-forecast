@@ -1,0 +1,97 @@
+/* 페이지 여백·블록 간격 (구현 메모 1·2절, 아트보드 MobileFull·Desktop) */
+.page {
+  min-height: 100vh;
+  padding: var(--space-4) var(--space-4) var(--space-8);
+}
+
+.inner {
+  max-width: var(--narrow-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* 모바일: 머리와 날짜가 위아래, 데스크톱: 한 줄(머리 왼쪽, 날짜 오른쪽) */
+.topRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* 고른 날의 내용(탭 패널): 공연 목록 → 본문 두 단 */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* 본문 두 단 (메모 2절): 폭이 좁으면 한 열로 접혀요 */
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.colMain {
+  flex: 7 1 600px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.colSide {
+  flex: 5 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.colSide:empty {
+  display: none;
+}
+
+/* 데이터 못 읽음: 흰 카드 안에 실패 줄 하나 (그래프 카드와 같은 여백) */
+.failCard {
+  padding: 14px var(--space-4) var(--space-4);
+  border-radius: var(--radius-section);
+  background: var(--surface);
+}
+
+@media (min-width: 1024px) {
+  .panel {
+    gap: var(--space-4);
+  }
+
+  .columns {
+    gap: var(--space-4);
+  }
+
+  .colSide:empty {
+    display: flex;
+  }
+
+  .failCard {
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .page {
+    padding: var(--space-8) var(--space-10) 48px;
+  }
+
+  .inner {
+    max-width: var(--content-max);
+    gap: var(--space-4);
+  }
+
+  .topRow {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-4) var(--space-8);
+  }
+}

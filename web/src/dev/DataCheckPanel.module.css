@@ -1,0 +1,63 @@
+.panel {
+  border: 1px dashed var(--empty-dash);
+  border-radius: var(--radius-box);
+  background: var(--surface);
+  padding: var(--space-3);
+  font-size: var(--caption-size);
+  line-height: var(--caption-lh);
+  overflow-x: auto;
+}
+
+.title {
+  font-size: var(--label-size);
+  line-height: var(--label-lh);
+  font-weight: 700;
+  color: var(--text-dim);
+  margin-bottom: var(--space-2);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-3);
+}
+
+.list dt {
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.list dd {
+  margin: 0;
+  word-break: break-all;
+}
+
+.table {
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.table caption {
+  text-align: left;
+  font-weight: 700;
+  color: var(--text-dim);
+  padding-bottom: var(--space-1);
+}
+
+.table th,
+.table td {
+  border-top: 1px solid var(--line);
+  padding: var(--space-1) var(--space-2);
+  text-align: left;
+  font-weight: 400;
+}
+
+.table thead th {
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.warn {
+  color: var(--badge-wrong-text);
+}
