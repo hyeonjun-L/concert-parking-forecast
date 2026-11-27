@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "concert-parking-forecast",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-11-20",
+  // 화면은 정적 자산(Vite 빌드 결과)이고, /api/*만 Worker가 먼저 받아요.
+  "assets": {
+    // Worker가 새벽 기준값·보정값을 정적 데이터(/data/*.json)에서 읽어요.
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // 5분마다 기관 실시간 값을 받아 D1에 남겨요(시각은 UTC 기준 cron).
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "concert-parking-forecast-db",
+      // 비밀값이 아니에요(계정 안의 DB를 가리키는 ID). 만든 곳: APAC
+      "database_id": "8fc55da5-b135-4ff2-9e44-4b3db77b1c79",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+  // 비밀값 KEY_REALTIME은 여기에 쓰지 않아요.
+  // 배포: npx wrangler secret put KEY_REALTIME / 로컬: web/.dev.vars
+}
