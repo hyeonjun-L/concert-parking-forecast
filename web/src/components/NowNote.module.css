@@ -1,0 +1,31 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-box);
+  background: var(--surface-soft);
+}
+
+.line {
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 700;
+}
+
+.value {
+  font-weight: 800;
+}
+
+.explain {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-sub);
+}
+
+.loading {
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 700;
+  color: var(--text-sub);
+}

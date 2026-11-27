@@ -1,0 +1,50 @@
+/* md 13px(기본), sm 12px(검증 표·범례) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 5px 10px 5px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sm {
+  padding: 3px var(--space-2) 3px 6px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.icon {
+  flex: none;
+  display: block;
+}
+
+.pending {
+  background: var(--badge-pending-bg);
+  color: var(--badge-pending-text);
+}
+
+.correct {
+  background: var(--badge-correct-bg);
+  color: var(--badge-correct-text);
+}
+
+.split {
+  background: var(--badge-split-bg);
+  color: var(--badge-split-text);
+}
+
+.wrong {
+  background: var(--badge-wrong-bg);
+  color: var(--badge-wrong-text);
+}
+
+.void {
+  background: var(--badge-void-bg);
+  color: var(--badge-void-text);
+  border: 1px dashed var(--badge-void-border);
+}

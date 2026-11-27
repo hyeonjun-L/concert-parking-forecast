@@ -1,0 +1,47 @@
+/* 실패 줄 (StateLiveError) */
+.failed {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-box);
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.alertIcon {
+  flex: none;
+  display: block;
+  stroke: var(--text-dim);
+}
+
+.failedText {
+  flex: 1;
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 700;
+}
+
+/* '다시 시도': 보이는 높이는 32px, 누르는 영역은 위아래로 넓혀 44px(메모 7절) */
+.retry {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--toggle-border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.retry::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
