@@ -1,0 +1,284 @@
+/* 답 카드 (MobileFull·MobileExit·Desktop 아트보드) */
+.section {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.hero {
+  background: var(--surface);
+  border-radius: var(--radius-section);
+  padding: var(--space-4) 18px 18px;
+}
+
+.small {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 14px;
+  min-width: 0;
+}
+
+.smallGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.question {
+  font-size: var(--label-size);
+  line-height: var(--label-lh);
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.chip {
+  flex: none;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--chip);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+/* 공연 전 큰 카드 */
+.heroMain {
+  margin-top: 6px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.display {
+  font-size: var(--display-size);
+  line-height: var(--display-lh);
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: var(--display-ls);
+  font-variant-numeric: proportional-nums;
+}
+
+.suffix {
+  font-size: var(--display-suffix-size);
+  line-height: var(--display-suffix-lh);
+  font-weight: 800;
+}
+
+.heroLine {
+  margin-top: 6px;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--text-body2);
+}
+
+/* 퇴장 중 큰 카드: 두 칸(가운데 세로선) */
+.leaveGrid {
+  margin-top: var(--space-2);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.leaveCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.leaveColDivided {
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+
+.leaveLabel {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.leaveAfter {
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.leaveValue {
+  font-size: var(--display-exit-size);
+  line-height: var(--display-exit-lh);
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: var(--display-exit-ls);
+  font-variant-numeric: proportional-nums;
+}
+
+.leaveUnit {
+  font-size: 20px;
+  letter-spacing: 0;
+  margin-left: 2px;
+}
+
+.exitLine {
+  margin-top: var(--space-2);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--text-body2);
+}
+
+/* 작은 카드: 퇴장 */
+.smallMain {
+  margin-top: var(--space-1);
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  color: var(--navy);
+}
+
+.numberM {
+  font-size: var(--number-m-size);
+  line-height: var(--number-m-lh);
+  font-weight: 800;
+  letter-spacing: var(--number-m-ls);
+  font-variant-numeric: proportional-nums;
+}
+
+.smallSuffix {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 800;
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 6px;
+  margin-top: var(--space-2);
+}
+
+.barCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.barValue {
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 700;
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  max-width: 28px;
+  border-radius: 4px 4px 1px 1px;
+  background: var(--chart-bar);
+}
+
+.barLabel {
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--text-sub);
+}
+
+/* 작은 카드: 문 */
+.gateTop {
+  margin-top: var(--space-1);
+  font-size: var(--number-m-size);
+  line-height: var(--number-m-lh);
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.6px;
+}
+
+.gateList {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gateItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.gateName {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+.gateValue {
+  font-weight: 500;
+}
+
+/* 1등만 굵게 */
+.gateFirst .gateName {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.gateFirst .gateValue {
+  font-weight: 800;
+}
+
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.foot {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-sub);
+}
+
+/* 작은 카드: 언제 붐볐어요 */
+.busyRange {
+  margin-top: var(--space-1);
+  font-size: 22px;
+  line-height: 32px;
+  font-weight: 800;
+  color: var(--text-dim);
+  font-variant-numeric: proportional-nums;
+}
+
+.busyNote {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--text-body2);
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding: var(--space-5) var(--space-6) 22px;
+  }
+}

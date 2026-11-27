@@ -1,0 +1,27 @@
+.header {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.title {
+  font-size: var(--app-title-size);
+  line-height: var(--app-title-lh);
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: var(--app-title-ls);
+}
+
+.desc {
+  font-size: var(--app-desc-size);
+  line-height: var(--app-desc-lh);
+  color: var(--text-sub);
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  .header {
+    gap: 6px;
+  }
+}

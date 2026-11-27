@@ -1,0 +1,92 @@
+/* 모바일: 150px 카드 가로 스크롤, 오른쪽 끝까지 이어져 세 번째 카드가 살짝 보여요 */
+.list {
+  flex: none;
+  list-style: none;
+  margin: 0 calc(var(--space-4) * -1) 0 0;
+  padding: 0 var(--space-4) 0 0;
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+}
+
+.item {
+  flex: 0 0 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px var(--space-3);
+  background: var(--surface);
+  border-radius: var(--radius-control);
+}
+
+.time {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  font-variant-numeric: proportional-nums;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.venue {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+}
+
+/* 이름은 모바일에서 2줄 넘으면 말줄임 */
+.name {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-sub);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 데스크톱: 3열 그리드, 시각 왼쪽 + 이름 오른쪽 */
+@media (min-width: 1024px) {
+  .list {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: var(--space-3);
+    overflow: visible;
+  }
+
+  .item {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: var(--radius-card);
+  }
+
+  .time {
+    flex: none;
+    min-width: 52px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .venue {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .name {
+    font-size: 13px;
+    line-height: 19px;
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+}
