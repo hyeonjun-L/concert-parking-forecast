@@ -1,0 +1,291 @@
+/* 문별 퇴장 섹션 (MobileFull·Desktop 아트보드) */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-section);
+  background: var(--surface);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.title {
+  font-size: var(--card-title-size);
+  line-height: var(--card-title-lh);
+  font-weight: 800;
+}
+
+.chip {
+  flex: none;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--chip);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.desc {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--text-sub);
+}
+
+/* 모바일: 지도는 카드 좌우 끝까지 */
+.mapWrap {
+  margin: 0 calc(var(--space-4) * -1);
+}
+
+/* 범례 */
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-body2);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendGate {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgb(244 114 48 / 0.22);
+  border: 2px solid var(--gate-south);
+}
+
+.legendDiamond {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 0 2px;
+  transform: rotate(45deg);
+  background: var(--surface);
+  border: 1.5px solid var(--chart-event);
+}
+
+.legendDiamondToday {
+  background: var(--navy);
+  border: 0;
+}
+
+.legendZone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 14px;
+  border: 1.25px solid var(--navy);
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.legendLot {
+  flex: none;
+  display: block;
+  font-family: var(--font-sans);
+}
+
+.legendLot circle {
+  fill: var(--outside);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+
+.legendLot text {
+  font-size: 11px;
+  font-weight: 800;
+  fill: var(--surface);
+}
+
+/* 문 표 */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table thead th {
+  padding: 0 0 6px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-sub);
+  text-align: right;
+}
+
+.table thead th:first-child {
+  text-align: left;
+}
+
+.table tbody th,
+.table tbody td {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: right;
+}
+
+.table tbody th {
+  text-align: left;
+  font-weight: 700;
+}
+
+.gateName {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.cars {
+  font-weight: 700;
+}
+
+.p90 {
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.note {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-sub);
+}
+
+/* 공연장별 가까운 주차 구역 */
+.venuesTitle {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 800;
+}
+
+.venues {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.venue {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 0;
+}
+
+.venue + .venue {
+  border-top: 1px solid var(--line);
+}
+
+.venueHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.venueName {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.venueZone {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ink);
+}
+
+.venueZone strong {
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.venueGates {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-dim);
+}
+
+.nearLabel {
+  color: var(--text-sub);
+}
+
+.gateChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.dotSmall {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.arrow {
+  color: var(--empty-dash);
+}
+
+@media (min-width: 1024px) {
+  .card {
+    padding: var(--space-5) var(--space-6);
+  }
+
+  /* 데스크톱: 지도는 카드 안쪽에 둥글게 */
+  .mapWrap {
+    margin: 0;
+    border-radius: var(--radius-control);
+    overflow: hidden;
+  }
+
+  /* 공연장 목록 2열: 둘째 줄부터 위 나눔선 */
+  .venues {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-5);
+  }
+
+  .venue + .venue {
+    border-top: 0;
+  }
+
+  .venue:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}

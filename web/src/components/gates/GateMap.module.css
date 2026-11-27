@@ -1,0 +1,159 @@
+/* 문별 퇴장 지도 (구현 메모 5·5-1절, 아트보드 지도 SVG) */
+.map {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--map-bg);
+}
+
+.ol,
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.overlay {
+  display: block;
+  font-family: var(--font-sans);
+  pointer-events: none;
+}
+
+.halo {
+  stroke: var(--surface);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* 큰길 이름: 11px 500 #5F6874, 흰 halo 3px, 자간 0.5px */
+.road {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  fill: var(--map-road-label);
+  stroke: var(--surface);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* 본 주차장 구역 칩 */
+.zone {
+  fill: var(--surface);
+  stroke: var(--navy);
+  stroke-width: 1.25;
+}
+
+.zoneText {
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: var(--navy);
+}
+
+/* 공연장 마름모: 그날 공연 navy / 공연 없음 흰 바탕 + 회색 테두리 */
+.venueToday {
+  fill: var(--navy);
+  stroke: var(--navy);
+  stroke-width: 1.5;
+}
+
+.venueNone {
+  fill: var(--surface);
+  stroke: var(--chart-event);
+  stroke-width: 1.5;
+}
+
+.venueTextToday {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.venueTextNone {
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--text-dim);
+}
+
+/* 역 */
+.station {
+  fill: var(--outside);
+}
+
+.stationGlyph {
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--surface);
+}
+
+.stationText {
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--outside);
+}
+
+/* 다른 주차장(남3문) */
+.lot {
+  fill: var(--outside);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.lotGlyph {
+  font-size: 11px;
+  font-weight: 800;
+  fill: var(--surface);
+}
+
+.lotText {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+/* 문: 원(채움 22%) + 가운데 점 + 라벨 알약. 색은 그룹의 color(문 색)를 따라요 */
+.gateArea {
+  fill: currentColor;
+  fill-opacity: 0.22;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.gateDot {
+  fill: currentColor;
+}
+
+.gatePill {
+  fill: var(--surface);
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.gateText {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+/* 축척 막대와 출처 */
+.scale line {
+  stroke: var(--outside);
+  stroke-width: 2;
+}
+
+.scale text {
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--outside);
+}
+
+.attributionBox {
+  fill: var(--surface);
+  fill-opacity: 0.9;
+}
+
+.attribution {
+  font-size: 10.5px;
+  font-weight: 400;
+  fill: var(--outside);
+}
