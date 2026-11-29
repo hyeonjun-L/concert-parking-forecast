@@ -1,0 +1,103 @@
+{
+ "set_id": "2026-12-18_20",
+ "label": "2026-12-18(금)~20(일)",
+ "dates": [
+  "2026-12-18",
+  "2026-12-19",
+  "2026-12-20"
+ ],
+ "first_show_kst": "2026-12-18T19:00:00+09:00",
+ "created_at_kst": "2026-11-28T17:03:29+09:00",
+ "same_rules_as": "forecast/verification_plan.md (2026-11-27~29): 지표, 판정 기준, 자료 처리 규칙이 같음",
+ "thu": "2026-12-17",
+ "fri": "2026-12-18",
+ "chain": [
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-19",
+  "2026-12-20",
+  "2026-12-21"
+ ],
+ "anchor": {
+  "2026-12-17": 167,
+  "2026-12-18": 167,
+  "2026-12-19": 145,
+  "2026-12-20": 125,
+  "2026-12-21": 167
+ },
+ "fit_from": "2026-12-14T20:20",
+ "fit_to": "2026-12-16T05:00",
+ "days": {
+  "2026-12-18": {
+   "name": "12/18(금)",
+   "main_show": "2026 DAY6 Special Concert ‘The Present’",
+   "S": 1140,
+   "X": 1360,
+   "END": 1550,
+   "inst": null,
+   "kind": "wd",
+   "other_exits": [
+    {
+     "show": "2026 XIA Musical Concert with Orchestra Vol.9",
+     "exit_start": "22:10"
+    },
+    {
+     "show": "자우림 단독 콘서트 ［MIDNIGHT EXPRESS 2026-2027］ - 서울",
+     "exit_start": "22:40"
+    }
+   ]
+  },
+  "2026-12-19": {
+   "name": "12/19(토)",
+   "main_show": "2026 DAY6 Special Concert ‘The Present’",
+   "S": 1080,
+   "X": 1300,
+   "END": 1490,
+   "inst": [
+    1020,
+    1260
+   ],
+   "kind": "sat",
+   "other_exits": [
+    {
+     "show": "2026 XIA Musical Concert with Orchestra Vol.9",
+     "exit_start": "20:40"
+    },
+    {
+     "show": "자우림 단독 콘서트 ［MIDNIGHT EXPRESS 2026-2027］ - 서울",
+     "exit_start": "20:40"
+    }
+   ]
+  },
+  "2026-12-20": {
+   "name": "12/20(일)",
+   "main_show": "2026 DAY6 Special Concert ‘The Present’",
+   "S": 1020,
+   "X": 1240,
+   "END": 1430,
+   "inst": [
+    960,
+    1200
+   ],
+   "kind": "sun",
+   "other_exits": [
+    {
+     "show": "2026 XIA Musical Concert with Orchestra Vol.9",
+     "exit_start": "19:40"
+    },
+    {
+     "show": "자우림 단독 콘서트 ［MIDNIGHT EXPRESS 2026-2027］ - 서울",
+     "exit_start": "19:40"
+    }
+   ]
+  }
+ },
+ "rules": {
+  "S_X": "그날 공연 차량이 가장 많은 공연(예보의 주 공연)의 시작과 가정한 퇴장 시작",
+  "END": "max(X + 190분, 그날 가장 늦은 공연의 퇴장 시작 + 140분), 다음 날 02:00을 넘지 않게",
+  "inst": "토·일만 S − 60분 ~ S + 180분. 금요일은 기관 예보가 없어 해당 없음",
+  "thu": "묶음 첫날 앞의 목요일(공연은 우리금융아트홀 19:30 한 곳뿐)",
+  "fit": "묶음 주 월요일 20:20 ~ 수요일 05:00(공연 없는 기간, 11/27~29와 같은 길이)",
+  "versions": "같은 폴더 forecast_v*.csv 중 JSON의 created_at_kst가 first_show_kst 전인 판을 모두 채점. 가장 높은 판이 주 예보"
+ }
+}
