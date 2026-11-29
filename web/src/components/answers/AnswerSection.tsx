@@ -1,6 +1,7 @@
 import { COPY } from '../../copy';
 import type { ForecastDay } from '../../data/types';
 import { busyIsOver, drainBars, leaveNowValues } from '../../lib/answers';
+import type { Deviation } from '../../lib/deviation';
 import { formatClock } from '../../lib/clock';
 import { formatCount } from '../../lib/format';
 import { GATE_COLOR } from '../../lib/gateColors';
@@ -13,6 +14,8 @@ interface Props {
   nowMinutes: number | null;
   /** 붐비는 기준(forecast.chart.busy_threshold) */
   threshold: number;
+  /** 실시간 값이 예보 범위를 벗어났을 때의 안내(없으면 null) */
+  deviation?: Deviation | null;
 }
 
 function Head({ question, chip }: { question: string; chip: string | null }) {
@@ -24,7 +27,26 @@ function Head({ question, chip }: { question: string; chip: string | null }) {
   );
 }
 
-function PreHero({ day, chip, threshold }: { day: ForecastDay; chip: string | null; threshold: number }) {
+/** 큰 카드 맨 아래 한 줄: 실시간 값이 예보 범위를 벗어났다는 안내(HANDOFF '실시간 어긋남 안내') */
+function DeviationNote({ deviation }: { deviation: Deviation }) {
+  return (
+    <div className={styles.deviation} role="note" aria-label={COPY.answers.deviationLabel}>
+      <svg aria-hidden="true" className={styles.deviationIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v6" />
+        <path d="M12 7.5v.01" />
+      </svg>
+      <p className={styles.deviationText}>
+        {deviation.text}
+        <span className={styles.deviationSub}>
+          {deviation.detail} · {deviation.fixed}
+        </span>
+      </p>
+    </div>
+  );
+}
+
+function PreHero({ day, chip, threshold, deviation }: { day: ForecastDay; chip: string | null; threshold: number; deviation: Deviation | null }) {
   const { busy, peak } = day.summary;
   return (
     <article className={styles.hero}>
@@ -40,11 +62,12 @@ function PreHero({ day, chip, threshold }: { day: ForecastDay; chip: string | nu
           </p>
         </>
       )}
+      {deviation && <DeviationNote deviation={deviation} />}
     </article>
   );
 }
 
-function ExitHero({ day, chip, nowMinutes }: { day: ForecastDay; chip: string | null; nowMinutes: number }) {
+function ExitHero({ day, chip, nowMinutes, deviation }: { day: ForecastDay; chip: string | null; nowMinutes: number; deviation: Deviation | null }) {
   const values = leaveNowValues(day, nowMinutes);
   return (
     <article className={styles.hero}>
@@ -65,6 +88,7 @@ function ExitHero({ day, chip, nowMinutes }: { day: ForecastDay; chip: string | 
         </div>
       )}
       <p className={styles.exitLine}>{COPY.answers.exitLine(day.summary.exit_start)}</p>
+      {deviation && <DeviationNote deviation={deviation} />}
     </article>
   );
 }
@@ -143,15 +167,15 @@ function BusyPastCard({ day, nowMinutes }: { day: ForecastDay; nowMinutes: numbe
 }
 
 /** 답 카드: 큰 카드 1장 + 작은 카드 2열. 공연 전은 퇴장·문, 퇴장 중은 문·붐볐던 시간 (메모 3·6절) */
-export function AnswerSection({ day, mode, nowMinutes, threshold }: Props) {
+export function AnswerSection({ day, mode, nowMinutes, threshold, deviation = null }: Props) {
   const chip = nowMinutes === null ? null : COPY.answers.nowChip(formatClock(nowMinutes));
   const exiting = mode === 'exit' && nowMinutes !== null;
   return (
     <section aria-label={COPY.answers.sectionLabel} className={styles.section}>
       {exiting ? (
-        <ExitHero day={day} chip={chip} nowMinutes={nowMinutes} />
+        <ExitHero day={day} chip={chip} nowMinutes={nowMinutes} deviation={deviation} />
       ) : (
-        <PreHero day={day} chip={chip} threshold={threshold} />
+        <PreHero day={day} chip={chip} threshold={threshold} deviation={deviation} />
       )}
       <div className={styles.smallGrid}>
         {exiting ? (

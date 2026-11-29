@@ -40,19 +40,19 @@ y = 272
 for t, s in steps:
     y -= h
     hot = t.startswith("⑥")
-    box(c2, y, w2, h - 2, t, s, fc="#eef4fd" if not hot else "#fff3ec", ec="#c9dcf6" if not hot else "#f6c9b0", bold=True)
+    box(c2, y, w2, h - 2, t, s, fc=CHIP if not hot else "#ffffff", ec=CHIP_EDGE if not hot else NAVY, bold=True)
     y -= g - 2
 outs = [
-    ("시간대별 예상 주차대수", "10분 단위, 80% 범위"),
+    ("시간대별 예상 주차대수", "10분 단위, 80% 범위, 실시간 값 비교"),
     ("나가기 좋은 시각", "퇴장 시작, 30·60·90분 뒤"),
     ("문별 퇴장 안내 지도", "동2·남2·북2문 비중, 빠지는 시간"),
-    ("검증 결과 공개", "맞음 / 환산에 따라 다름 / 틀림"),
+    ("검증 결과 공개", "공연마다 맞음·환산에 따라 다름·틀림"),
 ]
 hh = (272 - 8 - 3 * 8) / 4
 y = 272
 for i, (t, s) in enumerate(outs):
     y -= hh
-    ax.add_patch(FancyBboxPatch((c3, y), w3, hh - 2, boxstyle="round,pad=0,rounding_size=4", fc="#ffffff", ec="#b7c4d6", lw=0.8))
+    ax.add_patch(FancyBboxPatch((c3, y), w3, hh - 2, boxstyle="round,pad=0,rounding_size=4", fc="#ffffff", ec=CHIP_EDGE, lw=0.8))
     ax.text(c3 + 8, y + (hh - 2) / 2 + 3, t, fontsize=7.0, color=INK, va="bottom", ha="left", fontweight="bold")
     ax.text(c3 + 8, y + (hh - 2) / 2 - 3, s, fontsize=5.9, color=INK2, va="top", ha="left")
     y -= 8 - 2

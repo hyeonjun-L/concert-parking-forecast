@@ -282,3 +282,37 @@
     padding: var(--space-5) var(--space-6) 22px;
   }
 }
+
+/* 실시간 어긋남 안내(큰 카드 맨 아래): 정보 아이콘 + text-body2 13/19, 바탕 surface-soft, 모서리 12 */
+.deviation {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-box);
+  background: var(--surface-soft);
+  color: var(--text-body2);
+}
+
+.deviationIcon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--text-dim);
+}
+
+.deviationText {
+  font-size: var(--label-size);
+  line-height: 19px;
+  font-weight: 500;
+}
+
+.deviationSub {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--caption-size);
+  line-height: var(--caption-lh);
+  font-weight: 400;
+  color: var(--text-sub);
+  font-variant-numeric: tabular-nums;
+}

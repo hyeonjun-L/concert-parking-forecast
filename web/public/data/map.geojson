@@ -1,0 +1,257 @@
+{
+ "type": "FeatureCollection",
+ "attribution": "© OpenStreetMap contributors · 올림픽공원 안내도(위치 개략, 약 100m)",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.12197,
+     37.51449
+    ]
+   },
+   "properties": {
+    "kind": "gate",
+    "key": "south2",
+    "name": "남2문",
+    "confidence": "중간(약 50m)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.128041,
+     37.524095
+    ]
+   },
+   "properties": {
+    "kind": "gate",
+    "key": "north2",
+    "name": "북2문",
+    "confidence": "높음"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.13056,
+     37.515215
+    ]
+   },
+   "properties": {
+    "kind": "gate",
+    "key": "east2",
+    "name": "동2문",
+    "confidence": "개략(약 100m)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.127469,
+     37.519231
+    ]
+   },
+   "properties": {
+    "kind": "venue",
+    "key": "kspo",
+    "name": "KSPO DOME",
+    "full_name": "KSPO DOME(올림픽체조경기장)",
+    "confidence": "높음"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.127587,
+     37.514732
+    ]
+   },
+   "properties": {
+    "kind": "venue",
+    "key": "olympic_hall",
+    "name": "올림픽홀",
+    "full_name": "올림픽홀·뮤즈라이브",
+    "confidence": "높음"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1264,
+     37.517346
+    ]
+   },
+   "properties": {
+    "kind": "venue",
+    "key": "handball",
+    "name": "핸드볼경기장",
+    "full_name": "티켓링크 라이브 아레나(핸드볼경기장)",
+    "confidence": "높음"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.125052,
+     37.516728
+    ]
+   },
+   "properties": {
+    "kind": "venue",
+    "key": "woori",
+    "name": "우리금융아트홀",
+    "full_name": "우리금융아트홀(올림픽역도경기장)",
+    "confidence": "높음"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.124692,
+     37.515288
+    ]
+   },
+   "properties": {
+    "kind": "parking_zone",
+    "key": "P1",
+    "name": "P1",
+    "spaces": 562,
+    "confidence": "개략(약 100m)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.127355,
+     37.515687
+    ]
+   },
+   "properties": {
+    "kind": "parking_zone",
+    "key": "P2",
+    "name": "P2",
+    "spaces": 320,
+    "confidence": "개략(약 100m)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.126226,
+     37.522087
+    ]
+   },
+   "properties": {
+    "kind": "parking_zone",
+    "key": "P4",
+    "name": "P4",
+    "spaces": 117,
+    "confidence": "개략(약 100m)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.127926,
+     37.518547
+    ]
+   },
+   "properties": {
+    "kind": "parking_zone",
+    "key": "P5",
+    "name": "P5",
+    "spaces": 176,
+    "confidence": "개략(약 100m)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.126162,
+     37.516639
+    ]
+   },
+   "properties": {
+    "kind": "parking_zone",
+    "key": "P6",
+    "name": "P6",
+    "spaces": 167,
+    "confidence": "개략(약 100m)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.123926,
+     37.516177
+    ]
+   },
+   "properties": {
+    "kind": "parking_zone",
+    "key": "P7",
+    "name": "P7",
+    "spaces": 137,
+    "confidence": "개략(약 100m)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.13072,
+     37.51617
+    ]
+   },
+   "properties": {
+    "kind": "station_exit",
+    "key": "olympic_park_exit3",
+    "name": "올림픽공원역 3번 출구",
+    "lines": "5·9호선",
+    "confidence": "중간"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.118478,
+     37.51611
+    ]
+   },
+   "properties": {
+    "kind": "other_lot",
+    "key": "S3",
+    "name": "남3문 주차장",
+    "confidence": "개략(OSM 주차장 면 중심)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+/* 예보 묶음 고르기: 날짜 탭 위 알약 한 줄(모바일은 가로로 넘겨요). 고른 묶음은 navy 테두리와 글자 */
+.sets {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sets::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.range {
+  font-size: var(--label-size);
+  line-height: var(--label-lh);
+  font-weight: 700;
+}
+
+.status {
+  font-size: var(--caption-size);
+  line-height: var(--caption-lh);
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.selected {
+  border-color: var(--navy);
+  box-shadow: inset 0 0 0 1px var(--navy);
+  color: var(--navy);
+}
+
+.selected .status {
+  color: var(--navy);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .sets {
+    justify-content: flex-end;
+  }
+}

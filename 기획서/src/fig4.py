@@ -22,17 +22,17 @@ a1.text(0, -0.31, f"2025년 공연일 {len(pd_)}일, 점 하나가 하루", tran
 rows = [
     ("나훈아 (2025.1 금, 기록)", 15.2, None, True),
     ("god (2025.12 금, 기록)", 13.4, None, True),
-    ("조용필 (이번 주말, 가정)", 14.0, (10.5, 16.5), False),
-    ("다이나믹 듀오 (가정)", 11.5, (6.0, 16.0), False),
+    ("조용필 (2026.11, 가정)", 14.0, (10.5, 16.5), False),
+    ("다이나믹 듀오 (2026.11, 가정)", 11.5, (6.0, 16.0), False),
 ]
 for i, (lab, v, rng, solid) in enumerate(rows):
     yy = len(rows) - 1 - i
     if rng:
-        a2.plot(rng, [yy, yy], color=BLUE, lw=1.6, solid_capstyle="round", alpha=0.45, zorder=2)
+        a2.plot(rng, [yy, yy], color=NAVY, lw=1.6, solid_capstyle="round", alpha=0.35, zorder=2)
         a2.text(rng[1] + 0.4, yy, f"{v:g}대 ({rng[0]:g}~{rng[1]:g})", fontsize=6.6, va="center", color=INK)
     else:
         a2.text(v + 0.6, yy, f"{v:g}대", fontsize=6.6, va="center", color=INK)
-    a2.plot([v], [yy], "o", ms=5.2, color=BLUE if solid else "white", mec=BLUE, mew=1.3, zorder=3)
+    a2.plot([v], [yy], "o", ms=5.2, color=NAVY if solid else "white", mec=NAVY, mew=1.3, zorder=3)
 a2.set_yticks(range(len(rows)))
 a2.set_yticklabels([r[0] for r in rows][::-1], fontsize=6.8, color=INK)
 a2.set_xlim(0, 24); a2.set_ylim(-0.6, len(rows) - 0.4)

@@ -295,9 +295,13 @@ export function VerificationRecord({ data, desktop }: { data: AppData; desktop: 
   return (
     <section className={styles.card} aria-labelledby={titleId}>
       <div className={styles.head}>
-        <h2 id={titleId} className={styles.title}>
-          {COPY.verification.title}
-        </h2>
+        <div className={styles.titleBlock}>
+          <h2 id={titleId} className={styles.title}>
+            {COPY.verification.title}
+          </h2>
+          {/* 묶음이 여럿이면 어느 묶음의 기록인지 적어요 */}
+          {data.sets.length > 1 && <p className={styles.setLabel}>{COPY.verification.setLabel(data.set.label)}</p>}
+        </div>
         <span className={styles.chip}>{chip}</span>
       </div>
       {desktop ? <DesktopBody v={v} days={days} /> : <MobileBody v={v} days={days} />}

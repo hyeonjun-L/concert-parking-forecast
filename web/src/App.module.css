@@ -19,6 +19,14 @@
   gap: var(--space-3);
 }
 
+/* 묶음 고르기 + 날짜 탭(묶음이 하나면 날짜 탭만) */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
 /* 고른 날의 내용(탭 패널): 공연 목록 → 본문 두 단 */
 .panel {
   display: flex;
@@ -85,6 +93,10 @@
   .inner {
     max-width: var(--content-max);
     gap: var(--space-4);
+  }
+
+  .nav {
+    align-items: flex-end;
   }
 
   .topRow {

@@ -1,4 +1,6 @@
-import type { ActualFile, AppData, ForecastFile, MapFile, Meta, OtherLotsFile, VerificationFile } from './types';
+import type { ActualFile, AppData, ForecastFile, MapFile, Meta, OtherLotsFile, SetData, SetRef, VerificationFile } from './types';
+import { serviceDate } from '../lib/dayState';
+import { defaultSetId, legacySetRef } from '../lib/sets';
 
 const DATA_BASE = '/data/';
 
@@ -23,19 +25,35 @@ async function getActual(name: string | null | undefined): Promise<ActualFile | 
   }
 }
 
+/** 묶음 하나의 예보·검증·실제 값. 예보나 검증을 못 읽으면 null(그 묶음만 빼요) */
+async function getSet(set: SetRef): Promise<SetData | null> {
+  try {
+    const [forecast, verification, actual] = await Promise.all([
+      getJson<ForecastFile>(set.forecast),
+      getJson<VerificationFile>(set.verification),
+      getActual(set.actual),
+    ]);
+    return { set: { ...set, label: forecast.label ?? set.label }, forecast, verification, actual };
+  } catch (e) {
+    console.warn(`[data] 묶음 ${set.id}을 읽지 못해 빼요:`, e);
+    return null;
+  }
+}
+
 export async function loadAll(): Promise<AppData> {
   const [meta, map, otherLots] = await Promise.all([
     getJson<Meta>('meta.json'),
     getJson<MapFile>('map.geojson'),
     getJson<OtherLotsFile>('other-lots.json'),
   ]);
-  // 예보 묶음이 여러 개가 되면 다시 정해요. 지금은 가장 최근 묶음 하나예요.
-  const set = meta.forecasts.at(-1);
-  if (!set) throw new Error('meta.json: forecasts가 비어 있어요');
-  const [forecast, verification, actual] = await Promise.all([
-    getJson<ForecastFile>(set.forecast),
-    getJson<VerificationFile>(set.verification),
-    getActual(set.actual),
-  ]);
-  return { meta, set, forecast, verification, map, otherLots, actual };
+  // 예보 묶음 전부(meta.sets, 날짜순). 옛 데이터면 meta.forecasts를 써요.
+  const today = serviceDate(Date.now());
+  const refs: SetRef[] = meta.sets?.length ? meta.sets : meta.forecasts.map((f) => legacySetRef(f, today));
+  if (!refs.length) throw new Error('meta.json: 예보 묶음이 비어 있어요');
+  const sets = (await Promise.all(refs.map(getSet))).filter((s): s is SetData => s !== null);
+  if (!sets.length) throw new Error('예보 묶음을 하나도 읽지 못했어요');
+  // 처음 값은 지금 기준 기본 묶음이에요. 화면은 ?now=와 사용자가 고른 묶음으로 다시 골라요.
+  const id = defaultSetId(sets.map((s) => s.set), today);
+  const first = sets.find((s) => s.set.id === id) ?? sets[sets.length - 1]!;
+  return { meta, map, otherLots, sets, ...first };
 }

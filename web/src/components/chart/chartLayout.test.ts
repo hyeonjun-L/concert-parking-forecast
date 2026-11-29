@@ -165,3 +165,28 @@ describe('chartAriaLabel', () => {
     );
   });
 });
+
+describe('공연 시작 라벨이 지금 선에 얹히지 않게 (모바일 토 15:25)', () => {
+  const l = layoutChart(base({ nowMinutes: clockToMinutes('15:25') }));
+  const now = line(l, 'now')!;
+  const label = text(l, 'show-18:00')!;
+  it('라벨이 지금 선을 가로지르지 않아요', () => {
+    const w = measure(label.text, { size: 12, weight: 500 });
+    const left = label.anchor === 'end' ? label.x - w : label.x;
+    expect(now.x < left - 2 || now.x > left + w + 2).toBe(true);
+  });
+  it('지금 선과 멀면 예전 자리(선 왼쪽 아래) 그대로', () => {
+    expect(text(layoutChart(base({})), 'show-18:00')).toMatchObject({ x: 145.5, y: 166, anchor: 'end' });
+  });
+});
+
+describe('두 번째 퇴장 라벨도 지금 선을 피해요 (모바일 토 21:50, 퇴장 중)', () => {
+  const l = layoutChart(base({ mode: 'exit', nowMinutes: clockToMinutes('21:50') }));
+  it('라벨이 지금 선을 가로지르지 않아요', () => {
+    const now = line(l, 'now')!;
+    const label = text(l, 'secondExit')!;
+    const w = measure(label.text, { size: 12, weight: 500 });
+    const left = label.anchor === 'end' ? label.x - w : label.x;
+    expect(now.x < left - 2 || now.x > left + w + 2).toBe(true);
+  });
+});

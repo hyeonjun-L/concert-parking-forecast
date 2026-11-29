@@ -2,8 +2,8 @@ import { useId } from 'react';
 import { COPY } from '../../copy';
 import type { AppData, ForecastDay } from '../../data/types';
 import type { RealtimeState } from '../../data/useRealtime';
+import { finishedActualDay } from '../../lib/actual';
 import { formatClock } from '../../lib/clock';
-import { formatDateLabel } from '../../lib/format';
 import { NowNote } from '../NowNote';
 import { VerdictBadge } from '../VerdictBadge';
 import styles from './ChartCard.module.css';
@@ -19,6 +19,8 @@ interface Props {
   nowMinutes: number | null;
   desktop: boolean;
   realtime: { state: RealtimeState; retry: () => void };
+  /** false면 지금 값 상자를 그리지 않아요(?now=로 미래 시각을 고정했을 때) */
+  showNowNote?: boolean;
 }
 
 function Legend({ align, withActual }: { align: 'start' | 'end'; withActual: boolean }) {
@@ -43,13 +45,13 @@ function Legend({ align, withActual }: { align: 'start' | 'end'; withActual: boo
 }
 
 /** 본 주차장 예상 주차대수 카드: 제목·범례 → 그래프 → 요약 → 지금 값 → 80% 범위 설명 */
-export function ChartCard({ data, day, mode, nowMinutes, desktop, realtime }: Props) {
+export function ChartCard({ data, day, mode, nowMinutes, desktop, realtime, showNowNote = true }: Props) {
   const titleId = useId();
   const nowText = nowMinutes === null ? null : formatClock(nowMinutes);
   const ended = mode === 'ended';
   const { verification, forecast, meta } = data;
-  // 실제 값(월요일 채점 뒤 actual-*.json)은 끝난 공연에서만 그려요.
-  const actualDay = ended ? (data.actual?.days.find((d) => d.date === day.date) ?? null) : null;
+  // 실제 값(actual-*.json)은 끝난 공연에서, 그날 채점을 마친 날만 그려요(lib/actual.ts).
+  const actualDay = ended ? finishedActualDay(data.actual, day.date) : null;
   const hasActual = actualDay !== null;
   const actualExitStart = hasActual ? (verification.actual.exit_start[day.date] ?? null) : null;
 
@@ -66,7 +68,7 @@ export function ChartCard({ data, day, mode, nowMinutes, desktop, realtime }: Pr
           <div className={styles.legendBelow}>
             <Legend align="start" withActual={hasActual} />
             {!hasActual && (
-              <p className={styles.note}>{COPY.chart.beforeScoring(formatDateLabel(verification.scoring_date))}</p>
+              <p className={styles.note}>{COPY.chart.beforeScoring}</p>
             )}
           </div>
         </>
@@ -96,7 +98,7 @@ export function ChartCard({ data, day, mode, nowMinutes, desktop, realtime }: Pr
       ) : (
         <ChartSummary day={day} />
       )}
-      {!ended && nowText !== null && (
+      {!ended && nowText !== null && showNowNote && (
         <NowNote state={realtime.state} nowText={nowText} explain={meta.realtime.explain} onRetry={realtime.retry} />
       )}
       <p className={styles.note}>{COPY.chart.rangeNote}</p>

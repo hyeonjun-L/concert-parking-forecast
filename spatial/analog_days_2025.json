@@ -1,0 +1,293 @@
+{
+ "title": "같은 가수의 2025년 올림픽공원 공연일: 공연 차량과 퇴장 시각(입출차 기록)",
+ "created_at_kst": "2026-11-28T16:54:18+09:00",
+ "method": [
+  "퇴장 시작: 공연일마다 퇴장이 가장 가파른 60분의 시작(core.findX, 예보 근거 날과 같음). gap_min = 퇴장 시작 − 공연 시작",
+  "공연 차량: 퇴장 시작 10분 전~130분 뒤에 나간 본 주차장 차 중 30분 이상 머문 차에서 평소 같은 시간에 나가는 차를 뺀 값",
+  "받은 입출차 자료가 그달 전체의 일부(sample_share)라 대수는 받은 비율로 나눠 환산",
+  "같은 날 다른 공연장 공연의 차도 섞여 있어 100장당 대수는 그 공연장 판매 기준(위 끝)과 전체 판매 기준(아래 끝)을 함께 적음"
+ ],
+ "sources": [
+  "입출차: 한국체육산업개발 올림픽공원 주차장 입출차정보 2025년(예보 v1·v2와 같은 자료)",
+  "판매: kopis/olympicpark_daily.csv",
+  "공연명: 차량·공연·날씨 연계 데이터(link_all.json)"
+ ],
+ "artists": [
+  {
+   "artist": "DAY6",
+   "show": "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL",
+   "hall": "KSPO DOME",
+   "start_source": [
+    "예매 안내(금 오후 7시, 토 오후 6시, 일 오후 5시): https://fanplus.co.kr/community/day6/103792537",
+    "JYP 공지(5/18 17:00): https://www.jypfans.com/community/day6/notice/3468"
+   ],
+   "note": "360도 무대, 6회 모두 매진(회당 약 16,000명, 기사). 세계일보 공연 후기: 4시간에 걸쳐 33곡",
+   "listed_running_min": null,
+   "days": [
+    {
+     "date": "2025-05-09",
+     "dow": "금",
+     "start": "19:00",
+     "exit_start": "22:40",
+     "gap_min": 220,
+     "peak_time": "20:00",
+     "peak_cars": 2064,
+     "wave_cars": 1529,
+     "background": 94,
+     "event_cars": 1436,
+     "sample_share": 0.361,
+     "sampled_records": 552,
+     "background_rule": "공연 없는 평일 54일(같은 달 ±1개월)",
+     "kopis_hall_tickets": 15859,
+     "kopis_all_tickets": 18926,
+     "kopis_other_halls": {
+      "올림픽홀": 2658,
+      "뮤즈라이브": 90,
+      "우리금융아트홀": 319
+     },
+     "cars_per_100_hall": 9.1,
+     "cars_per_100_all": 7.6,
+     "link_events": [
+      "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL"
+     ]
+    },
+    {
+     "date": "2025-05-10",
+     "dow": "토",
+     "start": "18:00",
+     "exit_start": "21:40",
+     "gap_min": 220,
+     "peak_time": "16:30",
+     "peak_cars": 2089,
+     "wave_cars": 1518,
+     "background": 110,
+     "event_cars": 1408,
+     "sample_share": 0.361,
+     "sampled_records": 548,
+     "background_rule": "공연 없는 주말 2025-02-22·23",
+     "kopis_hall_tickets": 15865,
+     "kopis_all_tickets": 19729,
+     "kopis_other_halls": {
+      "올림픽홀": 2728,
+      "뮤즈라이브": 124,
+      "우리금융아트홀": 1012
+     },
+     "cars_per_100_hall": 8.9,
+     "cars_per_100_all": 7.1,
+     "link_events": [
+      "2025 N.Flying LIVE ＆CON4 : FULL CIRCLE",
+      "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL"
+     ]
+    },
+    {
+     "date": "2025-05-11",
+     "dow": "일",
+     "start": "17:00",
+     "exit_start": "20:40",
+     "gap_min": 220,
+     "peak_time": "16:10",
+     "peak_cars": 2546,
+     "wave_cars": 1618,
+     "background": 181,
+     "event_cars": 1438,
+     "sample_share": 0.361,
+     "sampled_records": 584,
+     "background_rule": "공연 없는 주말 2025-02-22·23",
+     "kopis_hall_tickets": 15839,
+     "kopis_all_tickets": 19435,
+     "kopis_other_halls": {
+      "올림픽홀": 2772,
+      "뮤즈라이브": 76,
+      "우리금융아트홀": 748
+     },
+     "cars_per_100_hall": 9.1,
+     "cars_per_100_all": 7.4,
+     "link_events": [
+      "2025 N.Flying LIVE ＆CON4 : FULL CIRCLE",
+      "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL"
+     ]
+    },
+    {
+     "date": "2025-05-16",
+     "dow": "금",
+     "start": "19:00",
+     "exit_start": "22:40",
+     "gap_min": 220,
+     "peak_time": "19:50",
+     "peak_cars": 2081,
+     "wave_cars": 1676,
+     "background": 94,
+     "event_cars": 1583,
+     "sample_share": 0.361,
+     "sampled_records": 605,
+     "background_rule": "공연 없는 평일 54일(같은 달 ±1개월)",
+     "kopis_hall_tickets": 15856,
+     "kopis_all_tickets": 17677,
+     "kopis_other_halls": {
+      "올림픽홀": 1464,
+      "뮤즈라이브": 17,
+      "우리금융아트홀": 340
+     },
+     "cars_per_100_hall": 10.0,
+     "cars_per_100_all": 9.0,
+     "link_events": [
+      "2025 BIBI 1st WORLD TOUR ［EVE］ IN SEOUL",
+      "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL"
+     ]
+    },
+    {
+     "date": "2025-05-17",
+     "dow": "토",
+     "start": "18:00",
+     "exit_start": "21:30",
+     "gap_min": 210,
+     "peak_time": "16:00",
+     "peak_cars": 2535,
+     "wave_cars": 1430,
+     "background": 116,
+     "event_cars": 1314,
+     "sample_share": 0.361,
+     "sampled_records": 516,
+     "background_rule": "공연 없는 주말 2025-02-22·23",
+     "kopis_hall_tickets": 15811,
+     "kopis_all_tickets": 22802,
+     "kopis_other_halls": {
+      "티켓링크 라이브 아레나": 4342,
+      "올림픽홀": 1525,
+      "뮤즈라이브": 141,
+      "우리금융아트홀": 983
+     },
+     "cars_per_100_hall": 8.3,
+     "cars_per_100_all": 5.8,
+     "link_events": [
+      "2025 BIBI 1st WORLD TOUR ［EVE］ IN SEOUL",
+      "2025 KAI SOLO CONCERT TOUR 〈KAION〉 IN SEOUL",
+      "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL"
+     ]
+    },
+    {
+     "date": "2025-05-18",
+     "dow": "일",
+     "start": "17:00",
+     "exit_start": "21:20",
+     "gap_min": 260,
+     "peak_time": "16:10",
+     "peak_cars": 3292,
+     "wave_cars": 1507,
+     "background": 121,
+     "event_cars": 1386,
+     "sample_share": 0.361,
+     "sampled_records": 544,
+     "background_rule": "공연 없는 주말 2025-02-22·23",
+     "kopis_hall_tickets": 15841,
+     "kopis_all_tickets": 23239,
+     "kopis_other_halls": {
+      "티켓링크 라이브 아레나": 4356,
+      "올림픽홀": 1546,
+      "뮤즈라이브": 126,
+      "우리금융아트홀": 1370
+     },
+     "cars_per_100_hall": 8.7,
+     "cars_per_100_all": 6.0,
+     "link_events": [
+      "2025 BIBI 1st WORLD TOUR ［EVE］ IN SEOUL",
+      "2025 KAI SOLO CONCERT TOUR 〈KAION〉 IN SEOUL",
+      "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL"
+     ]
+    }
+   ],
+   "summary": {
+    "days": 6,
+    "gap_min_median": 220.0,
+    "event_cars_median": 1422.0,
+    "cars_per_100_hall_median": 9.0,
+    "cars_per_100_all_median": 7.25,
+    "cars_per_100_range": [
+     5.8,
+     10.0
+    ]
+   }
+  },
+  {
+   "artist": "다비치",
+   "show": "2025 DAVICHI CONCERT 〈A Stitch in Time〉",
+   "hall": "KSPO DOME",
+   "start_source": [
+    "공연 정보(토 오후 6시, 일 오후 5시, 공연시간 120분): https://namu.moe/w/A%20Stitch%20in%20Time"
+   ],
+   "note": "한쪽 무대. 같은 날 핸드볼경기장·올림픽홀 공연도 있음",
+   "listed_running_min": 120,
+   "days": [
+    {
+     "date": "2025-01-18",
+     "dow": "토",
+     "start": "18:00",
+     "exit_start": "21:00",
+     "gap_min": 180,
+     "peak_time": "17:50",
+     "peak_cars": 2103,
+     "wave_cars": 1483,
+     "background": 151,
+     "event_cars": 1332,
+     "sample_share": 0.587,
+     "sampled_records": 870,
+     "background_rule": "공연 없는 주말 2025-02-22·23",
+     "kopis_hall_tickets": 8929,
+     "kopis_all_tickets": 16081,
+     "kopis_other_halls": {
+      "티켓링크 라이브 아레나": 2666,
+      "올림픽홀": 3111,
+      "우리금융아트홀": 1375
+     },
+     "cars_per_100_hall": 14.9,
+     "cars_per_100_all": 8.3,
+     "link_events": [
+      "2025 DAVICHI CONCERT 〈A Stitch in Time〉",
+      "GFRIEND 10th Anniversary < Season of Memories >",
+      "I.M WORLD TOUR 〈Off The Beat〉 FINAL IN SEOUL"
+     ]
+    },
+    {
+     "date": "2025-01-19",
+     "dow": "일",
+     "start": "17:00",
+     "exit_start": "20:00",
+     "gap_min": 180,
+     "peak_time": "16:40",
+     "peak_cars": 2223,
+     "wave_cars": 1730,
+     "background": 284,
+     "event_cars": 1446,
+     "sample_share": 0.587,
+     "sampled_records": 1015,
+     "background_rule": "공연 없는 주말 2025-02-22·23",
+     "kopis_hall_tickets": 8927,
+     "kopis_all_tickets": 16182,
+     "kopis_other_halls": {
+      "티켓링크 라이브 아레나": 3272,
+      "올림픽홀": 3106,
+      "우리금융아트홀": 877
+     },
+     "cars_per_100_hall": 16.2,
+     "cars_per_100_all": 8.9,
+     "link_events": [
+      "2025 DAVICHI CONCERT 〈A Stitch in Time〉",
+      "GFRIEND 10th Anniversary < Season of Memories >",
+      "I.M WORLD TOUR 〈Off The Beat〉 FINAL IN SEOUL"
+     ]
+    }
+   ],
+   "summary": {
+    "days": 2,
+    "gap_min_median": 180.0,
+    "event_cars_median": 1389.0,
+    "cars_per_100_hall_median": 15.55,
+    "cars_per_100_all_median": 8.600000000000001,
+    "cars_per_100_range": [
+     8.3,
+     16.2
+    ]
+   }
+  }
+ ]
+}

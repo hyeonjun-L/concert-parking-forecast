@@ -42,6 +42,10 @@ ORANGE = "#f47230"
 AQUA = "#00b894"
 GRAY_WIN = "#eeeeee"
 NAVY = "#1C3D62"
+# 화면(web/src/styles/tokens.css)과 같은 색: 예보 선 navy, 범위 띠, 칩, 테두리
+NAVY_BAND = "#d9e5f2"
+CHIP = "#eef2f7"
+CHIP_EDGE = "#c9d6e4"
 GATE_COL = {"동2": BLUE, "남2": ORANGE, "북2": AQUA}
 DATA = os.environ.get("PF_DATA", "/mnt/user-data/uploads/공공데이터공모")
 OUT = os.environ.get("PF_FIG", "/home/claude/plan/fig")

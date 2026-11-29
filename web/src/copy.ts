@@ -14,7 +14,8 @@ export const COPY = {
     peak: '최대',
     peakForecast: '예상 최대',
     rangeNote: '80% 범위는 열 번 중 여덟 번은 이 안에 들 것으로 본 구간이에요.',
-    beforeScoring: (dateLabel: string) => `실제 값은 ${dateLabel} 채점 뒤에 보여 드려요`,
+    // 날마다 채점해서 올려요(사용자 결정 '끝나는 대로 올리기'). 그래서 날짜를 적지 않아요.
+    beforeScoring: '실제 값은 채점을 마치는 대로 보여 드려요',
   },
   summary: {
     peak: '최대',
@@ -31,6 +32,10 @@ export const COPY = {
     failed: '예보를 불러오지 못했어요',
   },
   retry: '다시 시도',
+  sets: {
+    navLabel: '예보 묶음 고르기',
+    status: { live: '진행 중', upcoming: '예정', ended: '끝남' },
+  },
   dates: {
     navLabel: '날짜 고르기',
     status: { today: '오늘', upcoming: '예정', past: '끝남' },
@@ -49,6 +54,7 @@ export const COPY = {
     exitQuestion: '지금 나가면 얼마나 남아요?',
     exitAfter: (minutes: number) => `· ${minutes}분 뒤`,
     exitLine: (exitStart: string) => `퇴장은 ${exitStart}에 시작했어요 · 남는 차 예상`,
+    deviationLabel: '실시간 값과 예보 비교',
     drainQuestion: '끝나고 언제 빠져요?',
     drainSuffix: '부터',
     drainStart: '시작',
@@ -92,6 +98,7 @@ export const COPY = {
   },
   verification: {
     title: '검증 기록',
+    setLabel: (label: string) => `${label} 예보`,
     scoringChip: (dateLabel: string) => `채점 ${dateLabel}`,
     scoredChip: '채점 끝',
     lockTitle: '예보를 공연 전에 고정했어요',
@@ -109,7 +116,7 @@ export const COPY = {
       exit_start: { group: '언제 빠지나', name: '퇴장 시작 시각' },
       half: { group: '언제 빠지나', name: '절반 빠지는 시간' },
       event_level: { group: '공연이 얼마나 채우나', name: '공연으로 늘어난 차' },
-      vs_institution: { group: '기관 예보보다 나은가', name: '기관 예보 시간대의 평균 오차' },
+      vs_institution: { group: '기관 예보와 비교', name: '기관 예보 시간대의 평균 오차' },
     },
     vsTolerance: '두 환산 모두에서 더 작음',
     vsDesc: '예보 값 없이, 기관 예보 시간대의 평균 오차를 두 환산 방법으로 견줘요.',

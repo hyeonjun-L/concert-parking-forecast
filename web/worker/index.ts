@@ -165,10 +165,12 @@ async function loadContext(env: Env, base: string): Promise<Context> {
   const meta = await get<{
     realtime: { anchors: Record<string, number> };
     forecasts: { forecast: string; verification: string }[];
+    sets?: { forecast: string; verification: string }[];
   }>('meta.json');
   const dayTypes: Record<string, string> = {};
   const calibration: Record<string, number> = {};
-  for (const set of meta.forecasts) {
+  // 묶음 전부(meta.sets). 옛 데이터면 meta.forecasts
+  for (const set of meta.sets?.length ? meta.sets : meta.forecasts) {
     const [forecast, verification] = await Promise.all([
       get<{ days: { date: string; day_type: string }[] }>(set.forecast),
       get<{ calibration?: { days?: { date: string; offset_a: number }[] } }>(set.verification),

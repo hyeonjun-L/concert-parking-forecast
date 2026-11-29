@@ -11,7 +11,8 @@ export interface NowResponse {
   status: 'ok' | 'stale' | 'error';
 }
 
-export type RealtimeState = { status: 'loading' } | { status: 'ok'; value: number } | { status: 'error' };
+/** ok: value는 환산 A, raw는 기관 실시간 값(어긋남 안내의 환산 B에 써요) */
+export type RealtimeState = { status: 'loading' } | { status: 'ok'; value: number; raw: number | null } | { status: 'error' };
 
 const TIMEOUT_MS = 8_000;
 /** 수집이 5분 간격이라 화면도 5분마다 새로 불러와요(보이는 동안만). */
@@ -34,7 +35,8 @@ export function useRealtime(enabled: boolean, atMs: number | null): { state: Rea
         .then((res) => (res.ok ? (res.json() as Promise<NowResponse>) : Promise.reject(new Error(`HTTP ${res.status}`))))
         .then((body) => {
           if (!alive) return;
-          if (body.status === 'ok' && typeof body.value === 'number') setState({ status: 'ok', value: body.value });
+          if (body.status === 'ok' && typeof body.value === 'number')
+            setState({ status: 'ok', value: body.value, raw: typeof body.raw === 'number' ? body.raw : null });
           else setState({ status: 'error' });
         })
         .catch((e: unknown) => {

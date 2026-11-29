@@ -1,0 +1,296 @@
+{
+ "id": "2026-11-27_29",
+ "version": "v2",
+ "generated_at": "2026-11-28T23:40:46+09:00",
+ "lock": {
+  "fixed_at": "2026-11-26T13:48:54+09:00",
+  "plan": "forecast/verification_plan.md",
+  "files": [
+   {
+    "path": "forecast/forecast_2026-11-27_29_v2.csv",
+    "sha256": "0cf8621e513931413b3f33a43fab55bf1fcd175b63e356e9b76102dc2cee47c5"
+   },
+   {
+    "path": "forecast/forecast_2026-11-27_29_v2.json",
+    "sha256": "bba7188ce037f394de8cd09b5b4221f68e0081ab8cebe7bcbd692de3c0107528"
+   },
+   {
+    "path": "analysis/verify.py",
+    "sha256": "ab25ca238715dbddda05183603ea0d2ec9c4cc8f116a82624b0c11240cb00b79"
+   },
+   {
+    "path": "forecast/verification_plan.md",
+    "sha256": "624965397e1c93d4f24587e9e2bb869acdb87633708fd9fa5913df252aca5df0"
+   }
+  ],
+  "short_hash": "0cf8621e…e47c5",
+  "repo": "https://github.com/hyeonjun-L/concert-parking-forecast"
+ },
+ "calibration": {
+  "saved": "forecast/verification_calibration_20261127.md",
+  "days": [
+   {
+    "date": "2026-11-26",
+    "floor": 1083,
+    "n": 24,
+    "anchor": 167,
+    "offset_a": 916
+   },
+   {
+    "date": "2026-11-27",
+    "floor": 1065,
+    "n": 24,
+    "anchor": 167,
+    "offset_a": 898
+   }
+  ],
+  "linear_b": {
+   "a": 939.7,
+   "b": 0.8853,
+   "n": 196,
+   "resid_sd": 44
+  }
+ },
+ "judge_rule": "실시간 값을 두 방법(A: 새벽 값으로 맞춘 덧셈, B: 공연 없는 날로 맞춘 직선)으로 바꿔, 둘 다 기준 안이면 맞음, 하나만이면 환산에 따라 다름, 둘 다 밖이면 틀림",
+ "verdict_kinds": {
+  "pending": "채점 전",
+  "correct": "맞음",
+  "split": "환산에 따라 다름",
+  "wrong": "틀림",
+  "void": "무효(자료 부족)"
+ },
+ "metrics": [
+  {
+   "key": "exit_start",
+   "group": "① 언제 빠지나",
+   "name": "퇴장 시작 시각",
+   "tolerance": "±20분",
+   "conversion": "영향 없음",
+   "forecast": {
+    "2026-11-27": "21:20",
+    "2026-11-28": "20:20",
+    "2026-11-29": "19:20"
+   }
+  },
+  {
+   "key": "half",
+   "group": "① 언제 빠지나",
+   "name": "절반 빠지는 시간",
+   "tolerance": "±15분",
+   "conversion": "영향 없음",
+   "forecast": {
+    "2026-11-27": "30분",
+    "2026-11-28": "30분",
+    "2026-11-29": "40분"
+   }
+  },
+  {
+   "key": "event_level",
+   "group": "② 공연이 얼마나 채우나",
+   "name": "금: 금−목 공연분 / 토·일: 공연 차량 수",
+   "tolerance": "±25%",
+   "conversion": "금: 보정값이 빠짐, 토·일: 바탕 곡선 영향",
+   "forecast": {
+    "2026-11-27": 1488,
+    "2026-11-28": 1629,
+    "2026-11-29": 1629
+   }
+  },
+  {
+   "key": "vs_institution",
+   "group": "③ 기관 예보보다 나은가",
+   "name": "기관 예보 시간대 평균 절대 오차",
+   "tolerance": "A·B 둘 다에서 우리 오차가 작으면 나음",
+   "conversion": "같은 단위로 맞춤",
+   "forecast": {
+    "2026-11-27": "해당 없음",
+    "2026-11-28": "17:00~21:00",
+    "2026-11-29": "16:00~20:00"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "key": "show_avg",
+   "name": "공연 중 평균 (80% 범위)",
+   "tolerance": "실제 값이 범위 안",
+   "forecast": {
+    "2026-11-27": {
+     "mid": 2300,
+     "lo": 1954,
+     "hi": 2645
+    },
+    "2026-11-28": {
+     "mid": 2199,
+     "lo": 1827,
+     "hi": 2571
+    },
+    "2026-11-29": {
+     "mid": 2383,
+     "lo": 2005,
+     "hi": 2760
+    }
+   }
+  },
+  {
+   "key": "rise",
+   "name": "차는 시각",
+   "tolerance": "±40분",
+   "forecast": {
+    "2026-11-27": "16:50",
+    "2026-11-28": "14:50",
+    "2026-11-29": "14:30"
+   }
+  },
+  {
+   "key": "fri_event_cars",
+   "name": "금요일 공연 차량 수",
+   "tolerance": "±25%",
+   "forecast": {
+    "2026-11-27": 1608
+   }
+  }
+ ],
+ "scoring_date": "2026-11-30",
+ "note": "actual과 verdicts는 11/30(월) 채점(verify.py --save forecast/verification_result_20261130.md) 뒤에 채웁니다. 판정이 없는 칸(금요일 ③)은 null",
+ "verdicts": {
+  "exit_start": {
+   "2026-11-27": "correct",
+   "2026-11-28": "correct",
+   "2026-11-29": "pending"
+  },
+  "half": {
+   "2026-11-27": "correct",
+   "2026-11-28": "correct",
+   "2026-11-29": "pending"
+  },
+  "event_level": {
+   "2026-11-27": "correct",
+   "2026-11-28": "correct",
+   "2026-11-29": "pending"
+  },
+  "vs_institution": {
+   "2026-11-27": null,
+   "2026-11-28": "split",
+   "2026-11-29": "pending"
+  },
+  "show_avg": {
+   "2026-11-27": "correct",
+   "2026-11-28": "correct",
+   "2026-11-29": "pending"
+  },
+  "rise": {
+   "2026-11-27": "wrong",
+   "2026-11-28": "wrong",
+   "2026-11-29": "pending"
+  },
+  "fri_event_cars": {
+   "2026-11-27": "correct",
+   "2026-11-28": null,
+   "2026-11-29": null
+  }
+ },
+ "actual": {
+  "exit_start": {
+   "2026-11-27": "21:30",
+   "2026-11-28": "20:40",
+   "2026-11-29": null
+  },
+  "half": {
+   "2026-11-27": "40분",
+   "2026-11-28": "30분",
+   "2026-11-29": null
+  },
+  "event_level": {
+   "2026-11-27": 1263,
+   "2026-11-28": 1317,
+   "2026-11-29": null
+  },
+  "vs_institution": {
+   "2026-11-27": null,
+   "2026-11-28": {
+    "a": {
+     "ours": 398,
+     "inst": 289
+    },
+    "b": {
+     "ours": 226,
+     "inst": 289
+    },
+    "n": 9,
+    "captured_at": "2026-11-28T11:00:00+09:00",
+    "percent": [
+     112.0
+    ]
+   },
+   "2026-11-29": null
+  },
+  "show_avg": {
+   "2026-11-27": 2086,
+   "2026-11-28": 1847,
+   "2026-11-29": null
+  },
+  "rise": {
+   "2026-11-27": "17:40",
+   "2026-11-28": "16:00",
+   "2026-11-29": null
+  },
+  "fri_event_cars": {
+   "2026-11-27": 1310,
+   "2026-11-28": null,
+   "2026-11-29": null
+  }
+ },
+ "actual_b": {
+  "exit_start": {
+   "2026-11-27": null,
+   "2026-11-28": null,
+   "2026-11-29": null
+  },
+  "half": {
+   "2026-11-27": null,
+   "2026-11-28": null,
+   "2026-11-29": null
+  },
+  "event_level": {
+   "2026-11-27": 1406,
+   "2026-11-28": 1542,
+   "2026-11-29": null
+  },
+  "vs_institution": {
+   "2026-11-27": null,
+   "2026-11-28": null,
+   "2026-11-29": null
+  },
+  "show_avg": {
+   "2026-11-27": 2310,
+   "2026-11-28": 2068,
+   "2026-11-29": null
+  },
+  "rise": {
+   "2026-11-27": null,
+   "2026-11-28": null,
+   "2026-11-29": null
+  },
+  "fri_event_cars": {
+   "2026-11-27": 1479,
+   "2026-11-28": null,
+   "2026-11-29": null
+  }
+ },
+ "coverage": {
+  "A": {
+   "hit": 60,
+   "n": 120
+  },
+  "B": {
+   "hit": 68,
+   "n": 120
+  }
+ },
+ "graded_at": "2026-11-28T23:40:45+09:00",
+ "graded_days": [
+  "2026-11-27",
+  "2026-11-28"
+ ]
+}

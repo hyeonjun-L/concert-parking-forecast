@@ -21,6 +21,16 @@
   font-weight: 800;
 }
 
+.titleBlock {
+  min-width: 0;
+}
+
+.setLabel {
+  font-size: var(--caption-size);
+  line-height: var(--caption-lh);
+  color: var(--text-sub);
+}
+
 .chip {
   flex: none;
   padding: 2px var(--space-2);

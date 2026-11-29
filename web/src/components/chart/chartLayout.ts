@@ -129,6 +129,10 @@ const overlaps = (a: Box, b: Box) =>
   a.top < b.bottom + COLLISION_PAD &&
   b.top < a.bottom + COLLISION_PAD;
 
+/** 글자 상자가 세로선을 가로지르는지(선이 상자 높이와 겹치고, 상자 가로 범위 안에 있으면) */
+const crossesLine = (b: Box, l: VLine) =>
+  l.x > b.left - COLLISION_PAD && l.x < b.right + COLLISION_PAD && l.y1 < b.bottom && l.y2 > b.top;
+
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
 const LINE_ORDER: Record<LineKind, number> = { showStart: 0, exit: 1, secondExit: 2, now: 3 };
@@ -227,7 +231,14 @@ export function layoutChart(input: ChartInput): ChartLayout {
       return { t, x, y, anchor, box: textBox(x, y, anchor, w, font) };
     };
     const all = tries.map(candidate);
-    const chosen = all.find((c) => fits(c.box) && free(c.box)) ?? all.find((c) => fits(c.box)) ?? all[0]!;
+    // '지금' 선(진한 실선)을 가로지르지 않는 자리를 먼저 찾아요
+    const nowLine = vlines.find((v) => v.kind === 'now');
+    const offNow = (b: Box) => !nowLine || !crossesLine(b, nowLine);
+    const chosen =
+      all.find((c) => fits(c.box) && free(c.box) && offNow(c.box)) ??
+      all.find((c) => fits(c.box) && free(c.box)) ??
+      all.find((c) => fits(c.box)) ??
+      all[0]!;
     boxes.push(chosen.box);
     texts.push({ key, kind, text, x: round1(chosen.x), y: chosen.y, anchor: chosen.anchor, halo: chosen.t.row > 0 });
     return ROWS[chosen.t.row].lineTop;
@@ -311,7 +322,15 @@ export function layoutChart(input: ChartInput): ChartLayout {
         return { lx, y, anchor, box: textBox(lx, y, anchor, w, FONTS.showStart) };
       }),
     );
-    const chosen = candidates.find((c) => fits(c.box) && free(c.box)) ?? candidates[0]!;
+    // 세로선 위에 글자가 얹히지 않게 해요: 다른 세로선을 모두 피하는 자리 → '지금' 선(진한 실선)만 피하는 자리 → 예전 규칙
+    const others = vlines.filter((v) => v.key !== `show-${t}`);
+    const nowLine = others.find((v) => v.kind === 'now');
+    const clearOf = (b: Box, lines: VLine[]) => lines.every((l) => !crossesLine(b, l));
+    const chosen =
+      candidates.find((c) => fits(c.box) && free(c.box) && clearOf(c.box, others)) ??
+      candidates.find((c) => fits(c.box) && free(c.box) && (!nowLine || !crossesLine(c.box, nowLine))) ??
+      candidates.find((c) => fits(c.box) && free(c.box)) ??
+      candidates[0]!;
     boxes.push(chosen.box);
     texts.push({ key: `show-${t}`, kind: 'showStart', text, x: round1(chosen.lx), y: chosen.y, anchor: chosen.anchor, halo: true });
   }

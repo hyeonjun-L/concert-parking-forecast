@@ -1,0 +1,2696 @@
+{
+ "title": "올림픽공원 다른 주차장(서2문·서1문·남3문·남4문) 공연일 기록, 2025년 입출차 기록",
+ "created_at_kst": "2026-11-27T00:52:45+09:00",
+ "method": [
+  "주차장 구분: 입출차 기록(전체구역)의 입구 문. 들어온 문과 같은 주차장 문으로 나간 비율(same_lot_exit_share)이 99.8% 이상이라 따로인 주차장으로 봄",
+  "주차대수: 입차~출차 사이(0~7일)에 있는 차를 10분 단위로 셈. 표본이 절반 넘는 달(1,2,3,7월)은 받은 비율로 환산, 10~12월은 하루치가 온전한 날만",
+  "공연일: spatial/gate_flows_2025.json의 공연일 중 위 조건을 맞춘 날. before = 퇴장 시작 5시간 전~2시간 전 최대(도착 무렵), show = 퇴장 시작 2시간 전~퇴장 시작 평균(공연 중), exit_out = 퇴장 시작 10분 전~120분 뒤에 나간 차",
+  "면수: 기관 누리집에 다른 주차장 면수가 없어 기록 최대(record)를 함께 적음. 면수가 아님",
+  "걷는 시간: 주차장 면 중심에서 공연장까지 직선 거리 × 1.3을 분당 75m로 나눈 어림값",
+  "요금: 공원 전체 같은 요금(10분당 600원, 하루 최대 20,000원, 기관 누리집 2026-11-27 확인)",
+  "입출차 자료 135/242쪽 기준(예보 v1·v2와 같은 자료)"
+ ],
+ "sources": [
+  "한국체육산업개발 올림픽공원 주차장 입출차정보(전체구역) 2025",
+  "올림픽공원 누리집 주차 안내(https://www.ksponco.or.kr/olympicpark/parkingInfo?mid=a20111000000, 2026-11-27 확인)",
+  "© OpenStreetMap contributors (주차장 면 위치)"
+ ],
+ "use_months": [
+  1,
+  2,
+  3,
+  7,
+  10,
+  11,
+  12
+ ],
+ "event_days": 53,
+ "lots": [
+  {
+   "id": "main",
+   "name": "본 주차장(동2·남2·북2문)",
+   "gates": [
+    "동2문",
+    "남2문",
+    "북2문"
+   ],
+   "location": null,
+   "same_lot_exit_share": 0.9998,
+   "record": {
+    "max_all": 3071,
+    "max_all_date": "2025-12-07",
+    "p95_daily_max": 2189,
+    "max_oct_dec": 3071,
+    "max_oct_dec_date": "2025-12-07"
+   },
+   "entry_hours": {
+    "share_17_20": 0.162,
+    "share_after_22": 0.013,
+    "first_hour": 5,
+    "last_hour": 23
+   },
+   "event_days": {
+    "before": {
+     "n": 53,
+     "median": 1680,
+     "q25": 1466,
+     "q75": 1858,
+     "max": 3071
+    },
+    "show": {
+     "n": 53,
+     "median": 1338,
+     "q25": 1073,
+     "q75": 1528,
+     "max": 2587
+    },
+    "exit_out": {
+     "n": 53,
+     "median": 1398,
+     "q25": 1101,
+     "q75": 1617,
+     "max": 2170
+    }
+   },
+   "event_days_by_group": {
+    "평일": {
+     "before": {
+      "n": 13,
+      "median": 1448,
+      "q25": 1190,
+      "q75": 1529,
+      "max": 2888
+     },
+     "show": {
+      "n": 13,
+      "median": 1191,
+      "q25": 975,
+      "q75": 1228,
+      "max": 2462
+     },
+     "exit_out": {
+      "n": 13,
+      "median": 1055,
+      "q25": 845,
+      "q75": 1216,
+      "max": 1961
+     }
+    },
+    "토": {
+     "before": {
+      "n": 19,
+      "median": 1727,
+      "q25": 1624,
+      "q75": 1980,
+      "max": 2833
+     },
+     "show": {
+      "n": 19,
+      "median": 1338,
+      "q25": 1056,
+      "q75": 1524,
+      "max": 2587
+     },
+     "exit_out": {
+      "n": 19,
+      "median": 1438,
+      "q25": 1170,
+      "q75": 1624,
+      "max": 2170
+     }
+    },
+    "일·휴일": {
+     "before": {
+      "n": 21,
+      "median": 1720,
+      "q25": 1646,
+      "q75": 1958,
+      "max": 3071
+     },
+     "show": {
+      "n": 21,
+      "median": 1412,
+      "q25": 1229,
+      "q75": 1547,
+      "max": 2120
+     },
+     "exit_out": {
+      "n": 21,
+      "median": 1447,
+      "q25": 1308,
+      "q75": 1646,
+      "max": 1988
+     }
+    }
+   },
+   "busy_weekend_daytime": null,
+   "walk_to": null
+  },
+  {
+   "id": "S3",
+   "name": "남3문 주차장",
+   "gates": [
+    "남3문"
+   ],
+   "location": {
+    "lat": 37.5161102,
+    "lon": 127.1184782,
+    "source": "OpenStreetMap way/636520128 「올림픽공원 주차장5」",
+    "match": "남3문에서 약 45m(출입문과 가장 가까운 OSM 주차장 면으로 짝지음, 개략)"
+   },
+   "same_lot_exit_share": 0.9999,
+   "record": {
+    "max_all": 209,
+    "max_all_date": "2025-07-30",
+    "p95_daily_max": 146,
+    "max_oct_dec": 150,
+    "max_oct_dec_date": "2025-10-29"
+   },
+   "entry_hours": {
+    "share_17_20": 0.067,
+    "share_after_22": 0.009,
+    "first_hour": 5,
+    "last_hour": 21
+   },
+   "event_days": {
+    "before": {
+     "n": 53,
+     "median": 54,
+     "q25": 34,
+     "q75": 78,
+     "max": 119
+    },
+    "show": {
+     "n": 53,
+     "median": 16,
+     "q25": 13,
+     "q75": 21,
+     "max": 61
+    },
+    "exit_out": {
+     "n": 53,
+     "median": 9,
+     "q25": 5,
+     "q75": 12,
+     "max": 60
+    }
+   },
+   "event_days_by_group": {
+    "평일": {
+     "before": {
+      "n": 13,
+      "median": 74,
+      "q25": 59,
+      "q75": 82,
+      "max": 103
+     },
+     "show": {
+      "n": 13,
+      "median": 19,
+      "q25": 16,
+      "q75": 23,
+      "max": 28
+     },
+     "exit_out": {
+      "n": 13,
+      "median": 7,
+      "q25": 6,
+      "q75": 9,
+      "max": 14
+     }
+    },
+    "토": {
+     "before": {
+      "n": 19,
+      "median": 46,
+      "q25": 32,
+      "q75": 75,
+      "max": 98
+     },
+     "show": {
+      "n": 19,
+      "median": 15,
+      "q25": 10,
+      "q75": 18,
+      "max": 30
+     },
+     "exit_out": {
+      "n": 19,
+      "median": 9,
+      "q25": 5,
+      "q75": 13,
+      "max": 32
+     }
+    },
+    "일·휴일": {
+     "before": {
+      "n": 21,
+      "median": 38,
+      "q25": 27,
+      "q75": 62,
+      "max": 119
+     },
+     "show": {
+      "n": 21,
+      "median": 15,
+      "q25": 12,
+      "q75": 25,
+      "max": 61
+     },
+     "exit_out": {
+      "n": 21,
+      "median": 8,
+      "q25": 6,
+      "q75": 19,
+      "max": 60
+     }
+    }
+   },
+   "busy_weekend_daytime": {
+    "threshold": 135,
+    "weekend_days": 45,
+    "days": []
+   },
+   "walk_to": {
+    "KSPO DOME": {
+     "straight_m": 866,
+     "walk_min": 15.0,
+     "walk_label": "약 15분"
+    },
+    "올림픽홀": {
+     "straight_m": 819,
+     "walk_min": 14.2,
+     "walk_label": "약 15분"
+    },
+    "핸드볼경기장": {
+     "straight_m": 713,
+     "walk_min": 12.4,
+     "walk_label": "약 10분"
+    },
+    "우리금융아트홀": {
+     "straight_m": 584,
+     "walk_min": 10.1,
+     "walk_label": "약 10분"
+    }
+   }
+  },
+  {
+   "id": "S4",
+   "name": "남4문 주차장",
+   "gates": [
+    "남4문"
+   ],
+   "location": {
+    "lat": 37.5174816,
+    "lon": 127.1158657,
+    "source": "OpenStreetMap way/531417171 「올림픽공원 주차장4」",
+    "match": "남4문에서 약 120m(출입문과 가장 가까운 OSM 주차장 면으로 짝지음, 개략)"
+   },
+   "same_lot_exit_share": 0.9979,
+   "record": {
+    "max_all": 194,
+    "max_all_date": "2025-03-15",
+    "p95_daily_max": 146,
+    "max_oct_dec": 138,
+    "max_oct_dec_date": "2025-10-29"
+   },
+   "entry_hours": {
+    "share_17_20": 0.156,
+    "share_after_22": 0.019,
+    "first_hour": 5,
+    "last_hour": 23
+   },
+   "event_days": {
+    "before": {
+     "n": 53,
+     "median": 68,
+     "q25": 56,
+     "q75": 89,
+     "max": 192
+    },
+    "show": {
+     "n": 53,
+     "median": 41,
+     "q25": 30,
+     "q75": 53,
+     "max": 130
+    },
+    "exit_out": {
+     "n": 53,
+     "median": 31,
+     "q25": 21,
+     "q75": 51,
+     "max": 188
+    }
+   },
+   "event_days_by_group": {
+    "평일": {
+     "before": {
+      "n": 13,
+      "median": 56,
+      "q25": 51,
+      "q75": 71,
+      "max": 95
+     },
+     "show": {
+      "n": 13,
+      "median": 36,
+      "q25": 31,
+      "q75": 43,
+      "max": 65
+     },
+     "exit_out": {
+      "n": 13,
+      "median": 25,
+      "q25": 14,
+      "q75": 26,
+      "max": 31
+     }
+    },
+    "토": {
+     "before": {
+      "n": 19,
+      "median": 79,
+      "q25": 62,
+      "q75": 101,
+      "max": 192
+     },
+     "show": {
+      "n": 19,
+      "median": 46,
+      "q25": 38,
+      "q75": 54,
+      "max": 100
+     },
+     "exit_out": {
+      "n": 19,
+      "median": 42,
+      "q25": 27,
+      "q75": 53,
+      "max": 124
+     }
+    },
+    "일·휴일": {
+     "before": {
+      "n": 21,
+      "median": 69,
+      "q25": 56,
+      "q75": 92,
+      "max": 178
+     },
+     "show": {
+      "n": 21,
+      "median": 36,
+      "q25": 29,
+      "q75": 71,
+      "max": 130
+     },
+     "exit_out": {
+      "n": 21,
+      "median": 38,
+      "q25": 22,
+      "q75": 64,
+      "max": 188
+     }
+    }
+   },
+   "busy_weekend_daytime": {
+    "threshold": 124,
+    "weekend_days": 45,
+    "days": [
+     "2025-01-01",
+     "2025-01-12",
+     "2025-01-18",
+     "2025-01-19",
+     "2025-03-08",
+     "2025-03-09",
+     "2025-03-15",
+     "2025-03-22",
+     "2025-03-23"
+    ]
+   },
+   "walk_to": {
+    "KSPO DOME": {
+     "straight_m": 1043,
+     "walk_min": 18.1,
+     "walk_label": "약 20분"
+    },
+    "올림픽홀": {
+     "straight_m": 1079,
+     "walk_min": 18.7,
+     "walk_label": "약 20분"
+    },
+    "핸드볼경기장": {
+     "straight_m": 930,
+     "walk_min": 16.1,
+     "walk_label": "약 15분"
+    },
+    "우리금융아트홀": {
+     "straight_m": 815,
+     "walk_min": 14.1,
+     "walk_label": "약 15분"
+    }
+   }
+  },
+  {
+   "id": "W2",
+   "name": "서2문 주차장",
+   "gates": [
+    "서2문"
+   ],
+   "location": {
+    "lat": 37.5214865,
+    "lon": 127.1159028,
+    "source": "OpenStreetMap way/76425845 「올림픽공원 주차장2」",
+    "match": "서2문에서 약 90m(출입문과 가장 가까운 OSM 주차장 면으로 짝지음, 개략)"
+   },
+   "same_lot_exit_share": 0.9993,
+   "record": {
+    "max_all": 695,
+    "max_all_date": "2025-01-06",
+    "p95_daily_max": 646,
+    "max_oct_dec": 570,
+    "max_oct_dec_date": "2025-12-04"
+   },
+   "entry_hours": {
+    "share_17_20": 0.079,
+    "share_after_22": 0.009,
+    "first_hour": 5,
+    "last_hour": 22
+   },
+   "event_days": {
+    "before": {
+     "n": 53,
+     "median": 196,
+     "q25": 155,
+     "q75": 323,
+     "max": 467
+    },
+    "show": {
+     "n": 53,
+     "median": 136,
+     "q25": 117,
+     "q75": 162,
+     "max": 334
+    },
+    "exit_out": {
+     "n": 53,
+     "median": 26,
+     "q25": 15,
+     "q75": 39,
+     "max": 248
+    }
+   },
+   "event_days_by_group": {
+    "평일": {
+     "before": {
+      "n": 13,
+      "median": 416,
+      "q25": 372,
+      "q75": 457,
+      "max": 467
+     },
+     "show": {
+      "n": 13,
+      "median": 136,
+      "q25": 129,
+      "q75": 157,
+      "max": 182
+     },
+     "exit_out": {
+      "n": 13,
+      "median": 15,
+      "q25": 10,
+      "q75": 19,
+      "max": 42
+     }
+    },
+    "토": {
+     "before": {
+      "n": 19,
+      "median": 197,
+      "q25": 162,
+      "q75": 241,
+      "max": 337
+     },
+     "show": {
+      "n": 19,
+      "median": 154,
+      "q25": 134,
+      "q75": 185,
+      "max": 262
+     },
+     "exit_out": {
+      "n": 19,
+      "median": 33,
+      "q25": 22,
+      "q75": 42,
+      "max": 112
+     }
+    },
+    "일·휴일": {
+     "before": {
+      "n": 21,
+      "median": 157,
+      "q25": 124,
+      "q75": 191,
+      "max": 368
+     },
+     "show": {
+      "n": 21,
+      "median": 126,
+      "q25": 115,
+      "q75": 133,
+      "max": 334
+     },
+     "exit_out": {
+      "n": 21,
+      "median": 31,
+      "q25": 19,
+      "q75": 50,
+      "max": 248
+     }
+    }
+   },
+   "busy_weekend_daytime": {
+    "threshold": 513,
+    "weekend_days": 45,
+    "days": []
+   },
+   "walk_to": {
+    "KSPO DOME": {
+     "straight_m": 1051,
+     "walk_min": 18.2,
+     "walk_label": "약 20분"
+    },
+    "올림픽홀": {
+     "straight_m": 1274,
+     "walk_min": 22.1,
+     "walk_label": "약 20분"
+    },
+    "핸드볼경기장": {
+     "straight_m": 1034,
+     "walk_min": 17.9,
+     "walk_label": "약 20분"
+    },
+    "우리금융아트홀": {
+     "straight_m": 964,
+     "walk_min": 16.7,
+     "walk_label": "약 15분"
+    }
+   }
+  },
+  {
+   "id": "W1",
+   "name": "서1문 주차장",
+   "gates": [
+    "서1문"
+   ],
+   "location": {
+    "lat": 37.5191978,
+    "lon": 127.1150892,
+    "source": "OpenStreetMap way/510948241 「올림픽공원 주차장3」",
+    "match": "서1문에서 약 180m(출입문과 가장 가까운 OSM 주차장 면으로 짝지음, 개략)"
+   },
+   "same_lot_exit_share": 0.9988,
+   "record": {
+    "max_all": 185,
+    "max_all_date": "2025-03-23",
+    "p95_daily_max": 112,
+    "max_oct_dec": 113,
+    "max_oct_dec_date": "2025-10-29"
+   },
+   "entry_hours": {
+    "share_17_20": 0.106,
+    "share_after_22": 0.007,
+    "first_hour": 5,
+    "last_hour": 21
+   },
+   "event_days": {
+    "before": {
+     "n": 53,
+     "median": 31,
+     "q25": 22,
+     "q75": 43,
+     "max": 135
+    },
+    "show": {
+     "n": 53,
+     "median": 12,
+     "q25": 7,
+     "q75": 18,
+     "max": 166
+    },
+    "exit_out": {
+     "n": 53,
+     "median": 10,
+     "q25": 6,
+     "q75": 17,
+     "max": 208
+    }
+   },
+   "event_days_by_group": {
+    "평일": {
+     "before": {
+      "n": 13,
+      "median": 37,
+      "q25": 29,
+      "q75": 43,
+      "max": 62
+     },
+     "show": {
+      "n": 13,
+      "median": 10,
+      "q25": 7,
+      "q75": 12,
+      "max": 15
+     },
+     "exit_out": {
+      "n": 13,
+      "median": 5,
+      "q25": 3,
+      "q75": 8,
+      "max": 12
+     }
+    },
+    "토": {
+     "before": {
+      "n": 19,
+      "median": 31,
+      "q25": 22,
+      "q75": 60,
+      "max": 135
+     },
+     "show": {
+      "n": 19,
+      "median": 17,
+      "q25": 9,
+      "q75": 22,
+      "max": 51
+     },
+     "exit_out": {
+      "n": 19,
+      "median": 11,
+      "q25": 8,
+      "q75": 20,
+      "max": 65
+     }
+    },
+    "일·휴일": {
+     "before": {
+      "n": 21,
+      "median": 25,
+      "q25": 21,
+      "q75": 34,
+      "max": 123
+     },
+     "show": {
+      "n": 21,
+      "median": 13,
+      "q25": 7,
+      "q75": 15,
+      "max": 166
+     },
+     "exit_out": {
+      "n": 21,
+      "median": 14,
+      "q25": 7,
+      "q75": 24,
+      "max": 208
+     }
+    }
+   },
+   "busy_weekend_daytime": {
+    "threshold": 102,
+    "weekend_days": 45,
+    "days": [
+     "2025-03-15",
+     "2025-03-22",
+     "2025-03-23"
+    ]
+   },
+   "walk_to": {
+    "KSPO DOME": {
+     "straight_m": 1093,
+     "walk_min": 18.9,
+     "walk_label": "약 20분"
+    },
+    "올림픽홀": {
+     "straight_m": 1209,
+     "walk_min": 21.0,
+     "walk_label": "약 20분"
+    },
+    "핸드볼경기장": {
+     "straight_m": 1019,
+     "walk_min": 17.7,
+     "walk_label": "약 20분"
+    },
+    "우리금융아트홀": {
+     "straight_m": 921,
+     "walk_min": 16.0,
+     "walk_label": "약 15분"
+    }
+   }
+  }
+ ],
+ "per_day": [
+  {
+   "date": "2025-01-01",
+   "dow": "수",
+   "group": "일·휴일",
+   "exit_start": "15:10",
+   "events": [
+    "김희재 콘서트 HEERE WE GO"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 305,
+     "show_mean": 372,
+     "exit_out": 614
+    },
+    "S3": {
+     "before_max": 15,
+     "show_mean": 25,
+     "exit_out": 43
+    },
+    "S4": {
+     "before_max": 87,
+     "show_mean": 116,
+     "exit_out": 188
+    },
+    "W2": {
+     "before_max": 66,
+     "show_mean": 66,
+     "exit_out": 39
+    },
+    "W1": {
+     "before_max": 14,
+     "show_mean": 25,
+     "exit_out": 41
+    }
+   }
+  },
+  {
+   "date": "2025-01-04",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "15:00",
+   "events": [
+    "김희재 콘서트 HEERE WE GO"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 595,
+     "show_mean": 516,
+     "exit_out": 665
+    },
+    "S3": {
+     "before_max": 15,
+     "show_mean": 20,
+     "exit_out": 22
+    },
+    "S4": {
+     "before_max": 80,
+     "show_mean": 100,
+     "exit_out": 124
+    },
+    "W2": {
+     "before_max": 167,
+     "show_mean": 203,
+     "exit_out": 70
+    },
+    "W1": {
+     "before_max": 60,
+     "show_mean": 51,
+     "exit_out": 65
+    }
+   }
+  },
+  {
+   "date": "2025-01-05",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "14:50",
+   "events": [
+    "김희재 콘서트 HEERE WE GO"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 401,
+     "show_mean": 411,
+     "exit_out": 523
+    },
+    "S3": {
+     "before_max": 27,
+     "show_mean": 28,
+     "exit_out": 22
+    },
+    "S4": {
+     "before_max": 84,
+     "show_mean": 85,
+     "exit_out": 124
+    },
+    "W2": {
+     "before_max": 124,
+     "show_mean": 144,
+     "exit_out": 87
+    },
+    "W1": {
+     "before_max": 31,
+     "show_mean": 38,
+     "exit_out": 60
+    }
+   }
+  },
+  {
+   "date": "2025-01-10",
+   "dow": "금",
+   "group": "평일",
+   "exit_start": "22:10",
+   "events": [
+    "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1590,
+     "show_mean": 1467,
+     "exit_out": 1444
+    },
+    "S3": {
+     "before_max": 72,
+     "show_mean": 18,
+     "exit_out": 9
+    },
+    "S4": {
+     "before_max": 56,
+     "show_mean": 35,
+     "exit_out": 14
+    },
+    "W2": {
+     "before_max": 455,
+     "show_mean": 133,
+     "exit_out": 15
+    },
+    "W1": {
+     "before_max": 34,
+     "show_mean": 7,
+     "exit_out": 3
+    }
+   }
+  },
+  {
+   "date": "2025-01-11",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "22:10",
+   "events": [
+    "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 2276,
+     "show_mean": 1338,
+     "exit_out": 1384
+    },
+    "S3": {
+     "before_max": 17,
+     "show_mean": 10,
+     "exit_out": 9
+    },
+    "S4": {
+     "before_max": 68,
+     "show_mean": 26,
+     "exit_out": 7
+    },
+    "W2": {
+     "before_max": 186,
+     "show_mean": 142,
+     "exit_out": 10
+    },
+    "W1": {
+     "before_max": 15,
+     "show_mean": 4,
+     "exit_out": 7
+    }
+   }
+  },
+  {
+   "date": "2025-01-12",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "22:30",
+   "events": [
+    "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)",
+    "벤슨 분 첫 단독 내한공연"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 2630,
+     "show_mean": 1412,
+     "exit_out": 1399
+    },
+    "S3": {
+     "before_max": 20,
+     "show_mean": 10,
+     "exit_out": 7
+    },
+    "S4": {
+     "before_max": 56,
+     "show_mean": 31,
+     "exit_out": 15
+    },
+    "W2": {
+     "before_max": 174,
+     "show_mean": 133,
+     "exit_out": 14
+    },
+    "W1": {
+     "before_max": 14,
+     "show_mean": 2,
+     "exit_out": 0
+    }
+   }
+  },
+  {
+   "date": "2025-01-17",
+   "dow": "금",
+   "group": "평일",
+   "exit_start": "22:40",
+   "events": [
+    "GFRIEND 10th Anniversary < Season of Mem",
+    "I.M WORLD TOUR 〈Off The Beat〉 FINAL IN S"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1110,
+     "show_mean": 845,
+     "exit_out": 694
+    },
+    "S3": {
+     "before_max": 58,
+     "show_mean": 16,
+     "exit_out": 10
+    },
+    "S4": {
+     "before_max": 49,
+     "show_mean": 25,
+     "exit_out": 19
+    },
+    "W2": {
+     "before_max": 372,
+     "show_mean": 125,
+     "exit_out": 19
+    },
+    "W1": {
+     "before_max": 38,
+     "show_mean": 6,
+     "exit_out": 5
+    }
+   }
+  },
+  {
+   "date": "2025-01-18",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "21:00",
+   "events": [
+    "GFRIEND 10th Anniversary < Season of Mem",
+    "I.M WORLD TOUR 〈Off The Beat〉 FINAL IN S"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 2103,
+     "show_mean": 1754,
+     "exit_out": 1783
+    },
+    "S3": {
+     "before_max": 46,
+     "show_mean": 14,
+     "exit_out": 14
+    },
+    "S4": {
+     "before_max": 157,
+     "show_mean": 47,
+     "exit_out": 36
+    },
+    "W2": {
+     "before_max": 310,
+     "show_mean": 133,
+     "exit_out": 26
+    },
+    "W1": {
+     "before_max": 61,
+     "show_mean": 8,
+     "exit_out": 9
+    }
+   }
+  },
+  {
+   "date": "2025-01-19",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "20:00",
+   "events": [
+    "2025 DAVICHI CONCERT 〈A Stitch in Time〉",
+    "GFRIEND 10th Anniversary < Season of Mem"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 2223,
+     "show_mean": 1983,
+     "exit_out": 1988
+    },
+    "S3": {
+     "before_max": 46,
+     "show_mean": 15,
+     "exit_out": 12
+    },
+    "S4": {
+     "before_max": 159,
+     "show_mean": 36,
+     "exit_out": 27
+    },
+    "W2": {
+     "before_max": 147,
+     "show_mean": 123,
+     "exit_out": 29
+    },
+    "W1": {
+     "before_max": 70,
+     "show_mean": 7,
+     "exit_out": 7
+    }
+   }
+  },
+  {
+   "date": "2025-01-25",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "20:20",
+   "events": [
+    "2025 SUHO CONCERT 〈SU:HOMME〉 ENCORE",
+    "터치드(TOUCHED) 단독 콘서트 HIGHLIGHT Ⅲ"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1727,
+     "show_mean": 1413,
+     "exit_out": 1582
+    },
+    "S3": {
+     "before_max": 55,
+     "show_mean": 10,
+     "exit_out": 5
+    },
+    "S4": {
+     "before_max": 97,
+     "show_mean": 40,
+     "exit_out": 41
+    },
+    "W2": {
+     "before_max": 111,
+     "show_mean": 81,
+     "exit_out": 36
+    },
+    "W1": {
+     "before_max": 29,
+     "show_mean": 4,
+     "exit_out": 10
+    }
+   }
+  },
+  {
+   "date": "2025-01-26",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "19:00",
+   "events": [
+    "2025 SUHO CONCERT 〈SU:HOMME〉 ENCORE",
+    "터치드(TOUCHED) 단독 콘서트 HIGHLIGHT Ⅲ"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1676,
+     "show_mean": 1528,
+     "exit_out": 1689
+    },
+    "S3": {
+     "before_max": 34,
+     "show_mean": 21,
+     "exit_out": 12
+    },
+    "S4": {
+     "before_max": 92,
+     "show_mean": 45,
+     "exit_out": 38
+    },
+    "W2": {
+     "before_max": 85,
+     "show_mean": 87,
+     "exit_out": 36
+    },
+    "W1": {
+     "before_max": 31,
+     "show_mean": 14,
+     "exit_out": 14
+    }
+   }
+  },
+  {
+   "date": "2025-02-01",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "16:40",
+   "events": [
+    "THE BOYZ FAN-CON 〈THE B LAND〉"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1182,
+     "show_mean": 1356,
+     "exit_out": 1346
+    },
+    "S3": {
+     "before_max": 23,
+     "show_mean": 30,
+     "exit_out": 32
+    },
+    "S4": {
+     "before_max": 82,
+     "show_mean": 82,
+     "exit_out": 89
+    },
+    "W2": {
+     "before_max": 91,
+     "show_mean": 78,
+     "exit_out": 36
+    },
+    "W1": {
+     "before_max": 37,
+     "show_mean": 32,
+     "exit_out": 40
+    }
+   }
+  },
+  {
+   "date": "2025-02-02",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "15:20",
+   "events": [
+    "THE BOYZ FAN-CON 〈THE B LAND〉"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1025,
+     "show_mean": 1229,
+     "exit_out": 1447
+    },
+    "S3": {
+     "before_max": 23,
+     "show_mean": 31,
+     "exit_out": 47
+    },
+    "S4": {
+     "before_max": 69,
+     "show_mean": 92,
+     "exit_out": 115
+    },
+    "W2": {
+     "before_max": 92,
+     "show_mean": 116,
+     "exit_out": 122
+    },
+    "W1": {
+     "before_max": 20,
+     "show_mean": 26,
+     "exit_out": 47
+    }
+   }
+  },
+  {
+   "date": "2025-02-07",
+   "dow": "금",
+   "group": "평일",
+   "exit_start": "22:40",
+   "events": [
+    "2025 검정치마 단독공연 SONGS TO BRING YOU HOME",
+    "2025 LEECHANGSUB SOLO CONCERT 〈The Wayfa"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1448,
+     "show_mean": 1228,
+     "exit_out": 1101
+    },
+    "S3": {
+     "before_max": 59,
+     "show_mean": 15,
+     "exit_out": 3
+    },
+    "S4": {
+     "before_max": 30,
+     "show_mean": 18,
+     "exit_out": 10
+    },
+    "W2": {
+     "before_max": 387,
+     "show_mean": 145,
+     "exit_out": 9
+    },
+    "W1": {
+     "before_max": 27,
+     "show_mean": 4,
+     "exit_out": 3
+    }
+   }
+  },
+  {
+   "date": "2025-02-08",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "20:50",
+   "events": [
+    "2025 황영웅 앨범 발매 쇼케이스 PANORAMA : SHOWKING",
+    "2025 LEECHANGSUB SOLO CONCERT 〈The Wayfa"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 2166,
+     "show_mean": 1673,
+     "exit_out": 1520
+    },
+    "S3": {
+     "before_max": 30,
+     "show_mean": 9,
+     "exit_out": 2
+    },
+    "S4": {
+     "before_max": 55,
+     "show_mean": 27,
+     "exit_out": 19
+    },
+    "W2": {
+     "before_max": 157,
+     "show_mean": 150,
+     "exit_out": 18
+    },
+    "W1": {
+     "before_max": 23,
+     "show_mean": 4,
+     "exit_out": 11
+    }
+   }
+  },
+  {
+   "date": "2025-02-09",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "20:40",
+   "events": [
+    "2025 황영웅 앨범 발매 쇼케이스 PANORAMA : SHOWKING",
+    "2025 LEECHANGSUB SOLO CONCERT 〈The Wayfa"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 2134,
+     "show_mean": 1835,
+     "exit_out": 1566
+    },
+    "S3": {
+     "before_max": 38,
+     "show_mean": 13,
+     "exit_out": 2
+    },
+    "S4": {
+     "before_max": 53,
+     "show_mean": 27,
+     "exit_out": 22
+    },
+    "W2": {
+     "before_max": 176,
+     "show_mean": 133,
+     "exit_out": 20
+    },
+    "W1": {
+     "before_max": 23,
+     "show_mean": 5,
+     "exit_out": 4
+    }
+   }
+  },
+  {
+   "date": "2025-02-14",
+   "dow": "금",
+   "group": "평일",
+   "exit_start": "22:10",
+   "events": [
+    "2025 TWS 1ST FANMEETING 〈42:CLUB〉 IN SEO",
+    "2025 윤하 앵콜 콘서트 〈GROWTH THEORY : Final Ed"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1382,
+     "show_mean": 1226,
+     "exit_out": 1055
+    },
+    "S3": {
+     "before_max": 79,
+     "show_mean": 23,
+     "exit_out": 9
+    },
+    "S4": {
+     "before_max": 56,
+     "show_mean": 32,
+     "exit_out": 25
+    },
+    "W2": {
+     "before_max": 464,
+     "show_mean": 148,
+     "exit_out": 15
+    },
+    "W1": {
+     "before_max": 43,
+     "show_mean": 11,
+     "exit_out": 9
+    }
+   }
+  },
+  {
+   "date": "2025-02-15",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "21:30",
+   "events": [
+    "2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP",
+    "2025 TWS 1ST FANMEETING 〈42:CLUB〉 IN SEO"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1858,
+     "show_mean": 1290,
+     "exit_out": 1205
+    },
+    "S3": {
+     "before_max": 35,
+     "show_mean": 17,
+     "exit_out": 9
+    },
+    "S4": {
+     "before_max": 89,
+     "show_mean": 30,
+     "exit_out": 15
+    },
+    "W2": {
+     "before_max": 155,
+     "show_mean": 133,
+     "exit_out": 11
+    },
+    "W1": {
+     "before_max": 36,
+     "show_mean": 13,
+     "exit_out": 8
+    }
+   }
+  },
+  {
+   "date": "2025-02-16",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "20:40",
+   "events": [
+    "2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP",
+    "2025 TWS 1ST FANMEETING 〈42:CLUB〉 IN SEO"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 2101,
+     "show_mean": 1520,
+     "exit_out": 1398
+    },
+    "S3": {
+     "before_max": 37,
+     "show_mean": 13,
+     "exit_out": 4
+    },
+    "S4": {
+     "before_max": 105,
+     "show_mean": 29,
+     "exit_out": 23
+    },
+    "W2": {
+     "before_max": 160,
+     "show_mean": 139,
+     "exit_out": 25
+    },
+    "W1": {
+     "before_max": 34,
+     "show_mean": 5,
+     "exit_out": 9
+    }
+   }
+  },
+  {
+   "date": "2025-02-21",
+   "dow": "금",
+   "group": "평일",
+   "exit_start": "21:30",
+   "events": [
+    "2025 ONEW CONCERT [ONEW THE LIVE : CONNE"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1119,
+     "show_mean": 975,
+     "exit_out": 845
+    },
+    "S3": {
+     "before_max": 103,
+     "show_mean": 20,
+     "exit_out": 9
+    },
+    "S4": {
+     "before_max": 68,
+     "show_mean": 27,
+     "exit_out": 12
+    },
+    "W2": {
+     "before_max": 457,
+     "show_mean": 182,
+     "exit_out": 20
+    },
+    "W1": {
+     "before_max": 57,
+     "show_mean": 10,
+     "exit_out": 4
+    }
+   }
+  },
+  {
+   "date": "2025-02-22",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "18:20",
+   "events": [
+    "2025 영탁 단독 콘서트 TAK SHOW3 - 앙코르",
+    "2025 ONEW CONCERT [ONEW THE LIVE : CONNE"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1787,
+     "show_mean": 1635,
+     "exit_out": 1282
+    },
+    "S3": {
+     "before_max": 34,
+     "show_mean": 16,
+     "exit_out": 9
+    },
+    "S4": {
+     "before_max": 67,
+     "show_mean": 47,
+     "exit_out": 42
+    },
+    "W2": {
+     "before_max": 203,
+     "show_mean": 235,
+     "exit_out": 104
+    },
+    "W1": {
+     "before_max": 29,
+     "show_mean": 20,
+     "exit_out": 14
+    }
+   }
+  },
+  {
+   "date": "2025-02-23",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "18:20",
+   "events": [
+    "2025 영탁 단독 콘서트 TAK SHOW3 - 앙코르",
+    "2025 ONEW CONCERT [ONEW THE LIVE : CONNE"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1832,
+     "show_mean": 1564,
+     "exit_out": 1308
+    },
+    "S3": {
+     "before_max": 29,
+     "show_mean": 17,
+     "exit_out": 8
+    },
+    "S4": {
+     "before_max": 58,
+     "show_mean": 34,
+     "exit_out": 34
+    },
+    "W2": {
+     "before_max": 223,
+     "show_mean": 201,
+     "exit_out": 87
+    },
+    "W1": {
+     "before_max": 25,
+     "show_mean": 15,
+     "exit_out": 11
+    }
+   }
+  },
+  {
+   "date": "2025-03-01",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "20:40",
+   "events": [
+    "j-hope Tour HOPE ON THE STAGE in SEOUL",
+    "keshi: REQUIEM TOUR IN SEOU"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1646,
+     "show_mean": 1383,
+     "exit_out": 1630
+    },
+    "S3": {
+     "before_max": 29,
+     "show_mean": 11,
+     "exit_out": 5
+    },
+    "S4": {
+     "before_max": 48,
+     "show_mean": 35,
+     "exit_out": 43
+    },
+    "W2": {
+     "before_max": 197,
+     "show_mean": 167,
+     "exit_out": 64
+    },
+    "W1": {
+     "before_max": 17,
+     "show_mean": 6,
+     "exit_out": 5
+    }
+   }
+  },
+  {
+   "date": "2025-03-02",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "19:30",
+   "events": [
+    "j-hope Tour HOPE ON THE STAGE in SEOUL"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1646,
+     "show_mean": 1358,
+     "exit_out": 1381
+    },
+    "S3": {
+     "before_max": 19,
+     "show_mean": 10,
+     "exit_out": 2
+    },
+    "S4": {
+     "before_max": 64,
+     "show_mean": 11,
+     "exit_out": 11
+    },
+    "W2": {
+     "before_max": 144,
+     "show_mean": 143,
+     "exit_out": 29
+    },
+    "W1": {
+     "before_max": 25,
+     "show_mean": 8,
+     "exit_out": 8
+    }
+   }
+  },
+  {
+   "date": "2025-03-06",
+   "dow": "목",
+   "group": "평일",
+   "exit_start": "21:40",
+   "events": [
+    "KEHLANI - CRASH WORLD TOUR in Seoul"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1190,
+     "show_mean": 936,
+     "exit_out": 759
+    },
+    "S3": {
+     "before_max": 73,
+     "show_mean": 28,
+     "exit_out": 11
+    },
+    "S4": {
+     "before_max": 71,
+     "show_mean": 44,
+     "exit_out": 31
+    },
+    "W2": {
+     "before_max": 461,
+     "show_mean": 129,
+     "exit_out": 23
+    },
+    "W1": {
+     "before_max": 59,
+     "show_mean": 15,
+     "exit_out": 8
+    }
+   }
+  },
+  {
+   "date": "2025-03-07",
+   "dow": "금",
+   "group": "평일",
+   "exit_start": "22:40",
+   "events": [
+    "TAEYEON CONCERT - The TENSE"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1477,
+     "show_mean": 1191,
+     "exit_out": 895
+    },
+    "S3": {
+     "before_max": 74,
+     "show_mean": 16,
+     "exit_out": 6
+    },
+    "S4": {
+     "before_max": 56,
+     "show_mean": 40,
+     "exit_out": 25
+    },
+    "W2": {
+     "before_max": 343,
+     "show_mean": 112,
+     "exit_out": 11
+    },
+    "W1": {
+     "before_max": 43,
+     "show_mean": 12,
+     "exit_out": 2
+    }
+   }
+  },
+  {
+   "date": "2025-03-08",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "20:30",
+   "events": [
+    "TAEYEON CONCERT - The TENSE"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1678,
+     "show_mean": 1039,
+     "exit_out": 1135
+    },
+    "S3": {
+     "before_max": 78,
+     "show_mean": 14,
+     "exit_out": 9
+    },
+    "S4": {
+     "before_max": 124,
+     "show_mean": 50,
+     "exit_out": 53
+    },
+    "W2": {
+     "before_max": 281,
+     "show_mean": 262,
+     "exit_out": 112
+    },
+    "W1": {
+     "before_max": 87,
+     "show_mean": 23,
+     "exit_out": 8
+    }
+   }
+  },
+  {
+   "date": "2025-03-09",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "19:10",
+   "events": [
+    "TAEYEON CONCERT - The TENSE"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1770,
+     "show_mean": 1325,
+     "exit_out": 1202
+    },
+    "S3": {
+     "before_max": 54,
+     "show_mean": 21,
+     "exit_out": 6
+    },
+    "S4": {
+     "before_max": 158,
+     "show_mean": 73,
+     "exit_out": 64
+    },
+    "W2": {
+     "before_max": 194,
+     "show_mean": 131,
+     "exit_out": 36
+    },
+    "W1": {
+     "before_max": 101,
+     "show_mean": 39,
+     "exit_out": 33
+    }
+   }
+  },
+  {
+   "date": "2025-03-15",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "21:00",
+   "events": [
+    "2025년 이승환 콘서트 〈HEAVEN〉 - 서울",
+    "2024-25 aespa LIVE TOUR－SYNK：PARALLEL LI"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 2238,
+     "show_mean": 1744,
+     "exit_out": 1838
+    },
+    "S3": {
+     "before_max": 81,
+     "show_mean": 13,
+     "exit_out": 8
+    },
+    "S4": {
+     "before_max": 177,
+     "show_mean": 64,
+     "exit_out": 51
+    },
+    "W2": {
+     "before_max": 337,
+     "show_mean": 171,
+     "exit_out": 28
+    },
+    "W1": {
+     "before_max": 135,
+     "show_mean": 27,
+     "exit_out": 19
+    }
+   }
+  },
+  {
+   "date": "2025-03-16",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "20:00",
+   "events": [
+    "2025년 이승환 콘서트 〈HEAVEN〉 - 서울",
+    "2024-25 aespa LIVE TOUR－SYNK：PARALLEL LI"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1958,
+     "show_mean": 1512,
+     "exit_out": 1650
+    },
+    "S3": {
+     "before_max": 28,
+     "show_mean": 14,
+     "exit_out": 8
+    },
+    "S4": {
+     "before_max": 54,
+     "show_mean": 41,
+     "exit_out": 45
+    },
+    "W2": {
+     "before_max": 137,
+     "show_mean": 115,
+     "exit_out": 50
+    },
+    "W1": {
+     "before_max": 34,
+     "show_mean": 15,
+     "exit_out": 17
+    }
+   }
+  },
+  {
+   "date": "2025-03-22",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "21:00",
+   "events": [
+    "2025 ATEEZ WORLD TOUR [TOWARDS THE LIGHT",
+    "2025 NCT WISH ASIA TOUR LOG in SEOUL"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1776,
+     "show_mean": 887,
+     "exit_out": 676
+    },
+    "S3": {
+     "before_max": 85,
+     "show_mean": 9,
+     "exit_out": 2
+    },
+    "S4": {
+     "before_max": 192,
+     "show_mean": 56,
+     "exit_out": 39
+    },
+    "W2": {
+     "before_max": 323,
+     "show_mean": 151,
+     "exit_out": 19
+    },
+    "W1": {
+     "before_max": 110,
+     "show_mean": 26,
+     "exit_out": 16
+    }
+   }
+  },
+  {
+   "date": "2025-03-23",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "16:30",
+   "events": [
+    "2025 NCT WISH ASIA TOUR LOG in SEOUL",
+    "2025 ATEEZ WORLD TOUR [TOWARDS THE LIGHT"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1756,
+     "show_mean": 1950,
+     "exit_out": 1678
+    },
+    "S3": {
+     "before_max": 62,
+     "show_mean": 61,
+     "exit_out": 60
+    },
+    "S4": {
+     "before_max": 178,
+     "show_mean": 130,
+     "exit_out": 129
+    },
+    "W2": {
+     "before_max": 368,
+     "show_mean": 334,
+     "exit_out": 248
+    },
+    "W1": {
+     "before_max": 123,
+     "show_mean": 166,
+     "exit_out": 208
+    }
+   }
+  },
+  {
+   "date": "2025-03-28",
+   "dow": "금",
+   "group": "평일",
+   "exit_start": "21:40",
+   "events": [
+    "정동원棟동 이야기話화 3rd 전국투어 콘서트 - 서울"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1168,
+     "show_mean": 954,
+     "exit_out": 780
+    },
+    "S3": {
+     "before_max": 81,
+     "show_mean": 16,
+     "exit_out": 0
+    },
+    "S4": {
+     "before_max": 95,
+     "show_mean": 53,
+     "exit_out": 26
+    },
+    "W2": {
+     "before_max": 467,
+     "show_mean": 164,
+     "exit_out": 42
+    },
+    "W1": {
+     "before_max": 62,
+     "show_mean": 10,
+     "exit_out": 8
+    }
+   }
+  },
+  {
+   "date": "2025-03-29",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "20:50",
+   "events": [
+    "정동원棟동 이야기話화 3rd 전국투어 콘서트 - 서울",
+    "〈미스터트롯3〉 전국투어 콘서트"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1680,
+     "show_mean": 956,
+     "exit_out": 788
+    },
+    "S3": {
+     "before_max": 39,
+     "show_mean": 5,
+     "exit_out": 5
+    },
+    "S4": {
+     "before_max": 79,
+     "show_mean": 42,
+     "exit_out": 26
+    },
+    "W2": {
+     "before_max": 197,
+     "show_mean": 162,
+     "exit_out": 31
+    },
+    "W1": {
+     "before_max": 37,
+     "show_mean": 12,
+     "exit_out": 11
+    }
+   }
+  },
+  {
+   "date": "2025-03-30",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "21:00",
+   "events": [
+    "〈미스터트롯3〉 전국투어 콘서트",
+    "정동원棟동 이야기話화 3rd 전국투어 콘서트 - 서울"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1703,
+     "show_mean": 1042,
+     "exit_out": 827
+    },
+    "S3": {
+     "before_max": 17,
+     "show_mean": 9,
+     "exit_out": 6
+    },
+    "S4": {
+     "before_max": 64,
+     "show_mean": 28,
+     "exit_out": 20
+    },
+    "W2": {
+     "before_max": 157,
+     "show_mean": 117,
+     "exit_out": 19
+    },
+    "W1": {
+     "before_max": 29,
+     "show_mean": 10,
+     "exit_out": 3
+    }
+   }
+  },
+  {
+   "date": "2025-07-04",
+   "dow": "금",
+   "group": "평일",
+   "exit_start": "22:50",
+   "events": [
+    "2025 RIIZE CONCERT TOUR [RIIZING LOUD] I"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1529,
+     "show_mean": 1160,
+     "exit_out": 1216
+    },
+    "S3": {
+     "before_max": 82,
+     "show_mean": 14,
+     "exit_out": 6
+    },
+    "S4": {
+     "before_max": 66,
+     "show_mean": 43,
+     "exit_out": 25
+    },
+    "W2": {
+     "before_max": 384,
+     "show_mean": 136,
+     "exit_out": 9
+    },
+    "W1": {
+     "before_max": 37,
+     "show_mean": 8,
+     "exit_out": 4
+    }
+   }
+  },
+  {
+   "date": "2025-07-05",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "20:40",
+   "events": [
+    "2025 RIIZE CONCERT TOUR [RIIZING LOUD] I"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1567,
+     "show_mean": 1295,
+     "exit_out": 1617
+    },
+    "S3": {
+     "before_max": 74,
+     "show_mean": 16,
+     "exit_out": 18
+    },
+    "S4": {
+     "before_max": 68,
+     "show_mean": 57,
+     "exit_out": 81
+    },
+    "W2": {
+     "before_max": 185,
+     "show_mean": 168,
+     "exit_out": 44
+    },
+    "W1": {
+     "before_max": 31,
+     "show_mean": 18,
+     "exit_out": 29
+    }
+   }
+  },
+  {
+   "date": "2025-07-06",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "18:40",
+   "events": [
+    "2025 RIIZE CONCERT TOUR [RIIZING LOUD] I"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1713,
+     "show_mean": 1547,
+     "exit_out": 1851
+    },
+    "S3": {
+     "before_max": 71,
+     "show_mean": 34,
+     "exit_out": 19
+    },
+    "S4": {
+     "before_max": 51,
+     "show_mean": 32,
+     "exit_out": 46
+    },
+    "W2": {
+     "before_max": 191,
+     "show_mean": 126,
+     "exit_out": 31
+    },
+    "W1": {
+     "before_max": 18,
+     "show_mean": 13,
+     "exit_out": 24
+    }
+   }
+  },
+  {
+   "date": "2025-07-11",
+   "dow": "금",
+   "group": "평일",
+   "exit_start": "22:30",
+   "events": [
+    "HIGHLIGHT LIVE 2025 [RIDE OR DIE]"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1400,
+     "show_mean": 1201,
+     "exit_out": 978
+    },
+    "S3": {
+     "before_max": 87,
+     "show_mean": 20,
+     "exit_out": 4
+    },
+    "S4": {
+     "before_max": 72,
+     "show_mean": 65,
+     "exit_out": 26
+    },
+    "W2": {
+     "before_max": 416,
+     "show_mean": 179,
+     "exit_out": 12
+    },
+    "W1": {
+     "before_max": 31,
+     "show_mean": 13,
+     "exit_out": 12
+    }
+   }
+  },
+  {
+   "date": "2025-07-12",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "20:50",
+   "events": [
+    "HIGHLIGHT LIVE 2025 [RIDE OR DIE]"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1698,
+     "show_mean": 1346,
+     "exit_out": 1495
+    },
+    "S3": {
+     "before_max": 69,
+     "show_mean": 20,
+     "exit_out": 4
+    },
+    "S4": {
+     "before_max": 57,
+     "show_mean": 44,
+     "exit_out": 75
+    },
+    "W2": {
+     "before_max": 238,
+     "show_mean": 199,
+     "exit_out": 37
+    },
+    "W1": {
+     "before_max": 22,
+     "show_mean": 18,
+     "exit_out": 22
+    }
+   }
+  },
+  {
+   "date": "2025-07-13",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "20:30",
+   "events": [
+    "HIGHLIGHT LIVE 2025 [RIDE OR DIE]"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1720,
+     "show_mean": 1528,
+     "exit_out": 1605
+    },
+    "S3": {
+     "before_max": 96,
+     "show_mean": 12,
+     "exit_out": 10
+    },
+    "S4": {
+     "before_max": 60,
+     "show_mean": 54,
+     "exit_out": 57
+    },
+    "W2": {
+     "before_max": 213,
+     "show_mean": 130,
+     "exit_out": 32
+    },
+    "W1": {
+     "before_max": 21,
+     "show_mean": 13,
+     "exit_out": 12
+    }
+   }
+  },
+  {
+   "date": "2025-07-18",
+   "dow": "금",
+   "group": "평일",
+   "exit_start": "23:20",
+   "events": [
+    "2025 MONSTA X CONNECT X"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1554,
+     "show_mean": 1077,
+     "exit_out": 1150
+    },
+    "S3": {
+     "before_max": 37,
+     "show_mean": 19,
+     "exit_out": 7
+    },
+    "S4": {
+     "before_max": 76,
+     "show_mean": 31,
+     "exit_out": 9
+    },
+    "W2": {
+     "before_max": 209,
+     "show_mean": 107,
+     "exit_out": 10
+    },
+    "W1": {
+     "before_max": 18,
+     "show_mean": 11,
+     "exit_out": 6
+    }
+   }
+  },
+  {
+   "date": "2025-07-19",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "21:00",
+   "events": [
+    "2025 MONSTA X CONNECT X"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1601,
+     "show_mean": 1165,
+     "exit_out": 1438
+    },
+    "S3": {
+     "before_max": 76,
+     "show_mean": 15,
+     "exit_out": 9
+    },
+    "S4": {
+     "before_max": 79,
+     "show_mean": 29,
+     "exit_out": 10
+    },
+    "W2": {
+     "before_max": 200,
+     "show_mean": 154,
+     "exit_out": 24
+    },
+    "W1": {
+     "before_max": 24,
+     "show_mean": 11,
+     "exit_out": 7
+    }
+   }
+  },
+  {
+   "date": "2025-07-20",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "19:00",
+   "events": [
+    "2025 MONSTA X CONNECT X"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1694,
+     "show_mean": 1373,
+     "exit_out": 1480
+    },
+    "S3": {
+     "before_max": 119,
+     "show_mean": 44,
+     "exit_out": 21
+    },
+    "S4": {
+     "before_max": 87,
+     "show_mean": 71,
+     "exit_out": 99
+    },
+    "W2": {
+     "before_max": 172,
+     "show_mean": 133,
+     "exit_out": 66
+    },
+    "W1": {
+     "before_max": 21,
+     "show_mean": 10,
+     "exit_out": 24
+    }
+   }
+  },
+  {
+   "date": "2025-07-25",
+   "dow": "금",
+   "group": "평일",
+   "exit_start": "22:10",
+   "events": [
+    "BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL",
+    "2025 WINNER CONCERT ［IN OUR CIRCLE］"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1508,
+     "show_mean": 1368,
+     "exit_out": 1738
+    },
+    "S3": {
+     "before_max": 85,
+     "show_mean": 23,
+     "exit_out": 7
+    },
+    "S4": {
+     "before_max": 50,
+     "show_mean": 41,
+     "exit_out": 29
+    },
+    "W2": {
+     "before_max": 419,
+     "show_mean": 157,
+     "exit_out": 15
+    },
+    "W1": {
+     "before_max": 29,
+     "show_mean": 12,
+     "exit_out": 7
+    }
+   }
+  },
+  {
+   "date": "2025-07-26",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "21:00",
+   "events": [
+    "BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL",
+    "2025 WINNER CONCERT ［IN OUR CIRCLE］"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1466,
+     "show_mean": 1073,
+     "exit_out": 1751
+    },
+    "S3": {
+     "before_max": 72,
+     "show_mean": 17,
+     "exit_out": 7
+    },
+    "S4": {
+     "before_max": 57,
+     "show_mean": 52,
+     "exit_out": 53
+    },
+    "W2": {
+     "before_max": 184,
+     "show_mean": 136,
+     "exit_out": 12
+    },
+    "W1": {
+     "before_max": 21,
+     "show_mean": 10,
+     "exit_out": 15
+    }
+   }
+  },
+  {
+   "date": "2025-07-27",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "20:30",
+   "events": [
+    "BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL",
+    "2025 WINNER CONCERT ［IN OUR CIRCLE］"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1558,
+     "show_mean": 1350,
+     "exit_out": 1603
+    },
+    "S3": {
+     "before_max": 87,
+     "show_mean": 13,
+     "exit_out": 7
+    },
+    "S4": {
+     "before_max": 49,
+     "show_mean": 39,
+     "exit_out": 49
+    },
+    "W2": {
+     "before_max": 148,
+     "show_mean": 117,
+     "exit_out": 19
+    },
+    "W1": {
+     "before_max": 13,
+     "show_mean": 7,
+     "exit_out": 15
+    }
+   }
+  },
+  {
+   "date": "2025-10-03",
+   "dow": "금",
+   "group": "일·휴일",
+   "exit_start": "22:20",
+   "events": [
+    "2025 QWER 1ST WORLDTOUR [ROCKATION]",
+    "허용별 콘서트 : 보컬 전쟁 시즌2 The War of Vocalists"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1935,
+     "show_mean": 1049,
+     "exit_out": 1141
+    },
+    "S3": {
+     "before_max": 47,
+     "show_mean": 10,
+     "exit_out": 4
+    },
+    "S4": {
+     "before_max": 77,
+     "show_mean": 30,
+     "exit_out": 21
+    },
+    "W2": {
+     "before_max": 107,
+     "show_mean": 80,
+     "exit_out": 10
+    },
+    "W1": {
+     "before_max": 46,
+     "show_mean": 9,
+     "exit_out": 3
+    }
+   }
+  },
+  {
+   "date": "2025-10-04",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "20:50",
+   "events": [
+    "2025 QWER 1ST WORLDTOUR [ROCKATION]",
+    "2025 ZEROBASEONE WORLD TOUR ［HERE ＆ NOW］"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1740,
+     "show_mean": 919,
+     "exit_out": 1119
+    },
+    "S3": {
+     "before_max": 98,
+     "show_mean": 18,
+     "exit_out": 12
+    },
+    "S4": {
+     "before_max": 105,
+     "show_mean": 41,
+     "exit_out": 46
+    },
+    "W2": {
+     "before_max": 122,
+     "show_mean": 80,
+     "exit_out": 33
+    },
+    "W1": {
+     "before_max": 70,
+     "show_mean": 21,
+     "exit_out": 25
+    }
+   }
+  },
+  {
+   "date": "2025-10-05",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "20:10",
+   "events": [
+    "2025 QWER 1ST WORLDTOUR [ROCKATION]",
+    "2025 ZEROBASEONE WORLD TOUR ［HERE ＆ NOW］"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 1191,
+     "show_mean": 1149,
+     "exit_out": 1430
+    },
+    "S3": {
+     "before_max": 38,
+     "show_mean": 12,
+     "exit_out": 5
+    },
+    "S4": {
+     "before_max": 50,
+     "show_mean": 28,
+     "exit_out": 32
+    },
+    "W2": {
+     "before_max": 87,
+     "show_mean": 76,
+     "exit_out": 15
+    },
+    "W1": {
+     "before_max": 22,
+     "show_mean": 14,
+     "exit_out": 16
+    }
+   }
+  },
+  {
+   "date": "2025-12-05",
+   "dow": "금",
+   "group": "평일",
+   "exit_start": "23:40",
+   "events": [
+    "2025 god CONCERT < ICONIC BOX > - 서울",
+    "2025 정승환의 안녕"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 2888,
+     "show_mean": 2462,
+     "exit_out": 1961
+    },
+    "S3": {
+     "before_max": 47,
+     "show_mean": 25,
+     "exit_out": 14
+    },
+    "S4": {
+     "before_max": 51,
+     "show_mean": 36,
+     "exit_out": 23
+    },
+    "W2": {
+     "before_max": 213,
+     "show_mean": 136,
+     "exit_out": 6
+    },
+    "W1": {
+     "before_max": 14,
+     "show_mean": 4,
+     "exit_out": 2
+    }
+   }
+  },
+  {
+   "date": "2025-12-06",
+   "dow": "토",
+   "group": "토",
+   "exit_start": "21:40",
+   "events": [
+    "2025 god CONCERT < ICONIC BOX > - 서울",
+    "2025 정승환의 안녕"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 2833,
+     "show_mean": 2587,
+     "exit_out": 2170
+    },
+    "S3": {
+     "before_max": 41,
+     "show_mean": 23,
+     "exit_out": 16
+    },
+    "S4": {
+     "before_max": 55,
+     "show_mean": 46,
+     "exit_out": 28
+    },
+    "W2": {
+     "before_max": 244,
+     "show_mean": 212,
+     "exit_out": 39
+    },
+    "W1": {
+     "before_max": 22,
+     "show_mean": 17,
+     "exit_out": 11
+    }
+   }
+  },
+  {
+   "date": "2025-12-07",
+   "dow": "일",
+   "group": "일·휴일",
+   "exit_start": "21:00",
+   "events": [
+    "2025 손태진 전국투어 콘서트 〈It‘s Son Time〉",
+    "2025 god CONCERT < ICONIC BOX > - 서울"
+   ],
+   "lots": {
+    "main": {
+     "before_max": 3071,
+     "show_mean": 2120,
+     "exit_out": 1646
+    },
+    "S3": {
+     "before_max": 83,
+     "show_mean": 16,
+     "exit_out": 11
+    },
+    "S4": {
+     "before_max": 99,
+     "show_mean": 24,
+     "exit_out": 12
+    },
+    "W2": {
+     "before_max": 196,
+     "show_mean": 107,
+     "exit_out": 14
+    },
+    "W1": {
+     "before_max": 41,
+     "show_mean": 5,
+     "exit_out": 1
+    }
+   }
+  }
+ ]
+}

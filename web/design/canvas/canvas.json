@@ -1,0 +1,199 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "h": 1040,
+      "title": "A안 · 세 칸 한눈에",
+      "w": 390,
+      "x": 0,
+      "y": 0,
+      "page": "page-1"
+    },
+    "OptionB.dc.html": {
+      "h": 1100,
+      "title": "B안 · 큰 답 하나",
+      "w": 390,
+      "x": 470,
+      "y": 0,
+      "page": "page-1"
+    },
+    "OptionC.dc.html": {
+      "h": 844,
+      "title": "C안 · 한 장 요약",
+      "w": 390,
+      "x": 0,
+      "y": 0,
+      "page": "v2"
+    },
+    "OptionD.dc.html": {
+      "h": 844,
+      "title": "D안 · 카드 요약",
+      "w": 390,
+      "x": 470,
+      "y": 0,
+      "page": "v2"
+    },
+    "MobileFull.dc.html": {
+      "h": 5446,
+      "title": "모바일 전체 · 공연 전 (11/28 토 14:00)",
+      "w": 390,
+      "x": 0,
+      "y": 0,
+      "page": "final"
+    },
+    "MobileExit.dc.html": {
+      "h": 844,
+      "title": "모바일 위쪽 · 퇴장 중 (11/28 토 20:35)",
+      "w": 390,
+      "x": 470,
+      "y": 0,
+      "page": "final"
+    },
+    "MobileEnded.dc.html": {
+      "h": 2590,
+      "title": "모바일 그래프 + 검증 기록 · 끝난 공연 (예시 데이터)",
+      "w": 390,
+      "x": 940,
+      "y": 0,
+      "page": "final"
+    },
+    "StateEmpty.dc.html": {
+      "h": 427,
+      "title": "상태 · 예보 없는 날",
+      "w": 390,
+      "x": 1410,
+      "y": 0,
+      "page": "final"
+    },
+    "StateLiveError.dc.html": {
+      "h": 488,
+      "title": "상태 · 실시간 값을 못 불러올 때",
+      "w": 390,
+      "x": 1410,
+      "y": 547,
+      "page": "final"
+    },
+    "StateBadges.dc.html": {
+      "h": 451,
+      "title": "상태 · 판정 배지 5종",
+      "w": 390,
+      "x": 1410,
+      "y": 1155,
+      "page": "final"
+    },
+    "Desktop.dc.html": {
+      "h": 3061,
+      "title": "데스크톱 전체 · 공연 전 (폭 1280)",
+      "w": 1280,
+      "x": 1880,
+      "y": 0,
+      "expand": "fill",
+      "page": "final"
+    },
+    "OtherLotsCollapsed.dc.html": {
+      "h": 723,
+      "title": "다른 주차장 · 접힘 (모바일)",
+      "w": 390,
+      "x": 470,
+      "y": 964,
+      "page": "final"
+    },
+    "OtherLotsExpanded.dc.html": {
+      "h": 1030,
+      "title": "다른 주차장 · 펼침 (모바일)",
+      "w": 390,
+      "x": 470,
+      "y": 1807,
+      "page": "final"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-26T13:49:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas",
+    "page": "final"
+  },
+  "noteOrder": [
+    "step1",
+    "fold",
+    "step2",
+    "finalMobile",
+    "finalDesktop"
+  ],
+  "notes": {
+    "fold": {
+      "text": "점선 = 휴대폰 첫 화면 끝(844px). 그 아래는 스크롤해야 보여요.",
+      "w": 220,
+      "x": 900,
+      "y": 800,
+      "page": "page-1"
+    },
+    "step1": {
+      "kind": "title1",
+      "maxW": 860,
+      "text": "1차 시안 · 모바일 첫 화면 (11/28 토 14:00, 공연 전)",
+      "w": 240,
+      "x": 0,
+      "y": -300,
+      "page": "page-1"
+    },
+    "step2": {
+      "kind": "title1",
+      "maxW": 860,
+      "text": "2차 시안 · 모바일 첫 화면 (11/28 토 14:00, 공연 전)",
+      "x": 0,
+      "y": -300,
+      "page": "v2"
+    },
+    "finalMobile": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "D안 · 모바일 (공연 전 · 퇴장 중 · 끝난 공연 · 상태 · 다른 주차장)",
+      "x": 0,
+      "y": -300,
+      "page": "final"
+    },
+    "finalDesktop": {
+      "kind": "title1",
+      "maxW": 1280,
+      "text": "D안 · 데스크톱 (공연 전)",
+      "x": 1880,
+      "y": -300,
+      "page": "final"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "OptionB.dc.html",
+    "OptionC.dc.html",
+    "OptionD.dc.html",
+    "MobileFull.dc.html",
+    "MobileExit.dc.html",
+    "MobileEnded.dc.html",
+    "StateEmpty.dc.html",
+    "StateLiveError.dc.html",
+    "StateBadges.dc.html",
+    "Desktop.dc.html",
+    "OtherLotsCollapsed.dc.html",
+    "OtherLotsExpanded.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "final",
+      "name": "D안 화면"
+    },
+    {
+      "id": "v2",
+      "name": "2차 시안"
+    },
+    {
+      "id": "page-1",
+      "name": "1차 시안"
+    }
+  ],
+  "title": "공연일 주차 예보 화면 시안"
+}

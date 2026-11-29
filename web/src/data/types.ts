@@ -10,13 +10,49 @@ export type ClockTime = string;
 export type IsoDate = string;
 
 // ---------- meta.json ----------
+/** 옛 칸 meta.forecasts[]의 항목. meta.sets[]도 이 칸들을 모두 가져요 */
 export interface ForecastSetRef {
   id: string;
   dates: IsoDate[];
   forecast: string;
   verification: string;
-  /** 실제 값 파일 이름. 월요일 채점 전에는 null */
+  /** 실제 값 파일 이름. 그 묶음 채점을 시작하기 전에는 null */
   actual: string | null;
+}
+
+/** 환산 B 직선식: 기록 기준 값 = (실시간 값 − a) ÷ b */
+export interface ConversionB {
+  a: number;
+  b: number;
+  formula?: string;
+  note?: string;
+}
+
+/** meta.sets[] (날짜순, HANDOFF '여러 묶음') */
+export interface SetRef extends ForecastSetRef {
+  /** '2026-12-04(금)~06(일)' */
+  label: string;
+  /** 묶음 첫 공연 시작(ISO, KST) */
+  first_show: string;
+  version: string;
+  versions: string[];
+  fixed_at: string;
+  short_hash: string;
+  /** 내보낸 시각 기준이에요. 화면은 dates와 '지금'으로 다시 정해요 */
+  status: 'upcoming' | 'live' | 'ended';
+  graded_days: IsoDate[];
+  /** 그 묶음의 환산 B. 보정값을 저장하기 전에는 null */
+  conversion_b: ConversionB | null;
+}
+
+export interface DeviationCopy {
+  below_pre: string;
+  above_pre: string;
+  above_exit: string;
+  below_exit: string;
+  /** '실제 {value}대 · 예보 범위 {lo}~{hi}대 ({time} 기준)' */
+  detail: string;
+  fixed: string;
 }
 
 export interface VenueInfo {
@@ -39,13 +75,20 @@ export interface Meta {
   service: string;
   description: string;
   generated_at: string;
+  /** 옛 칸: 첫 묶음 하나. meta.sets가 없을 때만 써요 */
   forecasts: ForecastSetRef[];
+  /** 모든 예보 묶음(날짜순). 없으면 forecasts를 써요 */
+  sets?: SetRef[];
+  default_set?: string;
   venues: VenueInfo[];
   realtime: {
     endpoint: string;
     conversion: string;
     anchors: Record<string, number>;
     explain: string;
+    /** 첫 묶음 채점의 환산 B. 고른 묶음에 conversion_b가 없을 때 써요 */
+    conversion_b?: ConversionB | null;
+    deviation?: { rule: string; copy: DeviationCopy };
   };
   /** '자료와 한계' 목록 */
   notices: string[];
@@ -73,7 +116,11 @@ export interface Performance {
   event_cars?: Range3;
   scale_note?: string | null;
   running_note?: string | null;
+  /** 공연 차량 근거(12월 묶음부터) */
+  cars_note?: string;
   note?: string;
+  /** 예보에 넣지 않은 공연의 일자별 시간 변동 안내 */
+  time_note?: string;
 }
 
 export interface Series {
@@ -91,6 +138,8 @@ export interface DaySummary {
   show_start: ClockTime;
   exit_start: ClockTime;
   second_exit: ClockTime | null;
+  /** 주 공연 말고 예보에 더한 공연들의 퇴장 시작(공연 차량 많은 순) */
+  other_exits?: { name: string; venue_key: VenueKey | null; exit_start: ClockTime }[];
   drain: { after_min: number; cars: number }[];
 }
 
@@ -106,9 +155,10 @@ export interface GateExit {
 export interface InstitutionForecast {
   from: ClockTime;
   to: ClockTime;
-  percent: number;
-  capacity: number;
-  captured_at: string;
+  /** 기관 예보가 아직 없으면 null, 시각마다 다르면 배열 */
+  percent: number | number[] | null;
+  capacity: number | null;
+  captured_at: string | null;
   note: string;
 }
 
@@ -127,6 +177,8 @@ export interface ForecastDay {
 
 export interface ForecastFile {
   id: string;
+  /** 묶음 이름(예: '2026-12-04(금)~06(일)') */
+  label?: string;
   version: string;
   fixed_at: string;
   generated_at: string;
@@ -197,9 +249,12 @@ export interface VerificationFile {
     files: { path: string; sha256: string }[];
     short_hash: string;
     repo: string;
+    /** 고정한 판이 여럿이면 모두(12월 묶음부터) */
+    versions?: { version: string; role: string; fixed_at: string; csv_sha256: string }[];
   };
   calibration: {
-    saved: string;
+    /** 보정값을 저장하기 전에는 null */
+    saved: string | null;
     days: { date: IsoDate; floor: number; n: number; anchor: number; offset_a: number }[];
     linear_b: { a: number; b: number; n: number; resid_sd: number } | null;
   };
@@ -277,19 +332,34 @@ export interface ActualDaySummary {
   busy: { from: ClockTime; to: ClockTime } | null;
 }
 
+export interface ActualDay {
+  date: IsoDate;
+  /** 그날 채점(퇴장 창 끝까지 자료)이 끝났는지. false면 summary가 null이에요 */
+  complete?: boolean;
+  series: { start: ClockTime; step_min: number; value: (number | null)[] };
+  summary: ActualDaySummary | null;
+}
+
 export interface ActualFile {
   id: string;
   method: 'A';
-  days: {
-    date: IsoDate;
-    series: { start: ClockTime; step_min: number; value: (number | null)[] };
-    summary: ActualDaySummary;
-  }[];
+  days: ActualDay[];
 }
 
+/** 묶음 하나를 화면에 그리는 데 필요한 파일 */
+export interface SetData {
+  set: SetRef;
+  forecast: ForecastFile;
+  verification: VerificationFile;
+  actual: ActualFile | null;
+}
+
+/** 화면 데이터. set·forecast·verification·actual은 지금 고른 묶음이에요 */
 export interface AppData {
   meta: Meta;
-  set: ForecastSetRef;
+  /** 읽은 묶음 전부(날짜순) */
+  sets: SetData[];
+  set: SetRef;
   forecast: ForecastFile;
   verification: VerificationFile;
   map: MapFile;
