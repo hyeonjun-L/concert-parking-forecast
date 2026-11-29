@@ -51,6 +51,16 @@
   overflow: hidden;
 }
 
+/* 공연 규모(공연 차량) */
+.scale {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
 /* 데스크톱: 3열 그리드, 시각 왼쪽 + 이름 오른쪽 */
 @media (min-width: 1024px) {
   .list {

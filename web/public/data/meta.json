@@ -1,7 +1,7 @@
 {
  "service": "공연일 주차 예보",
  "description": "올림픽공원 공연 날, 주차장이 언제 차고 언제 빠지는지 알려 드려요",
- "generated_at": "2026-11-28T23:40:46+09:00",
+ "generated_at": "2026-11-29T23:33:21+09:00",
  "forecasts": [
   {
    "id": "2026-11-27_29",
@@ -38,7 +38,8 @@
    "status": "live",
    "graded_days": [
     "2026-11-27",
-    "2026-11-28"
+    "2026-11-28",
+    "2026-11-29"
    ],
    "conversion_b": {
     "a": 939.7,
@@ -55,12 +56,13 @@
     "2026-12-06"
    ],
    "first_show": "2026-12-04T19:00:00+09:00",
-   "version": "v2",
+   "version": "v3",
    "versions": [
+    "v3",
     "v2"
    ],
-   "fixed_at": "2026-11-28T17:03:24+09:00",
-   "short_hash": "0e42ddfa…051e2",
+   "fixed_at": "2026-11-29T23:32:58+09:00",
+   "short_hash": "7d19b050…b40de",
    "forecast": "forecast-2026-12-04_06.json",
    "verification": "verification-2026-12-04_06.json",
    "actual": null,
@@ -76,12 +78,13 @@
     "2026-12-13"
    ],
    "first_show": "2026-12-12T17:00:00+09:00",
-   "version": "v2",
+   "version": "v3",
    "versions": [
+    "v3",
     "v2"
    ],
-   "fixed_at": "2026-11-28T17:03:25+09:00",
-   "short_hash": "2775d331…2db99",
+   "fixed_at": "2026-11-29T23:32:58+09:00",
+   "short_hash": "ebacfda8…4079b",
    "forecast": "forecast-2026-12-12_13.json",
    "verification": "verification-2026-12-12_13.json",
    "actual": null,
@@ -98,12 +101,13 @@
     "2026-12-20"
    ],
    "first_show": "2026-12-18T19:00:00+09:00",
-   "version": "v2",
+   "version": "v3",
    "versions": [
+    "v3",
     "v2"
    ],
-   "fixed_at": "2026-11-28T17:03:25+09:00",
-   "short_hash": "4bad4ff6…982f9",
+   "fixed_at": "2026-11-29T23:32:58+09:00",
+   "short_hash": "dc7a4b8c…a4548",
    "forecast": "forecast-2026-12-18_20.json",
    "verification": "verification-2026-12-18_20.json",
    "actual": null,

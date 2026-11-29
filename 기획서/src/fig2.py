@@ -52,12 +52,11 @@ for ax, (date, label, start, exit_, inst) in zip(axes, days):
     k = max(range(len(mid)), key=lambda i: mid[i])
     ax.plot([t[k]], [mid[k]], "o", ms=3.8, color=NAVY, mec="white", mew=0.8, zorder=6)
     if a:
-        # 채점을 마친 날: 예보·실제 최대를 왼쪽 아래 빈 곳에 함께 적음(곡선과 겹치지 않게)
+        # 채점을 마친 날: 실제 최대에 점을 찍음
         pk = a["summary"]["peak"]
         px = dt.datetime.fromisoformat(date + "T" + pk["time"])
         ax.plot([px], [pk["value"]], "o", ms=3.8, color=INK, mec="white", mew=0.8, zorder=6)
-        ax.text(hm(date, "12:10"), 1060, f"예보 최대 {mid[k]:,}대({t[k]:%H:%M})\n실제 최대 {pk['value']:,}대({pk['time']})",
-                fontsize=6.6, color=INK, ha="left", va="top", linespacing=1.3, zorder=5)
+        # 최대 대수(예보·실제)는 그림 설명에 적어요(좁은 칸에서 곡선·기관 예보 글자와 겹치지 않게)
         ax.set_xlim(t0, t1); ax.set_ylim(0, YMAX)
         ax.set_yticks([0, 500, 1000, 1500, 2000, 2500, 3000])
         ax.xaxis.set_major_locator(mdates.HourLocator(byhour=[12, 15, 18, 21, 0]))

@@ -3,12 +3,15 @@
 #
 # 실행 (저장소 맨 위에서, 2025년 입출차 중간 결과가 있는 폴더를 PF_WORK로)
 #   PF_WORK=~/work python3 analysis/forecast_set.py forecast/sets/2026-12-04_06              v2 방법(기본)
-#   PF_WORK=~/work python3 analysis/forecast_set.py forecast/sets/2026-12-04_06 --version v3 v3(schedule.json의 "v3" 고침을 더함)
+#   PF_WORK=~/work python3 analysis/forecast_set.py forecast/sets/2026-12-04_06 --version v3 v3(같은 폴더 fixes_v3.json의 고침을 더함)
 #
 # - v2 방법은 11/27~29 예보 v2(analysis/forecast.py → write_fc.py)와 같은 계산이에요:
 #   요일별 바탕 곡선 + 공연마다 (공연 차량 × 표준 도착·퇴장 곡선), 80% 범위 = 닮은 날 재현 오차 + 공연 차량 불확실성.
 #   같은 입력이면 11/27~29 v2 CSV의 base·event·mid·lo80·hi80 열과 똑같이 나와요(고정 전에 확인).
-# - v3는 schedule.json의 "v3" 항목(도착 늦춤 분, 바탕 곡선 구간 조정)을 더해요. 항목이 없으면 만들지 않아요.
+# - v3는 같은 폴더의 fixes_v3.json(없으면 schedule.json의 "v3" 항목)에 적은 고침을 더해요. 둘 다 없으면 만들지 않아요.
+#   고침: 공연별 도착 늦춤(arrival_shift_min)·퇴장 늦춤(exit_delay_min)·공연 차량 배율(cars_scale),
+#   요일형별 바탕 곡선 구간 조정(base_adjust: [시작분, 끝분, 대수] 또는 [시작분, 끝분, 시작 대수, 끝 대수] 직선),
+#   범위에 더할 오차(sigma_add, 대). 고정한 schedule.json은 고치지 않아요.
 # - 이미 있는 예보 파일은 덮어쓰지 않아요. 고정한 뒤에는 바꾸지 않기 위해서예요.
 # - forecast/의 기존 파일, analysis/verify.py, realtime/, raw/는 읽기만 해요. 서비스키를 쓰지 않아요.
 import os, sys, json, csv, hashlib, argparse, pickle, datetime as dt
@@ -64,10 +67,37 @@ def event_cars(show):
     return dict(mid=rnd10(a * r['mid'] / 100), lo=rnd10(a * r['lo'] / 100), hi=rnd10(a * r['hi'] / 100))
 
 
-def build(sched, ver):
-    fix = sched.get('v3', {}) if ver == 'v3' else {}
+def load_fixes(sdir, sched, ver):
+    """새 판의 고침: 묶음 폴더의 fixes_<판>.json이 있으면 그것, 없으면 schedule.json의 같은 이름 항목. (고침, 파일 경로)"""
+    p = os.path.join(sdir, 'fixes_%s.json' % ver)
+    if os.path.exists(p):
+        return json.load(open(p, encoding='utf-8')), p
+    return sched.get(ver), None
+
+
+def scaled_cars(N, k):
+    """공연 차량 배율(10대 단위로 반올림, event_cars와 같은 반올림)"""
+    if k == 1.0:
+        return N
+    rnd10 = lambda v: int(round(v / 10.0)) * 10
+    return dict(mid=rnd10(N['mid'] * k), lo=rnd10(N['lo'] * k), hi=rnd10(N['hi'] * k))
+
+
+def show_fix(fix, name):
+    """공연 하나의 고침: (도착 늦춤 분, 퇴장 늦춤 분, 공연 차량 배율). 공연별 값이 없으면 판 전체 값"""
+    one = (fix.get('shows') or {}).get(name, {})
+    return (int(one.get('arrival_shift_min', fix.get('arrival_shift_min', 0))), int(one.get('exit_delay_min', 0)),
+            float(one.get('cars_scale', 1.0)))
+
+
+def build(sched, ver, fix=None):
+    if ver == 'v2':
+        fix = {}
+    elif fix is None:
+        fix = sched.get(ver, {})
     shift = int(fix.get('arrival_shift_min', 0))     # 도착 곡선만 늦춤(분). 퇴장 곡선은 그대로
     base_adj = fix.get('base_adjust', {})            # {요일형: [[from분, to분, 대수], ...]} 바탕 곡선 구간 조정
+    sig_add = float(fix.get('sigma_add', 0))         # 범위에 더할 오차(대, 제곱해 더함)
     ix = lambda m: (m - T0) // 10
     r0 = lambda v: int(round(float(v)))
     GF = json.load(open(os.path.join(PROJ, 'spatial', 'gate_flows_2025.json'), encoding='utf-8'))
@@ -80,17 +110,25 @@ def build(sched, ver):
             st = s['start'].get(D)
             if not st or not s.get('in_forecast', True):
                 continue
-            S = hm(st); X = S + s['running_min'] + 10
-            evs.append((s['name'], S, X, event_cars(s)))
+            sh, xd, ks = show_fix(fix, s['name'])
+            S = hm(st); X = S + s['running_min'] + 10 + xd
+            evs.append((s['name'], S, X, scaled_cars(event_cars(s), ks), sh))
         if not evs:
             sys.exit('%s에 예보에 넣을 공연이 없어요' % D)
         evs.sort(key=lambda e: -e[3]['mid'])          # 공연 차량이 가장 많은 공연이 주 공연(퇴장 시작·채점 기준)
         B = BASE[key].astype(float).copy()
-        for a, b, v in base_adj.get(key, []):
-            B[(TG >= a) & (TG <= b)] += v
+        for seg in base_adj.get(key, []):
+            a, b = seg[0], seg[1]
+            m = (TG >= a) & (TG <= b)
+            if len(seg) == 3:
+                B[m] += seg[2]
+            else:                                     # [시작분, 끝분, 시작 대수, 끝 대수]: 사이를 직선으로
+                B[m] += seg[2] + (seg[3] - seg[2]) * (TG[m] - a) / float(b - a)
         E = np.zeros_like(B); var = SIG[key] ** 2
-        for nm, S, X, N in evs:
-            gg = g(S + shift, X) if shift else g(S, X)
+        if sig_add:
+            var = var + sig_add ** 2
+        for nm, S, X, N, sh in evs:
+            gg = g(S + sh, X) if sh else g(S, X)
             E = E + N['mid'] * gg
             var = var + ((N['hi'] - N['lo']) / 2 / 1.2816 * gg) ** 2
         C = B + E; sd = np.sqrt(var); lo = C - 1.2816 * sd; hi = C + 1.2816 * sd
@@ -118,7 +156,10 @@ def build(sched, ver):
                                               half_min=cm[gn]['half_wave1500+' if big else 'half'],
                                               p90_min=cm[gn]['p90_wave1500+' if big else 'p90']) for gn in ('동2', '남2', '북2')}))
         days.append(dict(date=D, day_type=key, events=[dict(name=e[0], start=tt(e[1]), exit_start=tt(e[2]), event_cars=e[3]) for e in evs]))
-    return days, summary, series, gates_out, rows, dict(arrival_shift_min=shift, base_adjust=base_adj, note=fix.get('note'))
+    info = dict(arrival_shift_min=shift, base_adjust=base_adj, note=fix.get('note'))
+    if sig_add or fix.get('shows'):
+        info.update(sigma_add=sig_add, shows=fix.get('shows') or {})
+    return days, summary, series, gates_out, rows, info
 
 
 def main():
@@ -130,21 +171,23 @@ def main():
     ps = os.path.join(sdir, 'schedule.json')
     sched = json.load(open(ps, encoding='utf-8'))
     sid, ver = sched['set_id'], a.version
-    if ver == 'v3' and 'v3' not in sched:
-        sys.exit('schedule.json에 v3 고침이 없어 v3를 만들지 않았어요.')
+    fix, fix_path = (None, None) if ver == 'v2' else load_fixes(sdir, sched, ver)
+    if ver != 'v2' and not fix:
+        sys.exit('fixes_%s.json(또는 schedule.json의 "%s")에 고침이 없어 %s를 만들지 않았어요.' % (ver, ver, ver))
     pc, pj, pg = (os.path.join(sdir, 'forecast_%s.csv' % ver), os.path.join(sdir, 'forecast_%s.json' % ver),
                   os.path.join(sdir, 'gates_%s.json' % ver))
     for p in (pc, pj, pg):
         if os.path.exists(p):
             sys.exit('이미 있는 예보 파일은 덮어쓰지 않아요: ' + p)
-    days, summary, series, gates_out, rows, fixinfo = build(sched, ver)
+    days, summary, series, gates_out, rows, fixinfo = build(sched, ver, fix)
     stamp = kst_now()
     shows = []
     for s in sched['shows']:
         x = dict(s)
         if s.get('in_forecast', True):
-            x['event_cars'] = event_cars(s)
-            x['exit_start'] = {D: tt(hm(t) + s['running_min'] + 10) for D, t in s['start'].items() if D in sched['dates']}
+            _, xd, ks = show_fix(fix or {}, s['name'])
+            x['event_cars'] = scaled_cars(event_cars(s), ks)
+            x['exit_start'] = {D: tt(hm(t) + s['running_min'] + 10 + xd) for D, t in s['start'].items() if D in sched['dates']}
         shows.append(x)
     doc = dict(
         title='올림픽공원 본 주차장(동2·남2·북2문) 공연일 주차 예보: %s' % sched['label'], set_id=sid, version=ver, created_at_kst=stamp,
@@ -152,6 +195,7 @@ def main():
         fixes=fixinfo if ver == 'v3' else None,
         unit=UNIT,
         inputs=dict(schedule=sched['schedule_source'], schedule_file='schedule.json', schedule_sha256=sha(ps),
+                    **(dict(fixes_file=os.path.basename(fix_path), fixes_sha256=sha(fix_path)) if fix_path else {}),
                     inout='한국체육산업개발 올림픽공원 주차장 입출차정보(전체구역) 2025년(11/27~29 v2와 같은 자료)',
                     evidence=sched.get('evidence', []), script='analysis/forecast_set.py'),
         events=shows,

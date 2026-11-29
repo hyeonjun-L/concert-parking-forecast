@@ -43,6 +43,9 @@ export const COPY = {
   performances: {
     listLabel: (dayLabel: string) => `${dayLabel} 공연`,
     timeJoin: ' · ',
+    // 공연 규모: 예보에 더한 공연 차량(판매 규모 × 판매 100장당 차량)
+    cars: (n: string) => `공연 차량 약 ${n}대`,
+    notAdded: '예보에 따로 안 더함',
   },
   answers: {
     sectionLabel: '세 가지 답',
@@ -104,12 +107,19 @@ export const COPY = {
     lockTitle: '예보를 공연 전에 고정했어요',
     fixedAt: (text: string) => `${text} 고정`,
     hash: (short: string) => `SHA-256 ${short}`,
+    // 판이 여럿이면: 'v3 주 예보 · v2 참고(함께 채점)'
+    versionsLine: (main: string, refs: string) => `${main} 주 예보 · ${refs} 참고(함께 채점)`,
     coreHeading: '핵심 결과',
     referenceHeading: '참고 지표',
     toleranceLabel: '맞음 기준',
     columns: { day: '날', forecast: '예보', actual: '실제', verdict: '판정' },
     desktopColumns: { group: '핵심 결과', metric: '지표', tolerance: '맞음 기준' },
-    pendingActual: '[채점 후 기입]',
+    pendingActual: '채점 뒤 표시',
+    // 대수 지표의 실제 값: 환산 A와 B를 함께(판정이 두 환산을 다 보기 때문)
+    actualAB: (a: string, b: string) => `A ${a} · B ${b}대`,
+    // 기관 예보 비교의 평균 오차(우리·기관)
+    vsNumbers: (a: string, b: string | null) => `평균 오차(우리·기관) A ${a}대` + (b ? `, B ${b}대` : ''),
+    vsPair: (ours: string, inst: string) => `${ours}·${inst}`,
     voidActual: '자료 부족',
     // 지표 묶음·이름은 시안 문구를 key별로 써요(사용자 결정). 숫자가 든 기준은 데이터 tolerance를 그대로 써요.
     core: {
@@ -119,8 +129,15 @@ export const COPY = {
       vs_institution: { group: '기관 예보와 비교', name: '기관 예보 시간대의 평균 오차' },
     },
     vsTolerance: '두 환산 모두에서 더 작음',
-    vsDesc: '예보 값 없이, 기관 예보 시간대의 평균 오차를 두 환산 방법으로 견줘요.',
-    vsDesktopSub: (windows: string) => `예보 값 없음 · ${windows}`,
+    vsDesc: '기관 예보가 나온 시간대에서 우리 예보와 기관 예보의 평균 오차를 두 환산 방법으로 견줘요.',
+    vsDesktopSub: (windows: string) => `비교 시간대 · ${windows}`,
+    // 채점한 날의 결과 모음(핵심 지표 판정 수, 80% 범위 적중률)
+    summaryTitle: (days: number) => `채점한 ${days}일 결과`,
+    summaryCore: (n: number) => `핵심 지표 판정 ${n}개`,
+    coverageLabel: '80% 범위 안에 든 비율',
+    coverageScope: '14~24시 10분 값',
+    coverageValue: (a: number, b: number) => `환산 A ${a}% · 환산 B ${b}%`,
+    coverageNote: '열 번 중 여덟 번은 들도록 잡은 범위라, 80%보다 낮으면 범위가 실제보다 좁았다는 뜻이에요.',
     window: (from: string, to: string) => `${from}~${to}시`,
     vsSentence: {
       bothSmaller: '두 환산 모두에서 우리 오차가 더 작아요.',

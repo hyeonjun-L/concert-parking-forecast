@@ -1,9 +1,9 @@
 {
  "id": "2026-12-12_13",
- "version": "v2",
- "generated_at": "2026-11-28T23:40:46+09:00",
+ "version": "v3",
+ "generated_at": "2026-11-29T23:33:21+09:00",
  "lock": {
-  "fixed_at": "2026-11-28T17:03:25+09:00",
+  "fixed_at": "2026-11-29T23:32:58+09:00",
   "plan": "forecast/sets/2026-12-12_13/plan.md",
   "files": [
    {
@@ -15,6 +15,14 @@
     "sha256": "6dcef2d6bd4f40afc25127fd34e818d6b1c2e572efbdbdb6dc0a60180a41e2db"
    },
    {
+    "path": "forecast/sets/2026-12-12_13/forecast_v3.csv",
+    "sha256": "ebacfda8026e61672534d3e744a8f746ce03b8dcbfa719706e7c527c7654079b"
+   },
+   {
+    "path": "forecast/sets/2026-12-12_13/forecast_v3.json",
+    "sha256": "e40acf7c360feac2228de521eb072e149a444d846f09b96d5c2026491933df18"
+   },
+   {
     "path": "forecast/sets/2026-12-12_13/schedule.json",
     "sha256": "eb3c39fb1e78d47c70f6977acd4e92d5f7ea9628b5b49d89ef8d6718456a4e22"
    },
@@ -24,7 +32,7 @@
    },
    {
     "path": "forecast/sets/2026-12-12_13/plan.md",
-    "sha256": "abde00da5438803850bb02650777dd5ed7bbd9d57cf16cf43237d0c261d2d35e"
+    "sha256": "de9afbc80a2ed537edaae1610cec8061a7b4bfbbd9cbd536df5eda0e74bfda9c"
    },
    {
     "path": "analysis/verify.py",
@@ -35,12 +43,18 @@
     "sha256": "fd4dac28eab0507d3d6fe95634def8ee96654a73255139bff6191342df98fbe8"
    }
   ],
-  "short_hash": "2775d331…2db99",
+  "short_hash": "ebacfda8…4079b",
   "repo": "https://github.com/hyeonjun-L/concert-parking-forecast",
   "versions": [
    {
-    "version": "v2",
+    "version": "v3",
     "role": "주 예보",
+    "fixed_at": "2026-11-29T23:32:58+09:00",
+    "csv_sha256": "ebacfda8026e61672534d3e744a8f746ce03b8dcbfa719706e7c527c7654079b"
+   },
+   {
+    "version": "v2",
+    "role": "참고",
     "fixed_at": "2026-11-28T17:03:25+09:00",
     "csv_sha256": "2775d331acf5dea2dc2040453f51b005ec0011449c3bcfdc2aab52689ae2db99"
    }
@@ -89,8 +103,8 @@
    "tolerance": "±25%",
    "conversion": "금: 보정값이 빠짐, 토·일: 바탕 곡선 영향",
    "forecast": {
-    "2026-12-12": 1427,
-    "2026-12-13": 1427
+    "2026-12-12": 1446,
+    "2026-12-13": 1446
    }
   },
   {
@@ -112,14 +126,14 @@
    "tolerance": "실제 값이 범위 안",
    "forecast": {
     "2026-12-12": {
-     "mid": 2102,
-     "lo": 1607,
-     "hi": 2596
+     "mid": 2092,
+     "lo": 1594,
+     "hi": 2592
     },
     "2026-12-13": {
-     "mid": 2292,
-     "lo": 1794,
-     "hi": 2790
+     "mid": 2283,
+     "lo": 1780,
+     "hi": 2785
     }
    }
   },
@@ -128,8 +142,8 @@
    "name": "차는 시각",
    "tolerance": "±40분",
    "forecast": {
-    "2026-12-12": "14:40",
-    "2026-12-13": "14:20"
+    "2026-12-12": "14:50",
+    "2026-12-13": "14:30"
    }
   },
   {

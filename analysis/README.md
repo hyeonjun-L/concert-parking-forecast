@@ -51,7 +51,8 @@ sh analysis/run_all.sh v2
 
 ## 12월 묶음 (forecast/sets/)
 - `analog_days.py`: 같은 가수의 2025년 올림픽공원 공연일(DAY6 2025-05 6회, 다비치 2025-01 2회)을 입출차 기록에서 찾아 퇴장 시작과 공연 차량을 잼 → `spatial/analog_days_2025.json`. 예보 근거 날과 같은 방법. 이미 있으면 덮어쓰지 않음(`--force`)
-- `forecast_set.py`: `forecast/sets/<묶음>/schedule.json`으로 예보(CSV·JSON)와 문별 퇴장(`gates_v2.json`)을 만듦. 계산은 `forecast.py`·`write_fc.py`(v2)와 같고, 11/27~29 v2 입력으로 돌리면 v2 CSV의 base·event·mid·lo80·hi80이 363줄 모두 같게 나옴. `--version v3`는 schedule.json의 `v3` 고침을 더함. 있으면 덮어쓰지 않음
+- `forecast_set.py`: `forecast/sets/<묶음>/schedule.json`으로 예보(CSV·JSON)와 문별 퇴장(`gates_v2.json`)을 만듦. 계산은 `forecast.py`·`write_fc.py`(v2)와 같고, 11/27~29 v2 입력으로 돌리면 v2 CSV의 base·event·mid·lo80·hi80이 363줄 모두 같게 나옴. `--version v3`는 schedule.json의 `v3` 고침을 더함. 있으면 덮어쓰지 않음 v3는 같은 폴더의 `fixes_v3.json`(공연별 도착·퇴장 늦춤과 공연 차량 배율, 요일형별 바탕 구간 조정, 범위에 더할 오차)을 읽어 만들어요. 고정한 `schedule.json`은 고치지 않아요.
+- `fit_v3.py`: v3 고침의 근거. 11/27~29 v2를 `forecast_set.py`와 같은 계산으로 똑같이 다시 만들고(고정 CSV와 한 칸도 다르지 않은지 확인), 고침을 넣었을 때 실측(환산 A·B)과의 오차·80% 범위 적중률·지표를 보고, 이틀로 고르고 남은 하루로 확인해요. `PF_WORK=~/work python3 analysis/fit_v3.py`
 - `plan_set.py`: 묶음 검증 기준(`plan.json`·`plan.md`)을 만듦. 창 규칙으로 11/27~29 창(25:00·23:30·22:30, 17~21시·16~20시)이 그대로 나옴. 첫 공연 전에 새 판을 고정하면 `--add v3`로 변경 기록에 덧붙임
 - `verify_set.py`: 묶음 채점. `verify.py` 함수를 그대로 불러 날짜·시각 값과 예보 경로만 바꿈. 11/27~29에 돌리면 `verify.py`와 결과가 같음
 

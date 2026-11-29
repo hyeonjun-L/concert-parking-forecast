@@ -2,14 +2,14 @@
  "id": "2026-11-27_29",
  "version": "v2",
  "method": "A",
- "generated_at": "2026-11-28T23:40:45+09:00",
+ "generated_at": "2026-11-29T22:40:26+09:00",
  "generator": "analysis/export_actual.py",
  "note": "실제 값은 실시간 주차대수를 그날 새벽 보정값으로 바꾼 값(환산 A)이에요. 공식 채점 기록은 verify.py --save 결과예요.",
  "source": {
   "realtime": "realtime/parking.csv",
   "first": "2026-11-25T20:20:00+09:00",
-  "last": "2026-11-28T23:40:00+09:00",
-  "count": 905,
+  "last": "2026-11-29T22:40:00+09:00",
+  "count": 1181,
   "clean_notes": [],
   "counter_steps_fixed": 0,
   "verify_sha256": "ab25ca238715dbddda05183603ea0d2ec9c4cc8f116a82624b0c11240cb00b79",
@@ -20,7 +20,7 @@
    "2026-11-26": 916,
    "2026-11-27": 898,
    "2026-11-28": 924,
-   "2026-11-29": null
+   "2026-11-29": 930
   },
   "linear_b": {
    "a": 939.7,
@@ -287,7 +287,147 @@
      118,
      116,
      115,
-     118,
+     117,
+     117,
+     119,
+     122,
+     126,
+     125,
+     133,
+     133,
+     138,
+     136,
+     136,
+     133,
+     134,
+     135,
+     135
+    ]
+   },
+   "summary": {
+    "peak": {
+     "time": "17:40",
+     "value": 1926
+    },
+    "busy": null
+   },
+   "notes": []
+  },
+  {
+   "date": "2026-11-29",
+   "complete": true,
+   "offset": 930,
+   "series": {
+    "start": "06:00",
+    "step_min": 10,
+    "value": [
+     125,
+     131,
+     139,
+     148,
+     156,
+     156,
+     111,
+     125,
+     141,
+     158,
+     173,
+     182,
+     194,
+     209,
+     224,
+     266,
+     332,
+     382,
+     431,
+     460,
+     493,
+     526,
+     557,
+     596,
+     657,
+     694,
+     689,
+     707,
+     734,
+     735,
+     749,
+     751,
+     760,
+     738,
+     740,
+     783,
+     794,
+     792,
+     777,
+     776,
+     798,
+     813,
+     823,
+     838,
+     872,
+     936,
+     970,
+     998,
+     1038,
+     1102,
+     1134,
+     1170,
+     1246,
+     1315,
+     1381,
+     1437,
+     1510,
+     1578,
+     1690,
+     1817,
+     1922,
+     2016,
+     2063,
+     2129,
+     2229,
+     2280,
+     2237,
+     2159,
+     2120,
+     2091,
+     2065,
+     2042,
+     2007,
+     1958,
+     1933,
+     1919,
+     1900,
+     1904,
+     1916,
+     1904,
+     1875,
+     1783,
+     1605,
+     1321,
+     1215,
+     1025,
+     823,
+     630,
+     491,
+     367,
+     308,
+     269,
+     249,
+     230,
+     219,
+     202,
+     191,
+     191,
+     192,
+     184,
+     170,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
      null,
      null,
      null,
@@ -306,169 +446,39 @@
    },
    "summary": {
     "peak": {
-     "time": "17:40",
-     "value": 1926
+     "time": "16:50",
+     "value": 2280
     },
-    "busy": null
+    "busy": {
+     "from": "16:10",
+     "to": "18:00"
+    }
    },
-   "notes": []
-  },
-  {
-   "date": "2026-11-29",
-   "complete": false,
-   "offset": null,
-   "series": {
-    "start": "06:00",
-    "step_min": 10,
-    "value": [
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null
-    ]
-   },
-   "summary": null,
    "notes": []
   }
  ],
  "scores": {
-  "graded_at": "2026-11-28T23:40:45+09:00",
+  "graded_at": "2026-11-29T22:40:26+09:00",
   "complete_days": [
    "2026-11-27",
-   "2026-11-28"
+   "2026-11-28",
+   "2026-11-29"
   ],
   "actual": {
    "exit_start": {
     "2026-11-27": "21:30",
     "2026-11-28": "20:40",
-    "2026-11-29": null
+    "2026-11-29": "19:30"
    },
    "half": {
     "2026-11-27": "40분",
     "2026-11-28": "30분",
-    "2026-11-29": null
+    "2026-11-29": "40분"
    },
    "event_level": {
     "2026-11-27": 1263,
     "2026-11-28": 1317,
-    "2026-11-29": null
+    "2026-11-29": 1218
    },
    "vs_institution": {
     "2026-11-27": null,
@@ -487,17 +497,31 @@
       112.0
      ]
     },
-    "2026-11-29": null
+    "2026-11-29": {
+     "a": {
+      "ours": 358,
+      "inst": 450
+     },
+     "b": {
+      "ours": 136,
+      "inst": 450
+     },
+     "n": 9,
+     "captured_at": "2026-11-29T11:00:00+09:00",
+     "percent": [
+      112.0
+     ]
+    }
    },
    "show_avg": {
     "2026-11-27": 2086,
     "2026-11-28": 1847,
-    "2026-11-29": null
+    "2026-11-29": 2011
    },
    "rise": {
     "2026-11-27": "17:40",
     "2026-11-28": "16:00",
-    "2026-11-29": null
+    "2026-11-29": "15:10"
    },
    "fri_event_cars": {
     "2026-11-27": 1310,
@@ -519,7 +543,7 @@
    "event_level": {
     "2026-11-27": 1406,
     "2026-11-28": 1542,
-    "2026-11-29": null
+    "2026-11-29": 1441
    },
    "vs_institution": {
     "2026-11-27": null,
@@ -529,7 +553,7 @@
    "show_avg": {
     "2026-11-27": 2310,
     "2026-11-28": 2068,
-    "2026-11-29": null
+    "2026-11-29": 2261
    },
    "rise": {
     "2026-11-27": null,
@@ -546,32 +570,32 @@
    "exit_start": {
     "2026-11-27": "correct",
     "2026-11-28": "correct",
-    "2026-11-29": "pending"
+    "2026-11-29": "correct"
    },
    "half": {
     "2026-11-27": "correct",
     "2026-11-28": "correct",
-    "2026-11-29": "pending"
+    "2026-11-29": "correct"
    },
    "event_level": {
     "2026-11-27": "correct",
     "2026-11-28": "correct",
-    "2026-11-29": "pending"
+    "2026-11-29": "split"
    },
    "vs_institution": {
     "2026-11-27": null,
     "2026-11-28": "split",
-    "2026-11-29": "pending"
+    "2026-11-29": "correct"
    },
    "show_avg": {
     "2026-11-27": "correct",
     "2026-11-28": "correct",
-    "2026-11-29": "pending"
+    "2026-11-29": "correct"
    },
    "rise": {
     "2026-11-27": "wrong",
     "2026-11-28": "wrong",
-    "2026-11-29": "pending"
+    "2026-11-29": "correct"
    },
    "fri_event_cars": {
     "2026-11-27": "correct",
@@ -582,12 +606,12 @@
   "verdict_notes": {},
   "coverage": {
    "A": {
-    "hit": 60,
-    "n": 120
+    "hit": 88,
+    "n": 175
    },
    "B": {
-    "hit": 68,
-    "n": 120
+    "hit": 108,
+    "n": 175
    }
   }
  }

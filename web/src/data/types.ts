@@ -268,7 +268,13 @@ export interface VerificationFile {
   /** 채점 전에는 pending, 해당 없는 칸은 null */
   verdicts: Record<VerificationKey, Record<IsoDate, VerdictKind | null>>;
   actual: VerificationActual;
-  // 아래는 선택 필드라 화면에서 쓰지 않아요: actual_b, verdict_notes, graded_at
+  /** 채점을 마친 날(14~24시 10분 값)의 80% 범위 적중 수. 채점 전에는 없거나 n이 0 */
+  coverage?: Record<'A' | 'B', { hit: number; n: number }> | null;
+  /** 채점을 마친 날 */
+  graded_days?: IsoDate[];
+  /** 환산 B(직선)로 바꾼 실제 값. 시각 지표는 null */
+  actual_b?: Partial<Record<VerificationKey, Record<IsoDate, unknown>>> | null;
+  // 아래는 선택 필드라 화면에서 쓰지 않아요: verdict_notes, graded_at
 }
 
 // ---------- map.geojson ----------

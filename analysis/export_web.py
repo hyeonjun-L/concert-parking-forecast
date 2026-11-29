@@ -63,7 +63,9 @@ def build_forecast(C):
         p = dict(name=e['name'], venue=e['venue'], venue_key=e.get('venue_key') or VKEY.get(e['venue']), start=times,
                  in_forecast=e['in_forecast'] if 'in_forecast' in e else ('event_cars' in e))
         if p['in_forecast']:
-            p.update(running_min=e['running_min'], exit_start=hm(tmin(times[0]) + e['running_min'] + 10),
+            # 퇴장 시작: 예보 파일에 날짜별 값(v3는 퇴장 늦춤 포함)이 있으면 그 값, 없으면 시작 + 공연 시간 + 10분
+            ex = e['exit_start'].get(D) if isinstance(e.get('exit_start'), dict) else None
+            p.update(running_min=e['running_min'], exit_start=ex or hm(tmin(times[0]) + e['running_min'] + 10),
                      event_cars=e['event_cars'], scale_note=e.get('audience_note') or e.get('audience_basis'),
                      running_note=e.get('running_note') or e.get('running_basis'))
             if e.get('cars_basis'):
@@ -80,6 +82,13 @@ def build_forecast(C):
                          half_min=g['gates'][n]['half_min'], p90_min=g['gates'][n]['p90_min']) for k, n in GATES],
                    key=lambda x: x['p90_min'])
     inst = C['inst'](D, cfg) if cfg['inst'] else None
+    # 퇴장 시작과 남는 차는 고정한 예보 곡선(CSV)에서 채점과 같은 방법(verify.exit_start)으로 뽑아요.
+    # 12월 묶음 예보 파일의 요약은 가정한 퇴장 시각(시작 + 공연 시간 + 10분) 기준이라 채점 값과 10분 다를 수 있어서예요.
+    Xc = V.exit_start({m: f[m]['mid'] for m in f}, cfg['S'])
+    if Xc is None:
+        exit_hm, left = s['exit_start'], [s['at_exit_start'], s['after_30min'], s['after_60min'], s['after_90min']]
+    else:
+        exit_hm, left = hm(Xc), [int(round(f[Xc + k]['mid'])) if Xc + k in f else None for k in (0, 30, 60, 90)]
     days.append(dict(
         date=D, dow=WD[d.weekday()], label='%d/%d(%s)' % (d.month, d.day, WD[d.weekday()]),
         day_type='토' if d.weekday() == 5 else ('일·휴일' if d.weekday() == 6 else '평일'),
@@ -90,11 +99,10 @@ def build_forecast(C):
                     hi=[int(round(f[m]['hi80'])) for m in V.GRID]),
         summary=dict(peak=dict(time=s['peak_time'], mid=s['peak_mid'], lo=s['peak_lo80'], hi=s['peak_hi80']),
                      busy={'from': s['above_2000'][0], 'to': s['above_2000'][1]} if s.get('above_2000') else None,
-                     show_start=main_ev['start'][0], exit_start=s['exit_start'],
+                     show_start=main_ev['start'][0], exit_start=exit_hm,
                      second_exit=second[0]['exit_start'] if second else None,
                      other_exits=[dict(name=p['name'], venue_key=p['venue_key'], exit_start=p['exit_start']) for p in second],
-                     drain=[dict(after_min=0, cars=s['at_exit_start']), dict(after_min=30, cars=s['after_30min']),
-                            dict(after_min=60, cars=s['after_60min']), dict(after_min=90, cars=s['after_90min'])]),
+                     drain=[dict(after_min=k, cars=c) for k, c in zip((0, 30, 60, 90), left)]),
         gates=gates, institution_forecast=inst,
         exit_window_end=hm(cfg['END']) + ('(다음 날)' if cfg['END'] >= 1440 else '')))
   return dict(

@@ -85,6 +85,103 @@
   white-space: nowrap;
 }
 
+/* 채점한 날 결과 모음 */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.summaryMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.summaryHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px var(--space-2);
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-dim);
+}
+
+.summaryHead strong {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.tally {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.tally li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tallyNum {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.coverage {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-dim);
+}
+
+.coverage strong {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.coverageScope,
+.coverageNote {
+  color: var(--text-sub);
+}
+
+@media (min-width: 1024px) {
+  .summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    column-gap: var(--space-6);
+    align-items: start;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .coverage {
+    padding: 0 0 0 var(--space-6);
+    border-top: none;
+    border-left: 1px solid var(--line);
+  }
+}
+
 /* 소제목: 핵심 결과 / 참고 지표 */
 .groupTitle {
   font-size: var(--group-title-size);

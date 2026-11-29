@@ -2,11 +2,12 @@ import { useId } from 'react';
 import { COPY } from '../../copy';
 import type { AppData, CoreMetric, ForecastDay, ReferenceMetric, VerdictKind, VerificationFile, VerificationKey } from '../../data/types';
 import { formatDateLabel } from '../../lib/format';
-import { actualCell, forecastCell, formatFixedAt, formatWindow, scoringDone } from '../../lib/verification';
+import { actualCell, coreTally, coveragePercent, forecastCell, formatFixedAt, formatWindow, scoringDone, versionsLine } from '../../lib/verification';
 import { VerdictBadge } from '../VerdictBadge';
 import styles from './VerificationRecord.module.css';
 
 const VERDICT_ORDER: VerdictKind[] = ['pending', 'correct', 'split', 'wrong', 'void'];
+const TALLY_ORDER = ['correct', 'split', 'wrong', 'void'] as const;
 
 interface Ctx {
   v: VerificationFile;
@@ -16,6 +17,7 @@ interface Ctx {
 const verdictOf = (v: VerificationFile, key: VerificationKey, date: string) => v.verdicts[key]?.[date] ?? null;
 const actualOf = (v: VerificationFile, key: VerificationKey, date: string): unknown =>
   (v.actual as unknown as Record<string, Record<string, unknown>>)[key]?.[date] ?? null;
+const actualBOf = (v: VerificationFile, key: VerificationKey, date: string): unknown => v.actual_b?.[key]?.[date] ?? null;
 
 function LockNotice({ v }: { v: VerificationFile }) {
   return (
@@ -30,7 +32,47 @@ function LockNotice({ v }: { v: VerificationFile }) {
         <strong>{COPY.verification.lockTitle}</strong>
         <span>{COPY.verification.fixedAt(formatFixedAt(v.lock.fixed_at))}</span>
         <span className={styles.nowrap}>{COPY.verification.hash(v.lock.short_hash)}</span>
+        {versionsLine(v.lock) && <span>{versionsLine(v.lock)}</span>}
       </div>
+    </div>
+  );
+}
+
+/** 채점한 날 결과 모음: 핵심 지표 판정 수와 80% 범위 적중률(채점 전이면 그리지 않아요) */
+function ResultSummary({ v, days }: Ctx) {
+  const dates = days.map((d) => d.date);
+  const t = coreTally(v, dates);
+  if (t.total === 0) return null;
+  const graded =
+    v.graded_days?.filter((d) => dates.includes(d)).length ??
+    dates.filter((d) => v.metrics.some((m) => { const k = verdictOf(v, m.key, d); return k !== null && k !== 'pending'; })).length;
+  const cov = coveragePercent(v.coverage);
+  const c = COPY.verification;
+  return (
+    <div className={styles.summary}>
+      <div className={styles.summaryMain}>
+        <p className={styles.summaryHead}>
+          <strong>{c.summaryTitle(graded)}</strong>
+          <span>{c.summaryCore(t.total)}</span>
+        </p>
+        <ul className={styles.tally}>
+          {TALLY_ORDER.filter((k) => k !== 'void' || t.void > 0).map((k) => (
+            <li key={k}>
+              <VerdictBadge kind={k} label={v.verdict_kinds[k]} size="sm" />
+              <strong className={styles.tallyNum}>{t[k]}</strong>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {cov && (
+        <p className={styles.coverage}>
+          <span>
+            {c.coverageLabel} <span className={styles.coverageScope}>({c.coverageScope})</span>
+          </span>
+          <strong>{c.coverageValue(cov.a, cov.b)}</strong>
+          <span className={styles.coverageNote}>{c.coverageNote}</span>
+        </p>
+      )}
     </div>
   );
 }
@@ -83,7 +125,7 @@ function DayTable({ v, days, metricKey, forecast }: Ctx & { metricKey: Verificat
         {days.map((d) => {
           const verdict = verdictOf(v, metricKey, d.date);
           const fc = verdict === null ? null : forecastCell(metricKey, forecast[d.date]);
-          const actual = actualCell(metricKey, verdict, actualOf(v, metricKey, d.date));
+          const actual = actualCell(metricKey, verdict, actualOf(v, metricKey, d.date), actualBOf(v, metricKey, d.date));
           return (
             <tr key={d.date}>
               <th scope="row">{d.dow}</th>
@@ -131,6 +173,7 @@ function VsList({ v, days, metric }: Ctx & { metric: CoreMetric }) {
             <span className={actual.kind === 'pending' ? styles.vsPending : styles.vsResult}>
               {actual.kind === 'none' ? COPY.empty : actual.text}
             </span>
+            {actual.kind === 'value' && actual.sub && <span className={styles.subSmall}>{actual.sub}</span>}
           </li>
         );
       })}
@@ -142,6 +185,7 @@ function MobileBody({ v, days }: Ctx) {
   return (
     <>
       <LockNotice v={v} />
+      <ResultSummary v={v} days={days} />
       <h3 className={styles.groupTitle}>{COPY.verification.coreHeading}</h3>
       {v.metrics.map((m, i) => {
         const copy = COPY.verification.core[m.key];
@@ -184,7 +228,7 @@ function DayCell({ v, metricKey, date, forecast }: { v: VerificationFile; metric
   const verdict = verdictOf(v, metricKey, date);
   if (verdict === null) return <td className={styles.none}>{COPY.empty}</td>;
   const fc = forecastCell(metricKey, forecast[date]);
-  const actual = actualCell(metricKey, verdict, actualOf(v, metricKey, date));
+  const actual = actualCell(metricKey, verdict, actualOf(v, metricKey, date), actualBOf(v, metricKey, date));
   return (
     <td>
       <div className={styles.cell}>
@@ -193,6 +237,7 @@ function DayCell({ v, metricKey, date, forecast }: { v: VerificationFile; metric
         <span className={actual.kind === 'pending' ? styles.cellPending : styles.cellActual}>
           {actual.kind === 'none' ? COPY.empty : actual.text}
         </span>
+        {actual.kind === 'value' && actual.sub && <span className={styles.subSmall}>{actual.sub}</span>}
         <VerdictBadge kind={verdict} label={v.verdict_kinds[verdict]} size="sm" />
       </div>
     </td>
@@ -215,6 +260,7 @@ function DesktopBody({ v, days }: Ctx) {
         <LockNotice v={v} />
         <SplitNote v={v} large />
       </div>
+      <ResultSummary v={v} days={days} />
       <div className={styles.tableWrap}>
         <table className={styles.dTable}>
           {/* 날짜 칸은 같은 폭(채점 뒤 긴 문장이 들어와도 칸이 들쭉날쭉하지 않게) */}
