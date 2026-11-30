@@ -2,14 +2,14 @@
  "id": "2026-11-27_29",
  "version": "v2",
  "method": "A",
- "generated_at": "2026-11-29T22:40:26+09:00",
+ "generated_at": "2026-11-30T10:30:00+09:00",
  "generator": "analysis/export_actual.py",
  "note": "실제 값은 실시간 주차대수를 그날 새벽 보정값으로 바꾼 값(환산 A)이에요. 공식 채점 기록은 verify.py --save 결과예요.",
  "source": {
   "realtime": "realtime/parking.csv",
   "first": "2026-11-25T20:20:00+09:00",
-  "last": "2026-11-29T22:40:00+09:00",
-  "count": 1181,
+  "last": "2026-11-30T10:30:00+09:00",
+  "count": 1323,
   "clean_notes": [],
   "counter_steps_fixed": 0,
   "verify_sha256": "ab25ca238715dbddda05183603ea0d2ec9c4cc8f116a82624b0c11240cb00b79",
@@ -422,26 +422,26 @@
      192,
      184,
      170,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null
+     163,
+     156,
+     158,
+     157,
+     158,
+     162,
+     165,
+     168,
+     172,
+     177,
+     176,
+     164,
+     164,
+     161,
+     159,
+     159,
+     160,
+     163,
+     159,
+     154
     ]
    },
    "summary": {
@@ -458,7 +458,7 @@
   }
  ],
  "scores": {
-  "graded_at": "2026-11-29T22:40:26+09:00",
+  "graded_at": "2026-11-30T10:30:00+09:00",
   "complete_days": [
    "2026-11-27",
    "2026-11-28",
@@ -606,12 +606,12 @@
   "verdict_notes": {},
   "coverage": {
    "A": {
-    "hit": 88,
-    "n": 175
+    "hit": 96,
+    "n": 183
    },
    "B": {
-    "hit": 108,
-    "n": 175
+    "hit": 116,
+    "n": 183
    }
   }
  }
