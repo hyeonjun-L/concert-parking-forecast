@@ -6,7 +6,11 @@ from matplotlib.lines import Line2D
 
 rows = list(csv.DictReader(open(f"{DATA}/forecast/forecast_2026-11-27_29_v2.csv")))
 # 실제 값: 채점을 마친 날(complete)만, 환산 A(web/public/data/actual-*.json, analysis/export_actual.py)
-ACT = {d["date"]: d for d in json.load(open(f"{DATA}/web/public/data/actual-2026-11-27_29.json"))["days"] if d.get("complete")}
+AJ = json.load(open(f"{DATA}/web/public/data/actual-2026-11-27_29.json"))
+ACT = {d["date"]: d for d in AJ["days"] if d.get("complete")}
+# 환산 B(공식 채점과 같은 직선식): 실시간 = a + b × 기록 기준, 실시간 = 환산 A + 그날 보정값
+LB = AJ["conversion"]["linear_b"]
+B_STYLE = dict(color=INK, lw=0.9, ls=(0, (3.2, 1.6)))
 days = [
     ("2026-11-27", "11/27(금)", "19:00", "21:20", None),
     ("2026-11-28", "11/28(토)", "18:00", "20:20", ("17:00", "21:00")),
@@ -40,6 +44,8 @@ for ax, (date, label, start, exit_, inst) in zip(axes, days):
         av = a["series"]["value"]
         pts = [(x, v) for x, v in zip(at, av) if v is not None and t0 <= x <= t1]
         ax.plot([p[0] for p in pts], [p[1] for p in pts], color=INK, lw=1.1, zorder=4)
+        bpts = [(x, (v + a["offset"] - LB["a"]) / LB["b"]) for x, v in pts]
+        ax.plot([p[0] for p in bpts], [p[1] for p in bpts], zorder=4, **B_STYLE)
         hourly = [p for p in pts if p[0].minute == 0]
         ax.plot([p[0] for p in hourly], [p[1] for p in hourly], "o", ms=2.6, color="white", mec=INK, mew=0.8, zorder=5)
     else:
@@ -76,7 +82,7 @@ for ax, (date, label, start, exit_, inst) in zip(axes, days):
     ax.set_title(label, fontsize=8.2, color=INK, pad=4, loc="left", fontweight="bold")
 axes[0].set_ylabel("주차대수(대, 기록 기준)", fontsize=7.4)
 axes[0].yaxis.set_major_formatter(plt.FuncFormatter(lambda v, p: f"{int(v):,}"))
-h = [Line2D([0], [0], color=NAVY, lw=1.6), Patch(color=NAVY_BAND), Line2D([0], [0], color=INK, lw=1.1, marker="o", ms=2.6, mfc="white", mec=INK), Patch(color=GRAY_WIN)]
-fig.legend(h, ["예보 가운데 값", "80% 범위", "실제(환산 A)", "기관 예보 시간대(토·일)"], loc="lower right", ncol=4, frameon=False, fontsize=6.9, bbox_to_anchor=(0.995, -0.015), handlelength=1.6)
+h = [Line2D([0], [0], color=NAVY, lw=1.6), Patch(color=NAVY_BAND), Line2D([0], [0], color=INK, lw=1.1, marker="o", ms=2.6, mfc="white", mec=INK), Line2D([0], [0], **B_STYLE), Patch(color=GRAY_WIN)]
+fig.legend(h, ["예보 가운데 값", "80% 범위", "실제(환산 A)", "실제(환산 B)", "기관 예보 시간대(토·일)"], loc="lower right", ncol=5, frameon=False, fontsize=6.9, bbox_to_anchor=(0.995, -0.015), handlelength=1.6)
 fig.savefig(f"{OUT}/fig2_forecast.png")
 print("ok")
