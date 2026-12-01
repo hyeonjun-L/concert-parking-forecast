@@ -12,9 +12,11 @@
 #   고침: 공연별 도착 늦춤(arrival_shift_min)·퇴장 늦춤(exit_delay_min)·공연 차량 배율(cars_scale),
 #   요일형별 바탕 곡선 구간 조정(base_adjust: [시작분, 끝분, 대수] 또는 [시작분, 끝분, 시작 대수, 끝 대수] 직선),
 #   범위에 더할 오차(sigma_add, 대). 고정한 schedule.json은 고치지 않아요.
+# - v4부터도 같아요(fixes_v4.json …). 고침 파일에 add_shows가 있으면 예보를 고정한 뒤 일정표에서 확인한 공연을
+#   그 판에만 더해요(schedule.json은 그대로, 더한 공연은 events에 added_in으로 표시).
 # - 이미 있는 예보 파일은 덮어쓰지 않아요. 고정한 뒤에는 바꾸지 않기 위해서예요.
 # - forecast/의 기존 파일, analysis/verify.py, realtime/, raw/는 읽기만 해요. 서비스키를 쓰지 않아요.
-import os, sys, json, csv, hashlib, argparse, pickle, datetime as dt
+import os, re, sys, json, csv, hashlib, argparse, pickle, datetime as dt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -157,23 +159,30 @@ def build(sched, ver, fix=None):
                                               p90_min=cm[gn]['p90_wave1500+' if big else 'p90']) for gn in ('동2', '남2', '북2')}))
         days.append(dict(date=D, day_type=key, events=[dict(name=e[0], start=tt(e[1]), exit_start=tt(e[2]), event_cars=e[3]) for e in evs]))
     info = dict(arrival_shift_min=shift, base_adjust=base_adj, note=fix.get('note'))
+    if fix.get('add_shows'):
+        info['add_shows'] = [s['name'] for s in fix['add_shows']]
     if sig_add or fix.get('shows'):
         info.update(sigma_add=sig_add, shows=fix.get('shows') or {})
     return days, summary, series, gates_out, rows, info
 
 
 def main():
-    ap = argparse.ArgumentParser(description='공연 묶음 예보 만들기(v2와 같은 계산, v3는 schedule.json의 고침을 더함)')
+    ap = argparse.ArgumentParser(description='공연 묶음 예보 만들기(v2와 같은 계산, v3부터는 fixes_<판>.json의 고침을 더함)')
     ap.add_argument('set_dir', help='예: forecast/sets/2026-12-04_06')
-    ap.add_argument('--version', default='v2', choices=['v2', 'v3'])
+    ap.add_argument('--version', default='v2', help='v2(기본), v3, v4 …')
     a = ap.parse_args()
     sdir = a.set_dir if os.path.isabs(a.set_dir) else os.path.join(PROJ, a.set_dir)
     ps = os.path.join(sdir, 'schedule.json')
     sched = json.load(open(ps, encoding='utf-8'))
     sid, ver = sched['set_id'], a.version
+    if not re.fullmatch(r'v([2-9]|[1-9][0-9]+)', ver):
+        sys.exit('판 이름은 v2, v3, v4 …처럼 써요: ' + ver)
     fix, fix_path = (None, None) if ver == 'v2' else load_fixes(sdir, sched, ver)
     if ver != 'v2' and not fix:
         sys.exit('fixes_%s.json(또는 schedule.json의 "%s")에 고침이 없어 %s를 만들지 않았어요.' % (ver, ver, ver))
+    added = (fix or {}).get('add_shows') or []
+    if added:   # 고정 뒤 일정표에서 확인한 공연: schedule.json은 그대로 두고 이 판에만 더함
+        sched = dict(sched, shows=sched['shows'] + [dict(x, added_in=ver) for x in added])
     pc, pj, pg = (os.path.join(sdir, 'forecast_%s.csv' % ver), os.path.join(sdir, 'forecast_%s.json' % ver),
                   os.path.join(sdir, 'gates_%s.json' % ver))
     for p in (pc, pj, pg):
@@ -192,7 +201,7 @@ def main():
     doc = dict(
         title='올림픽공원 본 주차장(동2·남2·북2문) 공연일 주차 예보: %s' % sched['label'], set_id=sid, version=ver, created_at_kst=stamp,
         same_method_as='forecast/forecast_2026-11-27_29_v2.json (analysis/forecast.py → write_fc.py와 같은 계산)',
-        fixes=fixinfo if ver == 'v3' else None,
+        fixes=fixinfo if ver != 'v2' else None,
         unit=UNIT,
         inputs=dict(schedule=sched['schedule_source'], schedule_file='schedule.json', schedule_sha256=sha(ps),
                     **(dict(fixes_file=os.path.basename(fix_path), fixes_sha256=sha(fix_path)) if fix_path else {}),
