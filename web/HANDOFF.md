@@ -86,6 +86,10 @@
 - **`/api/now` 응답:** `{ at, raw, value, offset, offset_date, offset_source: 'today'|'previous', status: 'ok'|'stale'|'error' }`
   - `at`은 마지막으로 수집한 시각이에요.
   - 15분 넘게 새 값이 없으면 `stale`로 표시해요.
+- **`/api/history`:** D1 기록을 `realtime/parking.csv`와 같은 열의 CSV로 내려줘요(읽기 전용, `worker/history.ts`). Mac 수집기 없이 채점하거나, 누구나 같은 값으로 채점을 다시 해 볼 때 써요.
+  - `?from=YYYY-MM-DD&to=YYYY-MM-DD`: 한국 날짜, 둘 다 포함. `to`가 없으면 오늘, `from`이 없으면 `to` 하루예요. 한 번에 10일까지예요.
+  - 크론 기록(`source='cron'`)만 칸·받은 순서대로 내보내요. 실패한 회차도 `ok=0`으로 들어가요. 채점(`load_realtime`)은 칸마다 마지막 성공 값을 써요.
+  - 날짜별로 Cache API에 넣어요. 지난 날(끝나고 1시간 뒤부터)은 하루, 그 전은 1분이에요. D1 무료 한도(하루 500만 행 읽기)를 넘기면 크론 기록도 멈추기 때문이에요. 응답 머리글 `x-history-cache`(캐시에서 꺼낸 날/물은 날)로 확인해요.
 - **화면:**
   - NowNote에 `value`를 보여 주고, `meta.realtime.explain` 문구로 기관 숫자와 다른 이유를 한 줄 적어요.
   - 실시간이 실패하거나 아직 준비되지 않아도 화면이 깨지지 않아야 해요.

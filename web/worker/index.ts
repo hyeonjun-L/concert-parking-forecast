@@ -3,7 +3,10 @@
 // - 크론(5분): 기관 실시간 주차대수를 받아 D1 samples 표에 한 줄씩 남겨요.
 // - /api/now: 마지막 값을 채점과 같은 환산 A로 바꿔 돌려줘요(계산은 realtime.ts).
 //   ?at=ISO를 주면 그 시각까지의 마지막 기록으로 답해요(?now= 캡처용).
+// - /api/history: D1 기록을 realtime/parking.csv와 같은 열의 CSV로 내려줘요(계산은 history.ts).
+//   Mac 수집기 없이도 채점할 수 있고, 누구나 같은 값을 받아 채점을 다시 해 볼 수 있어요.
 // 키(KEY_REALTIME)는 secret으로만 받고, 응답·로그·D1 어디에도 남기지 않아요.
+import { buildHistory, dayBounds, parseRange, type HistoryRow } from './history';
 import {
   anchorFor,
   buildNow,
@@ -222,8 +225,55 @@ async function now(request: Request, env: Env): Promise<Response> {
   return json(buildNow(latest, offset, atMs), 200, atParam ? 'public, max-age=3600' : 'public, max-age=60');
 }
 
+// ---------- /api/history ----------
+
+// 칸·받은 순서대로(수집기 파일과 같은 순서). (source, slot_ms) 색인을 타요.
+const HISTORY_SQL = `SELECT slot_kst, fetched_at_kst, value, ok, http_status, elapsed_ms, attempts, note FROM samples
+  WHERE source = 'cron' AND slot_ms >= ? AND slot_ms < ?
+  ORDER BY slot_ms, fetched_at_ms, id`;
+
+/** 날짜별 캐시 키. 줄 모양을 바꾸면 v를 올려요(지난 날은 하루 동안 캐시에 남아요) */
+const historyKey = (origin: string, date: string) => `${origin}/api/history/day/${date}?v=1`;
+
+async function history(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const url = new URL(request.url);
+  const nowMs = Date.now();
+  const range = parseRange(url.searchParams, nowMs);
+  if ('error' in range) return json({ error: range.error }, 400);
+  const cache = caches.default;
+  const result = await buildHistory(range, {
+    nowMs,
+    async cached(date) {
+      try {
+        const hit = await cache.match(historyKey(url.origin, date));
+        return hit ? await hit.text() : undefined;
+      } catch {
+        return undefined; // 캐시를 못 읽으면 D1에서 읽어요
+      }
+    },
+    store(date, lines, maxAge) {
+      const res = new Response(lines, { headers: { 'cache-control': `public, max-age=${maxAge}` } });
+      ctx.waitUntil(cache.put(historyKey(url.origin, date), res).catch(() => undefined));
+    },
+    async query(dates) {
+      const stmt = env.DB.prepare(HISTORY_SQL);
+      const results = await env.DB.batch<HistoryRow>(dates.map((d) => stmt.bind(...dayBounds(d))));
+      return results.map((r) => r.results);
+    },
+  });
+  return new Response(result.csv, {
+    headers: {
+      'content-type': 'text/csv; charset=utf-8',
+      'content-disposition': `inline; filename="parking_${range.from}_${range.to}.csv"`,
+      'cache-control': `public, max-age=${result.maxAge}`,
+      // 캐시에서 꺼낸 날 / 물은 날(배포 뒤 캐시가 도는지 확인용)
+      'x-history-cache': `${result.hits}/${range.days.length}`,
+    },
+  });
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     if (pathname === '/api/now') {
       try {
@@ -231,6 +281,14 @@ export default {
       } catch (e) {
         console.error(JSON.stringify({ kind: 'now', error: String(e) }));
         return json(buildNow(null, null, Date.now()), 500);
+      }
+    }
+    if (pathname === '/api/history') {
+      try {
+        return await history(request, env, ctx);
+      } catch (e) {
+        console.error(JSON.stringify({ kind: 'history', error: String(e) }));
+        return json({ error: 'history_failed' }, 500);
       }
     }
     if (pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
