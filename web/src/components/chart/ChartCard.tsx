@@ -23,7 +23,7 @@ interface Props {
   showNowNote?: boolean;
 }
 
-function Legend({ align, withActual }: { align: 'start' | 'end'; withActual: boolean }) {
+function Legend({ align, withActual, withActualB = false }: { align: 'start' | 'end'; withActual: boolean; withActualB?: boolean }) {
   return (
     <div aria-hidden="true" className={`${styles.legend} ${align === 'start' ? styles.legendStart : ''}`}>
       <span className={styles.legendItem}>
@@ -37,7 +37,13 @@ function Legend({ align, withActual }: { align: 'start' | 'end'; withActual: boo
       {withActual && (
         <span className={styles.legendItem}>
           <span className={styles.swatchActual} />
-          {COPY.chart.legendActual}
+          {withActualB ? COPY.chart.legendActualA : COPY.chart.legendActual}
+        </span>
+      )}
+      {withActual && withActualB && (
+        <span className={styles.legendItem}>
+          <span className={styles.swatchActualB} />
+          {COPY.chart.legendActualB}
         </span>
       )}
     </div>
@@ -54,6 +60,9 @@ export function ChartCard({ data, day, mode, nowMinutes, desktop, realtime, show
   const actualDay = ended ? finishedActualDay(data.actual, day.date) : null;
   const hasActual = actualDay !== null;
   const actualExitStart = hasActual ? (verification.actual.exit_start[day.date] ?? null) : null;
+  // 환산 B(점선·비교표 둘째 줄): 화면용 실제 값 파일에 있을 때만
+  const actualB = actualDay?.series_b ?? null;
+  const summaryB = actualDay?.summary_b ?? null;
 
   return (
     <section className={styles.card} aria-labelledby={titleId}>
@@ -66,7 +75,7 @@ export function ChartCard({ data, day, mode, nowMinutes, desktop, realtime, show
             {!hasActual && <VerdictBadge kind="pending" label={verification.verdict_kinds.pending} />}
           </div>
           <div className={styles.legendBelow}>
-            <Legend align="start" withActual={hasActual} />
+            <Legend align="start" withActual={hasActual} withActualB={actualB !== null} />
             {!hasActual && (
               <p className={styles.note}>{COPY.chart.beforeScoring}</p>
             )}
@@ -86,15 +95,16 @@ export function ChartCard({ data, day, mode, nowMinutes, desktop, realtime, show
         mode={mode}
         nowMinutes={ended ? null : nowMinutes}
         actual={actualDay?.series ?? null}
+        actualB={actualB}
         desktop={desktop}
         ariaLabel={chartAriaLabel(
           day,
           ended ? null : nowText,
-          actualDay ? { peak: actualDay.summary.peak, exitStart: actualExitStart } : null,
+          actualDay ? { peak: actualDay.summary.peak, exitStart: actualExitStart, peakB: summaryB?.peak ?? null } : null,
         )}
       />
       {actualDay ? (
-        <ChartSummaryCompare day={day} actual={actualDay.summary} actualExitStart={actualExitStart} />
+        <ChartSummaryCompare day={day} actual={actualDay.summary} actualB={summaryB} actualExitStart={actualExitStart} />
       ) : (
         <ChartSummary day={day} />
       )}

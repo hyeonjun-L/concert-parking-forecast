@@ -58,6 +58,15 @@
   stroke-linejoin: round;
 }
 
+/* 환산 B: 같은 검정의 점선(기획서 그림 1과 같은 구분) */
+.actualB {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 3;
+  stroke-linejoin: round;
+}
+
 .actualDot {
   fill: var(--surface);
   stroke: var(--ink);

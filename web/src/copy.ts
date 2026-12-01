@@ -7,6 +7,12 @@ export const COPY = {
     legendForecast: '예상',
     legendBand: '80% 범위',
     legendActual: '실제',
+    // 실제 값은 두 환산으로 함께 그려요(채점도 둘 다 봐요). 실선 A, 점선 B
+    legendActualA: '실제(환산 A)',
+    legendActualB: '실제(환산 B)',
+    // 비교표 실제 칸의 두 줄: 'A 2,280대 · 16:50' / 'B 2,564대 · 16:50'
+    actualLineA: (text: string) => `A ${text}`,
+    actualLineB: (text: string) => `B ${text}`,
     now: '지금',
     exitStart: '퇴장 시작',
     secondExit: '두 번째 퇴장',

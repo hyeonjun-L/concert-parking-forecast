@@ -344,6 +344,10 @@ export interface ActualDay {
   complete?: boolean;
   series: { start: ClockTime; step_min: number; value: (number | null)[] };
   summary: ActualDaySummary | null;
+  /** 환산 B(직선) 10분 값. 공식 채점의 범위 적중률 B와 같은 식이에요. 없으면 그래프에 B 선을 그리지 않아요 */
+  series_b?: { start: ClockTime; step_min: number; value: (number | null)[] } | null;
+  /** 환산 B 요약(최대·붐비는 시간). 채점을 마친 날만 있어요 */
+  summary_b?: ActualDaySummary | null;
 }
 
 export interface ActualFile {

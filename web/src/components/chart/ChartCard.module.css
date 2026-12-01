@@ -66,6 +66,14 @@
   border-top: 1.75px solid var(--ink);
 }
 
+/* 환산 B: 그래프의 점선과 같은 모양 */
+.swatchActualB {
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  border-top: 1.5px dashed var(--ink);
+}
+
 /* 끝난 날: 범례는 제목 아래(시안 margin-top -4px) */
 .legendBelow {
   display: flex;
@@ -148,6 +156,15 @@
 
 .compareTable .compareForecast {
   color: var(--navy);
+}
+
+/* 실제 칸의 줄(환산 A·B 두 줄일 때) */
+.compareLine {
+  display: block;
+}
+
+.compareLine + .compareLine {
+  margin-top: 2px;
 }
 
 @media (min-width: 1024px) {

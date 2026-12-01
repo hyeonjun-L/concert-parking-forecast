@@ -11,8 +11,10 @@ interface Props {
   mode: ChartMode;
   /** 그 날짜 00:00부터의 분. 오늘이 아니면 null */
   nowMinutes: number | null;
-  /** 끝난 공연의 실제 10분 값. 있으면 실제 선을 그려요 */
+  /** 끝난 공연의 실제 10분 값(환산 A). 있으면 실제 선을 그려요 */
   actual: { start: string; step_min: number; value: (number | null)[] } | null;
+  /** 같은 날 환산 B 10분 값. 있으면 점선으로 함께 그려요 */
+  actualB?: { start: string; step_min: number; value: (number | null)[] } | null;
   desktop: boolean;
   ariaLabel: string;
 }
@@ -27,7 +29,7 @@ const TEXT_CLASS: Record<TextKind, string | undefined> = {
   pill: styles.tPill,
 };
 
-export function ForecastChart({ forecast, day, mode, nowMinutes, actual, desktop, ariaLabel }: Props) {
+export function ForecastChart({ forecast, day, mode, nowMinutes, actual, actualB = null, desktop, ariaLabel }: Props) {
   const hasActual = actual !== null;
   const wrapRef = useRef<HTMLDivElement>(null);
   const width = useElementWidth(wrapRef);
@@ -49,11 +51,12 @@ export function ForecastChart({ forecast, day, mode, nowMinutes, actual, desktop
             nowMinutes,
             hasActual,
             actual,
+            actualB,
             measure: measureText,
           })
         : null,
     // fontsVersion: 글꼴이 내려오면 라벨 폭을 다시 재요(계산에는 안 쓰지만 다시 돌리는 신호예요).
-    [width, frame, range, forecast, day, mode, nowMinutes, hasActual, actual, fontsVersion],
+    [width, frame, range, forecast, day, mode, nowMinutes, hasActual, actual, actualB, fontsVersion],
   );
 
   return (
@@ -77,7 +80,11 @@ export function ForecastChart({ forecast, day, mode, nowMinutes, actual, desktop
             <line key={v.key} className={styles[`v_${v.kind}`]} x1={v.x} y1={v.y1} x2={v.x} y2={v.y2} />
           ))}
           <path className={styles.forecast} d={layout.linePath} />
-          {/* 실제 선(끝난 공연): 검정 1.75, 정시마다 흰 점 r 2.6 (메모 4절 6번) */}
+          {/* 환산 B 점선(끝난 공연): A 선 밑에 깔아 겹치는 곳에서는 A 선이 보이게 해요 */}
+          {layout.actualBPaths.map((d, i) => (
+            <path key={`actualB-${i}`} className={styles.actualB} d={d} />
+          ))}
+          {/* 실제 선(끝난 공연, 환산 A): 검정 1.75, 정시마다 흰 점 r 2.6 (메모 4절 6번) */}
           {layout.actualPaths.map((d, i) => (
             <path key={`actual-${i}`} className={styles.actual} d={d} />
           ))}

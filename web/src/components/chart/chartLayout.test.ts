@@ -150,6 +150,27 @@ describe('실제 선(끝난 공연)', () => {
     const none = layoutChart(base({}));
     expect(none.actualPaths).toEqual([]);
     expect(none.actualDots).toEqual([]);
+    expect(none.actualBPaths).toEqual([]);
+  });
+});
+
+describe('환산 B 점선(끝난 공연)', () => {
+  const value = sat.series.mid.map((v, i) => (i >= 84 && i <= 86 ? null : v + 40));
+  const valueB = sat.series.mid.map((v, i) => (i === 90 ? null : v + 200)); // 21:00 빈 값
+  const actual = { start: '06:00', step_min: 10, value };
+  const actualB = { start: '06:00', step_min: 10, value: valueB };
+  const l = layoutChart(base({ mode: 'ended', nowMinutes: null, hasActual: true, actual, actualB }));
+  it('B 선도 빈 값에서 끊기고(두 조각), 흰 점은 A 선에만 찍어요', () => {
+    expect(l.actualBPaths).toHaveLength(2);
+    expect(l.actualDots).toHaveLength(13);
+  });
+  it('B 선은 같은 시각의 A 선보다 위(값이 크면 y가 작아요)', () => {
+    const firstY = (d: string) => Number(d.split(',')[1]!.split('L')[0]);
+    expect(firstY(l.actualBPaths[0]!)).toBeLessThan(firstY(l.actualPaths[0]!));
+  });
+  it('A 선이 없으면 B 선만 그리지 않아요', () => {
+    const onlyB = layoutChart(base({ mode: 'ended', nowMinutes: null, hasActual: false, actualB }));
+    expect(onlyB.actualBPaths).toEqual([]);
   });
 });
 
@@ -157,6 +178,17 @@ describe('chartAriaLabel', () => {
   it('실제 값이 있으면 실제 최대·퇴장 시작을 붙여요', () => {
     expect(chartAriaLabel(sat, null, { peak: { time: '17:30', value: 2570 }, exitStart: '20:30' })).toBe(
       '11/28(토) 본 주차장 주차대수 그래프. 붐비는 시간 15:40~20:20, 최대 2,525대(17:30, 80% 범위 2,150~2,900), 퇴장 시작 20:20. 실제 최대 2,570대(17:30), 실제 퇴장 시작 20:30.',
+    );
+  });
+  it('환산 B 최대가 있으면 실제 최대를 A·B로 나눠 적어요', () => {
+    expect(
+      chartAriaLabel(sat, null, {
+        peak: { time: '17:40', value: 1926 },
+        peakB: { time: '17:40', value: 2158 },
+        exitStart: '20:40',
+      }),
+    ).toBe(
+      '11/28(토) 본 주차장 주차대수 그래프. 붐비는 시간 15:40~20:20, 최대 2,525대(17:30, 80% 범위 2,150~2,900), 퇴장 시작 20:20. 실제(환산 A) 최대 1,926대(17:40), 실제(환산 B) 최대 2,158대(17:40), 실제 퇴장 시작 20:40.',
     );
   });
   it('핵심 숫자를 문장으로 적어요', () => {

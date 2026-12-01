@@ -2,33 +2,22 @@ import { COPY } from '../../copy';
 import type { ActualDaySummary, ForecastDay } from '../../data/types';
 import { formatCount, formatRange } from '../../lib/format';
 import styles from './ChartCard.module.css';
+import { compareRows } from './compareRows';
 
-const carsAt = (value: number, time: string) => `${formatCount(value)}${COPY.unitCars} · ${time}`;
-
-/** 끝난 공연(실제 값 있음): 예상·실제 표(MobileEnded 아트보드). 실제 퇴장 시작은 verification 값이에요. */
+/** 끝난 공연(실제 값 있음): 예상·실제 표(MobileEnded 아트보드). 실제 퇴장 시작은 verification 값이에요.
+ *  환산 B 요약이 있으면 실제 칸에 'A …'·'B …' 두 줄을 적어요(compareRows.ts). */
 export function ChartSummaryCompare({
   day,
   actual,
+  actualB = null,
   actualExitStart,
 }: {
   day: ForecastDay;
   actual: ActualDaySummary;
+  actualB?: ActualDaySummary | null;
   actualExitStart: string | null;
 }) {
-  const { peak, busy, exit_start } = day.summary;
-  const rows = [
-    {
-      label: COPY.summary.peak,
-      forecast: carsAt(peak.mid, peak.time),
-      actual: actual.peak ? carsAt(actual.peak.value, actual.peak.time) : COPY.empty,
-    },
-    {
-      label: COPY.summary.busy,
-      forecast: busy ? `${busy.from}~${busy.to}` : COPY.empty,
-      actual: actual.busy ? `${actual.busy.from}~${actual.busy.to}` : COPY.empty,
-    },
-    { label: COPY.summary.exitStart, forecast: exit_start, actual: actualExitStart ?? COPY.empty },
-  ];
+  const rows = compareRows(day, actual, actualB, actualExitStart);
   return (
     <table className={styles.compareTable}>
       <thead>
@@ -43,7 +32,13 @@ export function ChartSummaryCompare({
           <tr key={r.label}>
             <th scope="row">{r.label}</th>
             <td className={styles.compareForecast}>{r.forecast}</td>
-            <td>{r.actual}</td>
+            <td>
+              {r.actual.map((line) => (
+                <span key={line} className={styles.compareLine}>
+                  {line}
+                </span>
+              ))}
+            </td>
           </tr>
         ))}
       </tbody>

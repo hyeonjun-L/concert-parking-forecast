@@ -78,8 +78,10 @@ export interface ChartInput {
   nowMinutes: number | null;
   /** 실제 선이 있으면 최대 라벨을 '예상 최대'로 적어요 */
   hasActual: boolean;
-  /** 끝난 공연의 실제 10분 값(actual-*.json). 없으면 실제 선을 그리지 않아요 */
+  /** 끝난 공연의 실제 10분 값(actual-*.json, 환산 A). 없으면 실제 선을 그리지 않아요 */
   actual?: { start: string; step_min: number; value: (number | null)[] } | null;
+  /** 같은 날 환산 B 10분 값(actual-*.json series_b). 있으면 점선으로 함께 그려요 */
+  actualB?: { start: string; step_min: number; value: (number | null)[] } | null;
   measure: Measure;
 }
 
@@ -89,10 +91,12 @@ export interface ChartLayout {
   baseY: number;
   bandPath: string;
   linePath: string;
-  /** 실제 선: 빈 값(null)에서 끊긴 조각들 */
+  /** 실제 선(환산 A): 빈 값(null)에서 끊긴 조각들 */
   actualPaths: string[];
-  /** 실제 선의 흰 점: 1시간마다(사용자 결정, 시안과 같은 간격) */
+  /** 실제 선의 흰 점: 1시간마다(사용자 결정, 시안과 같은 간격). 환산 A 선에만 찍어요 */
   actualDots: { x: number; y: number }[];
+  /** 환산 B 점선: 빈 값에서 끊긴 조각들(점은 없음) */
+  actualBPaths: string[];
   thresholdY: number;
   vlines: VLine[];
   peak: { x: number; y: number } | null;
@@ -164,18 +168,20 @@ export function layoutChart(input: ChartInput): ChartLayout {
       'Z'
     : '';
 
-  // 실제 선(끝난 공연): 빈 값에서 끊고, 정시마다 흰 점
-  const actualPaths: string[] = [];
-  const actualDots: { x: number; y: number }[] = [];
-  if (input.actual) {
-    const a0 = clockToMinutes(input.actual.start);
+  // 실제 선(끝난 공연): 빈 값에서 끊어요. 환산 A 선에는 정시마다 흰 점, 환산 B 점선에는 점이 없어요.
+  const seriesPaths = (
+    series: { start: string; step_min: number; value: (number | null)[] },
+    dots: { x: number; y: number }[] | null,
+  ) => {
+    const paths: string[] = [];
+    const s0 = clockToMinutes(series.start);
     let segment: string[] = [];
     const flush = () => {
-      if (segment.length > 1) actualPaths.push(segment.join(''));
+      if (segment.length > 1) paths.push(segment.join(''));
       segment = [];
     };
-    input.actual.value.forEach((v, i) => {
-      const min = a0 + i * input.actual!.step_min;
+    series.value.forEach((v, i) => {
+      const min = s0 + i * series.step_min;
       if (v === null || !inRange(min)) {
         flush();
         return;
@@ -183,10 +189,15 @@ export function layoutChart(input: ChartInput): ChartLayout {
       const x = round1(xOf(min));
       const y = round1(yOf(v));
       segment.push(`${segment.length ? 'L' : 'M'}${x},${y}`);
-      if (min % ACTUAL_DOT_EVERY_MIN === 0) actualDots.push({ x, y });
+      if (dots && min % ACTUAL_DOT_EVERY_MIN === 0) dots.push({ x, y });
     });
     flush();
-  }
+    return paths;
+  };
+  const actualDots: { x: number; y: number }[] = [];
+  const actualPaths = input.actual ? seriesPaths(input.actual, actualDots) : [];
+  // B 선은 A 선이 있을 때만 그려요(채점을 마친 날)
+  const actualBPaths = input.actual && input.actualB ? seriesPaths(input.actualB, null) : [];
 
   const boxes: Box[] = [];
   const texts: TextItem[] = [];
@@ -362,6 +373,7 @@ export function layoutChart(input: ChartInput): ChartLayout {
     linePath,
     actualPaths,
     actualDots,
+    actualBPaths,
     thresholdY: round1(thresholdY),
     vlines,
     peak,
@@ -371,11 +383,16 @@ export function layoutChart(input: ChartInput): ChartLayout {
   };
 }
 
-/** svg aria-label: 핵심 숫자를 문장으로 (메모 4절 접근성). 실제 값이 있으면 실제 최대·퇴장 시작도 붙여요. */
+/** svg aria-label: 핵심 숫자를 문장으로 (메모 4절 접근성). 실제 값이 있으면 실제 최대·퇴장 시작도 붙여요.
+ *  환산 B 최대(peakB)가 있으면 실제 최대를 환산 A·B로 나눠 적어요. */
 export function chartAriaLabel(
   day: ForecastDay,
   nowText: string | null,
-  actual?: { peak: { time: string; value: number } | null; exitStart: string | null } | null,
+  actual?: {
+    peak: { time: string; value: number } | null;
+    exitStart: string | null;
+    peakB?: { time: string; value: number } | null;
+  } | null,
 ): string {
   const { busy, peak, exit_start } = day.summary;
   const parts: string[] = [];
@@ -389,7 +406,13 @@ export function chartAriaLabel(
   let label = `${day.label} ${title} 그래프. ${parts.join(', ')}.`;
   if (actual) {
     const a: string[] = [];
-    if (actual.peak) a.push(`${COPY.chart.legendActual} ${COPY.chart.peak} ${formatCount(actual.peak.value)}${COPY.unitCars}(${actual.peak.time})`);
+    const peakText = (p: { time: string; value: number }) => `${COPY.chart.peak} ${formatCount(p.value)}${COPY.unitCars}(${p.time})`;
+    if (actual.peakB) {
+      if (actual.peak) a.push(`${COPY.chart.legendActualA} ${peakText(actual.peak)}`);
+      a.push(`${COPY.chart.legendActualB} ${peakText(actual.peakB)}`);
+    } else if (actual.peak) {
+      a.push(`${COPY.chart.legendActual} ${peakText(actual.peak)}`);
+    }
     if (actual.exitStart) a.push(`${COPY.chart.legendActual} ${COPY.chart.exitStart} ${actual.exitStart}`);
     if (a.length) label += ` ${a.join(', ')}.`;
   }
