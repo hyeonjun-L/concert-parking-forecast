@@ -12,6 +12,7 @@
 # - 채점 스크립트(analysis/verify.py)의 함수를 그대로 불러 같은 계산을 해요. verify.py와 고정 파일은 읽기만 해요.
 # - 퇴장 창 끝(verify.DAYS[날짜]['END'])까지 실시간 자료가 모인 날만 판정을 채우고, 나머지 날은 pending으로 둬요.
 # - 실제 값은 환산 A(그날 새벽 보정) 기준이에요. 수준 지표는 환산 B 값도 actual_b에 같이 둬요.
+# - 그래프용으로 환산 B 10분 값(series_b)과 그 요약(summary_b)도 같이 둬요. 범위 적중률 B와 같은 식((실시간 − a) ÷ b)이에요.
 # - 공식 채점 기록은 따로 verify.py --save로 남겨요(forecast/verification_result_20261130.md). 이 파일은 그 화면용 사본이에요.
 # 표준 라이브러리만 씁니다. 서비스키를 쓰지 않습니다.
 import os, sys, json, hashlib, argparse, datetime as dt
@@ -142,11 +143,15 @@ def main():
         off = cal['off'].get(D)
         act = V.series(rt, D)
         values = [None if (act.get(m) is None or off is None) else int(round(act[m] - off)) for m in V.GRID]
+        # 환산 B(직선): 아래 범위 적중률 B와 같은 식. 직선식이 아직 없으면 null
+        values_b = [None if (act.get(m) is None or not lin) else int(round((act[m] - lin['a']) / lin['b'])) for m in V.GRID]
         done = last >= V.at(D, cfg['END'])
         r = R[D]
         day = dict(date=D, complete=done, offset=rnd(off),
                    series=dict(start='06:00', step_min=10, value=values),
                    summary=summary(values) if done else None,
+                   series_b=dict(start='06:00', step_min=10, value=values_b) if lin else None,
+                   summary_b=summary(values_b) if (done and lin) else None,
                    notes=list(r.get('notes', [])))
         days.append(day)
         applies = {k for k in KEYS if not (k == 'vs_institution' and cfg['inst'] is None)
@@ -185,7 +190,7 @@ def main():
 
     doc = dict(
         id=sid, version=main, method='A', generated_at=kst_now(), generator='analysis/export_actual.py',
-        note='실제 값은 실시간 주차대수를 그날 새벽 보정값으로 바꾼 값(환산 A)이에요. 공식 채점 기록은 %s 결과예요.' % record,
+        note='실제 값은 실시간 주차대수를 그날 새벽 보정값으로 바꾼 값(환산 A)이에요. series_b·summary_b는 직선 환산(환산 B) 값이에요. 공식 채점 기록은 %s 결과예요.' % record,
         source=dict(realtime='realtime/parking.csv', first=raw[0][0].strftime('%Y-%m-%dT%H:%M:00+09:00'),
                     last=raw[-1][0].strftime('%Y-%m-%dT%H:%M:00+09:00'), count=len(raw), clean_notes=notes,
                     counter_steps_fixed=len(steps), verify_sha256=sha(os.path.join(HERE, 'verify.py')),

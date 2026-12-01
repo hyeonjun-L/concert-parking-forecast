@@ -45,7 +45,7 @@ sh analysis/run_all.sh v2
 - `gateflow.py`: 공연일 문별(동2·남2·북2) 퇴장 비중과 빠지는 시간 → `spatial/gate_flows_2025.json`, 이번 주말 문별 퇴장 예보
 - `gate_venue.py`: 문별 흐름에 KOPIS 공연장별 판매 수를 붙인 결과 → `spatial/gate_venue_2025.json`
 - `other_lots.py`: 다른 주차장(남3문·남4문·서2문·서1문)의 공연일 기록 → `spatial/other_lots_2025.json`. 이미 있으면 덮어쓰지 않음(`--force`)
-- `export_actual.py`: 채점 결과를 화면용 파일로 내보냄 → `web/public/data/actual-<묶음>.json`(첫 묶음은 그대로, 12월 묶음은 `--set forecast/sets/<묶음>`). verify.py 함수를 그대로 불러 같은 계산을 하고, 퇴장 창 끝까지 자료가 모인 날만 판정을 채움. 다음에 `export_web.py`를 돌리면 meta·verification에 합쳐짐. `--out`으로 다른 곳에 시험 출력
+- `export_actual.py`: 채점 결과를 화면용 파일로 내보냄 → `web/public/data/actual-<묶음>.json`(첫 묶음은 그대로, 12월 묶음은 `--set forecast/sets/<묶음>`). verify.py 함수를 그대로 불러 같은 계산을 하고, 퇴장 창 끝까지 자료가 모인 날만 판정을 채움. 그래프용 환산 B 10분 값·요약(`series_b`·`summary_b`)도 같이 둠. 다음에 `export_web.py`를 돌리면 meta·verification에 합쳐짐. `--out`으로 다른 곳에 시험 출력
 - `export_web.py`: 화면 데이터. 첫 묶음과 `forecast/sets/`의 묶음을 모두 내보내고 `meta.sets`(날짜순)와 `meta.default_set`을 적음. 옛 칸 `meta.forecasts`는 첫 묶음만 둠
 - `build_basemap.py`: 지도 배경. OpenStreetMap 도형을 Overpass API로 한 번 받아(`spatial/basemap_osm_raw.json`) 지도 범위로 자르고 단순화해 `web/public/data/basemap.geojson`을 만듭니다. 표준 라이브러리만 씁니다. `python3 analysis/build_basemap.py`(받기+정리), `build`(받아 둔 원본으로 정리만, 네트워크 없음), `fetch --force`(다시 받기)
 

@@ -116,7 +116,7 @@
 - **만드는 법:** `python3 analysis/export_actual.py`(12월 묶음은 `--set forecast/sets/<묶음>`) 다음 `python3 analysis/export_web.py`. 시험할 때는 `python3 analysis/export_actual.py --out /tmp/actual.json`으로 다른 곳에 만들어 보세요(화면 데이터 폴더에 넣으면 다음 배포 때 그대로 공개돼요).
 - **날짜별로 채워져요:** 퇴장 창 끝(`exit_window_end`)까지 실시간 자료가 모인 날만 판정과 실제 값이 들어가고, 나머지 날은 `pending`이에요. 그래서 한동안 '금요일만 채점 끝, 토·일은 채점 전' 상태가 있을 수 있어요.
 - **`actual-<묶음>.json`** (생기면 `meta.sets[].actual`(첫 묶음은 `meta.forecasts[].actual`도)에 이름이 들어가요)
-  - 구조: `{ id, method: 'A', days: [{ date, complete, offset, series: { start: '06:00', step_min: 10, value: [121개, 없으면 null] }, summary, notes }], scores }`
+  - 구조: `{ id, method: 'A', days: [{ date, complete, offset, series: { start: '06:00', step_min: 10, value: [121개, 없으면 null] }, summary, series_b, summary_b, notes }], scores }`
   - `complete`: 그날 채점이 끝났는지예요. false인 날은 `summary`가 null이고 `series.value`는 지금까지의 값만 있어요.
   - `scores`: 판정 원본이에요. 화면은 `verification`에 합쳐진 값을 쓰면 돼요(아래).
   - `series.value`: 실시간 값을 A로 환산한 10분 값(정수)이에요. 채점(`analysis/verify.py`)과 같은 방법으로 만들어요.
@@ -124,6 +124,8 @@
     - 예보 `summary`와 같은 기준이에요. 12:00~23:50의 10분 값에서 가장 큰 값(같으면 이른 시각)이 `peak`, 2,000대 이상인 첫 시각부터 마지막 시각까지(끝 시각 포함)가 `busy`예요.
     - 빈 값은 건너뛰어요. 그 구간에 값이 하나도 없으면 `peak`도 null이에요.
     - 실제 퇴장 시작은 여기 없어요. `verification`의 `actual.exit_start`를 써요.
+  - `series_b`·`summary_b`: 같은 날을 환산 B(직선, `(실시간 − a) ÷ b`)로 바꾼 10분 값과 그 요약이에요. 형식은 `series`·`summary`와 같고, 공식 채점의 범위 적중률 B와 같은 식이에요. 직선식이 없거나 예전 파일이면 없어요(null).
+    - 화면: 끝난 공연 그래프에 B를 점선으로 함께 그리고, 그래프 아래 비교표의 실제 칸(최대·붐비는 시간)에 'A …'·'B …' 두 줄로 적어요. 없으면 예전처럼 A 한 줄이에요(`components/chart/compareRows.ts`).
 - **`verification-<묶음>.json`**
   - `verdicts[지표][날짜]`: `correct`·`split`·`wrong`·`void`. 해당 없는 칸은 지금처럼 null이에요.
     - 채점 스크립트 판정과의 대응: 맞음·우리가 나음 → `correct`, 환산에 따라 다름 → `split`, 틀림·기관이 나음 → `wrong`, 자료 없음·무효 → `void`.
