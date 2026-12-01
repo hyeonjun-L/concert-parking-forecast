@@ -17,6 +17,8 @@ __pycache__/
 *.pyc
 node_modules/
 dist/
+# Word가 문서를 열 때 만드는 잠금 파일
+~$*
 
 # 기관 누리집 페이지 원문 사본 (숫자는 realtime/kspo_forecast.csv에 따로 저장)
 realtime/forecast_html/
