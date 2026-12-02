@@ -113,6 +113,7 @@
   - 지금 시각을 10분 단위로 내린 칸의 예보 80% 범위(`series.lo`~`series.hi`)와 비교해요.
   - 환산 A는 `/api/now`의 `value`, 환산 B는 `(raw − conversion_b.a) ÷ conversion_b.b`예요. 둘 다 범위 아래면 below, 둘 다 위면 above예요. 하나만 벗어나면 안내하지 않아요(채점의 '환산에 따라 다름'과 같은 생각).
   - `?now=`로 고정한 시각에도 같은 규칙을 써요(`/api/now?at=`가 그 시각 값을 줘요).
+  - `conversion_b`의 a는 화면이 받는 실시간 값(계수기 변동을 되돌리지 않은 값) 기준이에요. 채점의 직선식 B보다 앞서 생긴 계수기 변동만큼 옮겨 두고, 원래 값은 `scoring_a`, 옮긴 양은 `step_shift`에 적어요(`analysis/export_web.py`).
 - **문구(`meta.realtime.deviation.copy`):** pre는 `below_pre`·`above_pre`, exit는 `above_exit`·`below_exit`. 그 아래 `detail`(값·범위·시각, 천 단위 쉼표)과 `fixed`를 작게 적어요.
 - **자리:** 답 카드 큰 카드(AnswerHero) 맨 아래 한 줄이에요. 정보 아이콘과 `text-body2` 13/19, 바탕 `surface-soft`, 모서리 12. 색만으로 뜻을 전하지 않게 문장으로 적어요. 그래프에는 지금 선 위에 실제 값 점(검정, r 3.5, 흰 테 1.5)을 찍으면 더 좋아요(선택).
 

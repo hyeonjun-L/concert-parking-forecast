@@ -4,7 +4,7 @@
 # 묶음: 첫 묶음(2026-11-27_29, forecast/ 바로 아래 파일)과 forecast/sets/<묶음>/ 폴더의 묶음을 모두 내보내요.
 #   묶음마다 forecast-<묶음>.json, verification-<묶음>.json을 쓰고, meta.sets에 날짜순으로 적어요.
 #   meta.forecasts는 지금 화면이 읽는 첫 묶음 하나만 그대로 둬요(화면이 meta.sets로 바꾸면 없앨 예정).
-import os, sys, json, csv, hashlib, re, datetime as dt
+import os, sys, json, csv, hashlib, re, statistics, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); PROJ = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import verify as V                      # 불러오기만 함(실행·저장 없음)
@@ -302,8 +302,48 @@ other_lots = dict(
                  '요금은 본 주차장과 같아요(소형 10분당 600원, 하루 최대 20,000원).')))
 
 # ---------- 5) 메타 ----------
+# 화면의 /api/now는 기관 실시간 값을 그대로 받아요(계수기 변동을 되돌리지 않아요).
+# 채점은 고정 규칙(verify.clean)으로 변동을 되돌린 값으로 보정값 A와 직선식 B를 내요(예: 12-01 11:20 -601대).
+# 그래서 화면에 넘기는 직선식 B는 a를 그 전에 생긴 변동만큼 옮기고, 기관 숫자와의 차이 문구도 되돌리지 않은 값으로 적어요.
+ANCHORS = {'평일': 167, '토': 145, '일·휴일': 125}
+_RAW = V.load_realtime()
+_STEPS = V.clean(_RAW, True)[2]                  # [(시각, 변동 대수)]
+_NOW_KST = dt.datetime.utcnow() + dt.timedelta(hours=9)
+
+
+def step_sum(before):
+    """before(한국 시각) 전에 생긴 계수기 변동의 합. 그 뒤 실시간 값 = 변동을 되돌린 값 + 이 합"""
+    return sum(d for t, d in _STEPS if t < before)
+
+
+def screen_b(lb, before, label):
+    """채점의 직선식 B(실시간 = a + b × 기록 기준)를 화면이 받는 실시간 값에 맞게 옮겨요. b는 그대로예요."""
+    if not lb:
+        return None
+    s = step_sum(before)
+    out = dict(a=round(lb['a'] + s, 1), b=lb['b'], formula='(실시간 값 − a) ÷ b',
+               note='%s 채점의 직선식 B(실시간 = %s + %s × 기록 기준)예요.' % (label, lb['a'], lb['b']))
+    if s:
+        out.update(scoring_a=lb['a'], step_shift=s)
+        out['note'] += ' 그 전에 생긴 계수기 변동(%+d대)만큼 a를 옮겨, 화면이 받는 실시간 값에 맞췄어요.' % s
+    return out
+
+
+def latest_gap():
+    """가장 최근 새벽(03~05시 값 12개 이상) 실시간 중앙값 − 그날 새벽 기준값. 변동을 되돌리지 않은 값, 100대 단위"""
+    by_day = {}
+    for t, v in V.clean(_RAW, False)[0].items():
+        if 3 <= t.hour < 5:
+            by_day.setdefault(t.date(), []).append(v)
+    for d in sorted(by_day, reverse=True):
+        if len(by_day[d]) >= 12:
+            kind = '토' if d.weekday() == 5 else ('일·휴일' if d.weekday() == 6 else '평일')
+            return int(round((statistics.median(by_day[d]) - ANCHORS[kind]) / 100.0) * 100)
+    return None
+
+
 _offs = [c['offset_a'] for c in cal]
-_GAP = int(round(sum(_offs) / len(_offs) / 100.0) * 100) if _offs else 900   # 기관 숫자와 기록 기준의 차이(새벽 보정값 평균)
+_GAP = latest_gap() or (int(round(sum(_offs) / len(_offs) / 100.0) * 100) if _offs else 900)   # 기관 숫자와 기록 기준의 차이
 VFEAT = {'KSPO DOME(올림픽체조경기장)': 'kspo', '올림픽홀': 'olympic_hall',
          '티켓링크 라이브 아레나(핸드볼경기장)': 'handball', '우리금융아트홀(올림픽역도경기장)': 'woori'}
 # 화면에 쓰는 이름과 구역 표시(featured 4곳). 다른 곳은 CSV 값을 그대로 씁니다
@@ -330,7 +370,7 @@ for _c in sorted(CTX, key=lambda c: c['fj']['summary'][0]['date']):
         actual=_c['actual'] if os.path.exists(os.path.join(OUT, _c['actual'])) else None,
         status='upcoming' if _svc < _ds[0] else ('live' if _svc <= _ds[-1] else 'ended'),
         graded_days=_v.get('graded_days') or [],
-        conversion_b=(dict(a=_lb['a'], b=_lb['b'], formula='(실시간 값 − a) ÷ b') if _lb else None)))
+        conversion_b=screen_b(_lb, dt.datetime.fromisoformat(_ds[0]), _c['label'])))
 _live = [x for x in SETS_META if x['status'] == 'live']
 _next = [x for x in SETS_META if x['status'] == 'upcoming']
 DEFAULT_SET = (_live or _next or SETS_META[-1:])[0]['id']
@@ -341,9 +381,9 @@ meta = dict(
     sets=SETS_META, default_set=DEFAULT_SET,
     venues=[venue_row(r) for r in vcsv],
     realtime=dict(endpoint='/api/now', conversion='A(덧셈): 지금 실시간 값 − (그날 03~05시 실시간 중앙값 − 새벽 기준값)',
-                  anchors={'평일': 167, '토': 145, '일·휴일': 125},
-                  conversion_b=(dict(a=mb_legacy['a'], b=mb_legacy['b'], formula='(실시간 값 − a) ÷ b',
-                                     note='공연이 없던 11/25 20:20~11/27 05:00 자료로 맞춘 직선식이에요. 채점의 환산 B와 같아요.') if mb_legacy else None),
+                  anchors=ANCHORS,
+                  # 묶음에 직선식 B가 아직 없을 때 써요(지금 실시간 값에 맞게 옮긴 11/27~29 값)
+                  conversion_b=screen_b(mb_legacy, _NOW_KST, '2026-11-27(금)~29(일)'),
                   explain=('기관 누리집의 실시간 주차대수와 입출차 기록은 세는 기준이 달라 약 {:,}대 차이가 나요. '
                            '그날 새벽(03~05시) 값으로 맞춰 예보와 같은 기준으로 바꿔 보여 드려요.').format(_GAP),
                   deviation=dict(
