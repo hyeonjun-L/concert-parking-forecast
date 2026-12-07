@@ -2,11 +2,12 @@
  "id": "2026-12-04_06",
  "version": "v3",
  "method": "A",
- "generated_at": "2026-12-07T05:21:48+09:00",
+ "generated_at": "2026-12-07T11:10:28+09:00",
  "generator": "analysis/export_actual.py",
  "note": "실제 값은 실시간 주차대수를 그날 새벽 보정값으로 바꾼 값(환산 A)이에요. series_b·summary_b는 직선 환산(환산 B) 값이에요. 공식 채점 기록은 analysis/verify_set.py --save 결과예요.",
  "source": {
-  "realtime": "realtime/parking.csv",
+  "realtime": "raw/d1/used_20261207/parking.csv",
+  "data_note": "forecast/sets/2026-12-04_06/data_note.md",
   "first": "2026-11-25T20:20:00+09:00",
   "last": "2026-12-07T05:20:00+09:00",
   "count": 3277,
@@ -874,7 +875,7 @@
   }
  ],
  "scores": {
-  "graded_at": "2026-12-07T05:21:48+09:00",
+  "graded_at": "2026-12-07T11:10:28+09:00",
   "complete_days": [
    "2026-12-04",
    "2026-12-05",

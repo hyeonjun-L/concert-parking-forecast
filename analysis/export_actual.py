@@ -114,9 +114,11 @@ def main():
         sdir, plan, _, _, _ = VS.prepare(a.set)
         sid, main = plan['set_id'], V.VERSIONS[0]
         fc_csv, record = os.path.join(sdir, 'forecast_%s.csv' % main), 'analysis/verify_set.py --save'
+        note_path = os.path.join(sdir, 'data_note.md')   # 실시간 자료를 바꿔 채점했으면 그 기록
     else:
         sid, main = SET, 'v2'
         fc_csv, record = os.path.join(V.FCDIR, 'forecast_%s_v2.csv' % SET), 'verify.py --save'
+        note_path = None
     a.out = a.out or os.path.join(DATA_DIR, 'actual-%s.json' % sid)
 
     fcs = {v: V.load_forecast(v)[0] for v in V.VERSIONS}
@@ -191,7 +193,10 @@ def main():
     doc = dict(
         id=sid, version=main, method='A', generated_at=kst_now(), generator='analysis/export_actual.py',
         note='실제 값은 실시간 주차대수를 그날 새벽 보정값으로 바꾼 값(환산 A)이에요. series_b·summary_b는 직선 환산(환산 B) 값이에요. 공식 채점 기록은 %s 결과예요.' % record,
-        source=dict(realtime='realtime/parking.csv', first=raw[0][0].strftime('%Y-%m-%dT%H:%M:00+09:00'),
+        # 실제로 읽은 파일(analysis/with_realtime.py로 폴더를 바꿨으면 그 폴더)
+        source=dict(realtime=os.path.relpath(os.path.join(V.RTDIR, 'parking.csv'), PROJ),
+                    data_note=os.path.relpath(note_path, PROJ) if note_path and os.path.exists(note_path) else None,
+                    first=raw[0][0].strftime('%Y-%m-%dT%H:%M:00+09:00'),
                     last=raw[-1][0].strftime('%Y-%m-%dT%H:%M:00+09:00'), count=len(raw), clean_notes=notes,
                     counter_steps_fixed=len(steps), verify_sha256=sha(os.path.join(HERE, 'verify.py')),
                     forecast_sha256=sha(fc_csv)),
