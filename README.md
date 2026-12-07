@@ -56,7 +56,7 @@
 ## 다시 만들기
 - 서비스키는 저장소에 없어요. 키가 필요한 스크립트는 환경 변수로 받아요: `KEY_INOUT`(`fetch-inout.mjs`), `KEY_KOPIS`(`fetch-kopis.mjs`), `KEY_REALTIME`(`collect-realtime.mjs`, Worker)
 - 원본 받기: `node fetch-inout.mjs`, `node fetch-kopis.mjs` (원본 `raw/`는 용량이 커서 올리지 않았어요. 받은 범위가 다르면 결과가 조금 달라질 수 있어요)
-- 실시간 수집: `KEY_REALTIME=... node collect-realtime.mjs`
+- 실시간 수집: `KEY_REALTIME=... node collect-realtime.mjs` (Mac에서 계속 돌릴 때는 키를 `web/.dev.vars`에 두고 `./collector-agent.sh install`)
 - 실시간 기록 내려받기: Worker가 5분마다 D1에 남긴 값(2026-11-27 14:50부터)을 `realtime/parking.csv`와 같은 열의 CSV로 받아요. 한국 날짜로 한 번에 10일까지예요.
   - 예: `curl 'https://concert-parking-forecast.isohex.workers.dev/api/history?from=2026-11-27&to=2026-11-30'`
   - 로컬 수집기보다 약 50초 늦게 받아서 칸마다 평균 3.6대 달라요(치우침 없음). 11/27~12/2 1,274칸 중 3칸은 시간 초과로 비었어요.
