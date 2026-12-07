@@ -1,11 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import verificationJson from '../../public/data/verification-2026-11-27_29.json';
-import upcomingJson from '../../public/data/verification-2026-12-04_06.json';
+import setJson from '../../public/data/verification-2026-12-04_06.json';
 import type { VerificationFile } from '../data/types';
 import { actualCell, coreTally, coveragePercent, forecastCell, formatFixedAt, formatWindow, scoringDone, versionsLine, vsSentence } from './verification';
 
 const verification = verificationJson as unknown as VerificationFile;
-const upcoming = upcomingJson as unknown as VerificationFile;
+// 공연 전 묶음: 실제 묶음 파일에서 판정만 '채점 전'으로 되돌려요(해당 없음 null은 그대로). 묶음이 채점돼도 테스트가 그대로 돌아요.
+const scoredSet = setJson as unknown as VerificationFile;
+const upcoming: VerificationFile = {
+  ...scoredSet,
+  verdicts: Object.fromEntries(
+    Object.entries(scoredSet.verdicts).map(([k, byDate]) => [
+      k,
+      Object.fromEntries(Object.entries(byDate).map(([d, v]) => [d, v === null ? null : 'pending'])),
+    ]),
+  ) as VerificationFile['verdicts'],
+};
 
 describe('표기', () => {
   it('시간대: 17:00~21:00 → 17~21시', () => {
