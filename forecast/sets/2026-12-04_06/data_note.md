@@ -38,3 +38,4 @@ python3 analysis/with_realtime.py raw/d1/filled analysis/woori_check.py
 ```
 
 ## 채점에 쓴 사본
+- 2026-12-07 05:21: `realtime/parking.csv` 3,308줄(sha256 `b73645943cb4dd399aecee720e54babde918c9c1165dafd9803cd01fa72b4cf1`)에 D1 867칸을 채워 `raw/d1/filled/parking.csv` 4,175줄(sha256 `36cd9e9995b94a712a694e3e2e6372f98eb25c0d4844043e459f740b0d4397ef`)을 만들어 채점했어요. 같은 파일을 `raw/d1/used_20261207/`에 따로 남겼어요(저장소 밖).
