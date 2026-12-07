@@ -1,7 +1,7 @@
 {
  "service": "공연일 주차 예보",
  "description": "올림픽공원 공연 날, 주차장이 언제 차고 언제 빠지는지 알려 드려요",
- "generated_at": "2026-12-02T11:35:59+09:00",
+ "generated_at": "2026-12-07T05:21:48+09:00",
  "forecasts": [
   {
    "id": "2026-11-27_29",
@@ -66,9 +66,13 @@
    "short_hash": "7d19b050…b40de",
    "forecast": "forecast-2026-12-04_06.json",
    "verification": "verification-2026-12-04_06.json",
-   "actual": null,
-   "status": "upcoming",
-   "graded_days": [],
+   "actual": "actual-2026-12-04_06.json",
+   "status": "ended",
+   "graded_days": [
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06"
+   ],
    "conversion_b": {
     "a": 331.3,
     "b": 0.8927,
@@ -125,7 +129,7 @@
    "conversion_b": null
   }
  ],
- "default_set": "2026-12-04_06",
+ "default_set": "2026-12-12_13",
  "venues": [
   {
    "key": null,

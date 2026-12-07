@@ -3,7 +3,7 @@
  "label": "2026-12-12(토)~13(일)",
  "version": "v4",
  "fixed_at": "2026-12-02T00:06:47+09:00",
- "generated_at": "2026-12-02T11:35:59+09:00",
+ "generated_at": "2026-12-07T05:21:48+09:00",
  "generator": "analysis/export_web.py",
  "unit": "예상 주차대수: 입출차 기록으로 복원한, 그 시각 본 주차장(동2·남2·북2문) 안에 있는 차 수",
  "chart": {
@@ -544,10 +544,13 @@
    "institution_forecast": {
     "from": "17:00",
     "to": "21:00",
-    "percent": null,
-    "capacity": null,
-    "captured_at": null,
-    "note": "기관 예보가 아직 없어요. 공연 며칠 전부터 누리집에 나와요."
+    "percent": [
+     107.0,
+     131.0
+    ],
+    "capacity": 2200,
+    "captured_at": "2026-12-07T05:00:00+09:00",
+    "note": "30분 간격 107~131%"
    },
    "exit_window_end": "00:10(다음 날)"
   },
@@ -1074,10 +1077,13 @@
    "institution_forecast": {
     "from": "16:00",
     "to": "20:00",
-    "percent": null,
-    "capacity": null,
-    "captured_at": null,
-    "note": "기관 예보가 아직 없어요. 공연 며칠 전부터 누리집에 나와요."
+    "percent": [
+     107.0,
+     131.0
+    ],
+    "capacity": 2200,
+    "captured_at": "2026-12-07T05:00:00+09:00",
+    "note": "30분 간격 107~131%"
    },
    "exit_window_end": "23:10"
   }
