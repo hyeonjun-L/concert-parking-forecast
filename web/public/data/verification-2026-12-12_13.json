@@ -1,7 +1,7 @@
 {
  "id": "2026-12-12_13",
  "version": "v4",
- "generated_at": "2026-12-07T11:10:28+09:00",
+ "generated_at": "2026-12-09T11:30:13+09:00",
  "lock": {
   "fixed_at": "2026-12-02T00:06:47+09:00",
   "plan": "forecast/sets/2026-12-12_13/plan.md",
@@ -75,9 +75,14 @@
   ]
  },
  "calibration": {
-  "saved": null,
+  "saved": "forecast/sets/2026-12-12_13/calibration.md",
   "days": [],
-  "linear_b": null
+  "linear_b": {
+   "a": 990.6,
+   "b": 0.9059,
+   "n": 196,
+   "resid_sd": 61
+  }
  },
  "judge_rule": "실시간 값을 두 방법(A: 새벽 값으로 맞춘 덧셈, B: 공연 없는 날로 맞춘 직선)으로 바꿔, 둘 다 기준 안이면 맞음, 하나만이면 환산에 따라 다름, 둘 다 밖이면 틀림",
  "verdict_kinds": {
