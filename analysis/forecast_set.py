@@ -14,6 +14,7 @@
 #   범위에 더할 오차(sigma_add, 대). 고정한 schedule.json은 고치지 않아요.
 # - v4부터도 같아요(fixes_v4.json …). 고침 파일에 add_shows가 있으면 예보를 고정한 뒤 일정표에서 확인한 공연을
 #   그 판에만 더해요(schedule.json은 그대로, 더한 공연은 events에 added_in으로 표시).
+#   add_shows 항목에 replaces(공연 이름)가 있으면 schedule.json의 그 '따로 안 더함' 항목을 그 판 공연 목록에서 빼요(연말 묶음 우리금융아트홀).
 # - 이미 있는 예보 파일은 덮어쓰지 않아요. 고정한 뒤에는 바꾸지 않기 위해서예요.
 # - forecast/의 기존 파일, analysis/verify.py, realtime/, raw/는 읽기만 해요. 서비스키를 쓰지 않아요.
 import os, re, sys, json, csv, hashlib, argparse, pickle, datetime as dt
@@ -100,7 +101,7 @@ def build(sched, ver, fix=None):
     shift = int(fix.get('arrival_shift_min', 0))     # 도착 곡선만 늦춤(분). 퇴장 곡선은 그대로
     base_adj = fix.get('base_adjust', {})            # {요일형: [[from분, to분, 대수], ...]} 바탕 곡선 구간 조정
     sig_add = float(fix.get('sigma_add', 0))         # 범위에 더할 오차(대, 제곱해 더함)
-    ix = lambda m: (m - T0) // 10
+    ix = lambda m: min((m - T0) // 10, len(TG) - 1)   # 다음 날 02:00(격자 끝)을 넘는 시각은 끝 값으로(12/31 자정 넘어 퇴장)
     r0 = lambda v: int(round(float(v)))
     GF = json.load(open(os.path.join(PROJ, 'spatial', 'gate_flows_2025.json'), encoding='utf-8'))
     co, cm = GF['exit_share_vs_wave'], GF['clear_min_median']
@@ -140,7 +141,8 @@ def build(sched, ver, fix=None):
         Xm = evs[0][2]; kx = ix(Xm)
         summary.append(dict(date=D, peak_time=tt(TG[p]), peak_mid=r0(C[p]), peak_lo80=r0(lo[p]), peak_hi80=r0(hi[p]),
                             above_2000=[above[0], above[-1]] if above else None, exit_start=tt(Xm),
-                            at_exit_start=r0(C[kx]), after_30min=r0(C[kx + 3]), after_60min=r0(C[kx + 6]), after_90min=r0(C[kx + 9]),
+                            at_exit_start=r0(C[kx]), after_30min=r0(C[min(kx + 3, len(C) - 1)]), after_60min=r0(C[min(kx + 6, len(C) - 1)]),
+                            after_90min=r0(C[min(kx + 9, len(C) - 1)]),
                             main_show=evs[0][0], other_exits=[dict(show=e[0], exit_start=tt(e[2])) for e in evs[1:]]))
         iso = lambda m: '%sT%s:00+09:00' % ((dt.date.fromisoformat(D) + dt.timedelta(days=int(m) // 1440)).isoformat(), tt(m)[:5])
         series.append(dict(date=D, target_kst=[iso(m) for m in TG], base=[r0(v) for v in B], event=[r0(v) for v in E],
@@ -181,8 +183,9 @@ def main():
     if ver != 'v2' and not fix:
         sys.exit('fixes_%s.json(또는 schedule.json의 "%s")에 고침이 없어 %s를 만들지 않았어요.' % (ver, ver, ver))
     added = (fix or {}).get('add_shows') or []
-    if added:   # 고정 뒤 일정표에서 확인한 공연: schedule.json은 그대로 두고 이 판에만 더함
-        sched = dict(sched, shows=sched['shows'] + [dict(x, added_in=ver) for x in added])
+    if added:   # 고정 뒤 일정표에서 확인한 공연, 또는 따로 더하지 않던 공연을 이 판에서 더함: schedule.json은 그대로 두고 이 판에만 더함
+        gone = {x['replaces'] for x in added if x.get('replaces')}   # 더한 공연이 대신하는 schedule.json의 '따로 안 더함' 항목은 이 판 공연 목록에서 뺌
+        sched = dict(sched, shows=[s for s in sched['shows'] if s['name'] not in gone] + [dict(x, added_in=ver) for x in added])
     pc, pj, pg = (os.path.join(sdir, 'forecast_%s.csv' % ver), os.path.join(sdir, 'forecast_%s.json' % ver),
                   os.path.join(sdir, 'gates_%s.json' % ver))
     for p in (pc, pj, pg):

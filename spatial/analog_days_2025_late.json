@@ -1,0 +1,100 @@
+{
+ "title": "같은 가수의 2025년 올림픽공원 공연일(연말 묶음용): 공연 차량과 퇴장 시각(입출차 기록)",
+ "created_at_kst": "2026-12-18T01:07:56+09:00",
+ "method": "analysis/analog_days.py와 같음(spatial/analog_days_2025.json의 method 참고)",
+ "not_measurable": "2025년 입출차 기록이 2025-12-07까지라 성시경(2025-12-25~28 KSPO DOME)은 잴 수 없음. 박진영·크러쉬·최현우는 2025년 기록 기간에 올림픽공원 공연이 없음",
+ "artists": [
+  {
+   "artist": "THE BOYZ",
+   "show": "THE BOYZ〈THE BLAZE〉WORLD TOUR in SEOUL",
+   "hall": "KSPO DOME",
+   "start_source": [
+    "차량·공연·날씨 연계 데이터 공연 시간대(8/8 18시~, 8/9 16시~, 8/10 15시~)가 시작 1시간 전부터 적힘(DAY6 2025-05-09·10, 다비치 2025-01-19로 확인)",
+    "8/10 오후 4시 예정 → 폭발물 허위 신고로 오후 6시 시작: https://www.wikitree.co.kr/articles/1072196 , https://kpopjuice.com/en/article/cade483a14a3329c8e58b0addf20f2b1"
+   ],
+   "note": "KSPO DOME 3회. 8/9·10은 핸드볼경기장(10CM)·올림픽홀(강다니엘) 공연이 같은 날 있어 공연 차량이 섞임. 8/10은 시작이 2시간 늦어진 날",
+   "days": [
+    {
+     "date": "2025-08-08",
+     "dow": "금",
+     "start": "19:00",
+     "exit_start": "21:50",
+     "gap_min": 170,
+     "peak_time": "15:00",
+     "peak_cars": 1486,
+     "wave_cars": 766,
+     "background": 421,
+     "event_cars": 345,
+     "sample_share": 0.221,
+     "sampled_records": 169,
+     "background_rule": "공연 없는 평일 55일(같은 달 ±1개월)",
+     "kopis_hall_tickets": 7541,
+     "kopis_all_tickets": 8149,
+     "kopis_other_halls": {
+      "뮤즈라이브": 120,
+      "우리금융아트홀": 488
+     },
+     "cars_per_100_hall": 4.6,
+     "cars_per_100_all": 4.2
+    },
+    {
+     "date": "2025-08-09",
+     "dow": "토",
+     "start": "17:00",
+     "exit_start": "20:30",
+     "gap_min": 210,
+     "peak_time": "17:00",
+     "peak_cars": 1808,
+     "wave_cars": 1160,
+     "background": 214,
+     "event_cars": 946,
+     "sample_share": 0.221,
+     "sampled_records": 256,
+     "background_rule": "공연 없는 주말 2025-02-22·23",
+     "kopis_hall_tickets": 6933,
+     "kopis_all_tickets": 13606,
+     "kopis_other_halls": {
+      "티켓링크 라이브 아레나": 3260,
+      "올림픽홀": 2232,
+      "뮤즈라이브": 158,
+      "우리금융아트홀": 1023
+     },
+     "cars_per_100_hall": 13.6,
+     "cars_per_100_all": 7.0
+    },
+    {
+     "date": "2025-08-10",
+     "dow": "일",
+     "start": "18:00",
+     "exit_start": "21:40",
+     "gap_min": 220,
+     "peak_time": "16:30",
+     "peak_cars": 1554,
+     "wave_cars": 621,
+     "background": 110,
+     "event_cars": 511,
+     "sample_share": 0.221,
+     "sampled_records": 137,
+     "background_rule": "공연 없는 주말 2025-02-22·23",
+     "kopis_hall_tickets": 8513,
+     "kopis_all_tickets": 15187,
+     "kopis_other_halls": {
+      "티켓링크 라이브 아레나": 3205,
+      "올림픽홀": 2243,
+      "뮤즈라이브": 106,
+      "우리금융아트홀": 1120
+     },
+     "cars_per_100_hall": 6.0,
+     "cars_per_100_all": 3.4
+    }
+   ],
+   "summary": {
+    "days": 3,
+    "gap_min_median": 210.0,
+    "event_cars_median": 511.0,
+    "cars_per_100_hall_median": 6.0,
+    "cars_per_100_all_median": 4.2
+   }
+  }
+ ]
+}

@@ -83,8 +83,11 @@ def make_plan(sched):
         t = '%sT%s:00+09:00' % (D, clock(st))
         first = t if first is None or t < first else first
     d0 = dt.date.fromisoformat(dates[0])
-    thu = d0 - dt.timedelta(days=(d0.weekday() - 3) % 7 or 7)        # 첫날 앞의 목요일
-    fri = next((D for D in dates if dt.date.fromisoformat(D).weekday() == 4), None)
+    ov = sched.get('plan') or {}     # 묶음별 예외(schedule.json의 plan): 대조 평일·금요일 비교·첫 공연 시각
+    thu = dt.date.fromisoformat(ov['thu']) if ov.get('thu') else d0 - dt.timedelta(days=(d0.weekday() - 3) % 7 or 7)   # 첫날 앞의 목요일
+    fri = ov['fri'] if 'fri' in ov else next((D for D in dates if dt.date.fromisoformat(D).weekday() == 4), None)
+    if ov.get('first_show'):
+        first = ov['first_show']
     last = dt.date.fromisoformat(dates[-1])
     chain = [(thu + dt.timedelta(days=i)).isoformat() for i in range((last - thu).days + 2)]
     anchor = {D: {'wd': 167, 'sat': 145, 'sun': 125}[kind(D)] for D in chain}
@@ -99,8 +102,8 @@ def make_plan(sched):
                 days=days,
                 rules=dict(S_X='그날 공연 차량이 가장 많은 공연(예보의 주 공연)의 시작과 가정한 퇴장 시작',
                            END='max(X + 190분, 그날 가장 늦은 공연의 퇴장 시작 + 140분), 다음 날 02:00을 넘지 않게',
-                           inst='토·일만 S − 60분 ~ S + 180분. 금요일은 기관 예보가 없어 해당 없음',
-                           thu='묶음 첫날 앞의 목요일(공연은 우리금융아트홀 19:30 한 곳뿐)',
+                           inst='토·일·휴일만 S − 60분 ~ S + 180분. 휴일이 아닌 금요일은 기관 예보가 없어 해당 없음',
+                           thu=ov.get('why') or '묶음 첫날 앞의 목요일(공연은 우리금융아트홀 19:30 한 곳뿐)',
                            fit='묶음 주 월요일 20:20 ~ 수요일 05:00(공연 없는 기간, 11/27~29와 같은 길이)',
                            versions='같은 폴더 forecast_v*.csv 중 JSON의 created_at_kst가 first_show_kst 전인 판을 모두 채점. 가장 높은 판이 주 예보'))
 
@@ -137,7 +140,7 @@ def plan_md(plan, sdir, versions, ftable, ftable_text):
           '- **새벽 기준값:** ' + ', '.join('%s %d대' % (name(D), P['anchor'][D]) for D in P['chain']) + ' (평일 167, 토 145, 일 125).',
           '- **환산 B 맞추는 기간:** %s ~ %s 전(공연 없는 월요일 밤~수요일 새벽, 11/27~29와 같은 32시간 40분). 수·목·금 19:30에는 우리금융아트홀 공연이 있어 월·화로 옮겼습니다.'
           % (P['fit_from'].replace('T', ' '), P['fit_to'].replace('T', ' ')),
-          '- **대조 평일:** %s(목). %s' % (P['thu'], '금요일(%s) 금−목 비교와 0번 점검에 씁니다.' % P['fri'] if P['fri'] else '금요일이 없어 0번 점검에만 씁니다.'),
+          '- **대조 평일:** %s %s. %s' % (P['thu'], name(P['thu'])[-3:], '금요일(%s) 금−목 비교와 0번 점검에 씁니다.' % P['fri'] if P['fri'] else '금−목 비교는 하지 않고 0번 점검에만 씁니다. ' + P['rules']['thu']),
           '', '## 3. 핵심 결과 (주 예보로 판정)', '',
           '| 핵심 결과 | 지표 | ' + ' | '.join(H) + ' | 기준 |', '|---|---|' + '---|' * len(H) + '---|',
           '| ① 언제 빠지나 | 퇴장 시작 시각 | ' + ' | '.join(clock(ftable[D]['exit']) for D in Ds) + ' | ±20분 |',
@@ -165,8 +168,13 @@ def plan_md(plan, sdir, versions, ftable, ftable_text):
           '', '## 6. 자료 처리 규칙', '', '- `forecast/verification_plan.md` 6장과 같습니다(중복·이상값·계수기 변동·빈 구간·새벽 바닥·포화 의심·공연 변경·날씨).',
           '', '## 7. 알려진 한계', '',
           '- `forecast/verification_plan.md` 7장의 한계(정답지가 실시간 값뿐, 새벽 기준값 오차 등)가 그대로 있습니다.',
-          '- 대조 평일(목)과 금요일 19:30에 우리금융아트홀 공연(최현우 LEGACY)이 있습니다. 금−목 비교에서는 서로 지워지지만 0번 점검의 18~24시 값은 조금 높게 나올 수 있습니다.',
+          ('- 대조 평일(목)과 금요일 19:30에 우리금융아트홀 공연(최현우 LEGACY)이 있습니다. 금−목 비교에서는 서로 지워지지만 0번 점검의 18~24시 값은 조금 높게 나올 수 있습니다.'
+           if P['fri'] else '- 대조 평일(%s) 19:30에 우리금융아트홀 공연(최현우 LEGACY)이 있어 0번 점검의 18~24시 값은 조금 높게 나올 수 있습니다.' % name(P['thu'])),
           '- 11/28(토) 낮에 예보가 실제보다 높았습니다(v2 방법). 이 묶음의 v2는 같은 방법이라 같은 쪽으로 틀릴 수 있고, 고친 판(v3)을 함께 채점해 비교합니다.']
+    hol = [D for D in Ds if D in HOLIDAYS]
+    if hol:
+        L.append('- %s: 휴일이라 일요일처럼 봅니다(새벽 기준값 125대, 예보 바탕 곡선 일요일, 공연 차량 수로 판정, 기관 예보 비교 창).'
+                 % ', '.join(P['days'][D]['name'] for D in hol))
     for D in Ds:
         if P['days'][D]['other_exits']:
             L.append('- %s: 같은 날 %s 공연의 퇴장도 함께 들어 있어 퇴장 시작 시각은 가장 큰 물결(주 공연) 기준입니다.'
