@@ -60,6 +60,8 @@ export const COPY = {
     preSuffix: '부터 붐벼요',
     preLine: (to: string, threshold: string, peak: string, peakTime: string) =>
       `${to}까지 ${threshold}대 이상 · 최대 ${peak}대(${peakTime})`,
+    preCalmSuffix: '대까지 차요',
+    preCalmLine: (threshold: string, peakTime: string) => `${threshold}대를 넘지 않을 것 같아요 · 가장 많은 때 ${peakTime}`,
     exitQuestion: '지금 나가면 얼마나 남아요?',
     exitAfter: (minutes: number) => `· ${minutes}분 뒤`,
     exitLine: (exitStart: string) => `퇴장은 ${exitStart}에 시작했어요 · 남는 차 예상`,

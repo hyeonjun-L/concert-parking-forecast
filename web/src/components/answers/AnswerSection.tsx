@@ -51,7 +51,7 @@ function PreHero({ day, chip, threshold, deviation }: { day: ForecastDay; chip: 
   return (
     <article className={styles.hero}>
       <Head question={COPY.answers.preQuestion} chip={chip} />
-      {busy && (
+      {busy ? (
         <>
           <p className={styles.heroMain}>
             <span className={styles.display}>{busy.from}</span>
@@ -60,6 +60,15 @@ function PreHero({ day, chip, threshold, deviation }: { day: ForecastDay; chip: 
           <p className={styles.heroLine}>
             {COPY.answers.preLine(busy.to, formatCount(threshold), formatCount(peak.mid), peak.time)}
           </p>
+        </>
+      ) : (
+        // 붐비는 기준을 넘지 않는 날(예: 12/24): 빈 카드 대신 가장 많은 대수를 보여요
+        <>
+          <p className={styles.heroMain}>
+            <span className={styles.display}>{formatCount(peak.mid)}</span>
+            <span className={styles.suffix}>{COPY.answers.preCalmSuffix}</span>
+          </p>
+          <p className={styles.heroLine}>{COPY.answers.preCalmLine(formatCount(threshold), peak.time)}</p>
         </>
       )}
       {deviation && <DeviationNote deviation={deviation} />}
