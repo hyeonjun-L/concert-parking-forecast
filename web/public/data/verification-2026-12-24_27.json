@@ -1,0 +1,280 @@
+{
+ "id": "2026-12-24_27",
+ "version": "v4",
+ "generated_at": "2026-12-18T01:17:18+09:00",
+ "lock": {
+  "fixed_at": "2026-12-18T01:17:09+09:00",
+  "plan": "forecast/sets/2026-12-24_27/plan.md",
+  "files": [
+   {
+    "path": "forecast/sets/2026-12-24_27/forecast_v2.csv",
+    "sha256": "b3ddce668a7aaf9312b3e98b5c062977b99d3c4345e5bc82b8bdc6ea7199c49f"
+   },
+   {
+    "path": "forecast/sets/2026-12-24_27/forecast_v2.json",
+    "sha256": "cb7b4776dde653e6654a2e9e02ce08bd56757c5e0c3bcdd57da8a80b46f6fa15"
+   },
+   {
+    "path": "forecast/sets/2026-12-24_27/forecast_v3.csv",
+    "sha256": "fc2e05cd6b360edd746f2fee3e804de836944fb4784c69c183d419a83199a8c7"
+   },
+   {
+    "path": "forecast/sets/2026-12-24_27/forecast_v3.json",
+    "sha256": "3d455a4575a55be261bf31a97b239acd09014f3e457ec0e5f51ff56f5a8722b3"
+   },
+   {
+    "path": "forecast/sets/2026-12-24_27/forecast_v4.csv",
+    "sha256": "8f86da4f337cc253e30bf5063b5fb136637341a6b71326eec032a54ef6f81011"
+   },
+   {
+    "path": "forecast/sets/2026-12-24_27/forecast_v4.json",
+    "sha256": "cefa2dcb514f74ca021451838d947d6cb1d8113ef10ce1ec9dc769438be397ac"
+   },
+   {
+    "path": "forecast/sets/2026-12-24_27/schedule.json",
+    "sha256": "fb916c598c31bd3da78325326a84dba7128d61529a50851804d8ec800cace0ae"
+   },
+   {
+    "path": "forecast/sets/2026-12-24_27/plan.json",
+    "sha256": "cc3d083f8e2f398481e64151bee45933ff4ec5ea3ddb8a449c07b609bc66c1d1"
+   },
+   {
+    "path": "forecast/sets/2026-12-24_27/plan.md",
+    "sha256": "e8c9c5d9a7633beb38cb03c86a5cce603c5e3a21059bd21cc5e286f48137387c"
+   },
+   {
+    "path": "analysis/verify.py",
+    "sha256": "ab25ca238715dbddda05183603ea0d2ec9c4cc8f116a82624b0c11240cb00b79"
+   },
+   {
+    "path": "analysis/verify_set.py",
+    "sha256": "fd4dac28eab0507d3d6fe95634def8ee96654a73255139bff6191342df98fbe8"
+   }
+  ],
+  "short_hash": "8f86da4f…81011",
+  "repo": "https://github.com/hyeonjun-L/concert-parking-forecast",
+  "versions": [
+   {
+    "version": "v4",
+    "role": "주 예보",
+    "fixed_at": "2026-12-18T01:17:09+09:00",
+    "csv_sha256": "8f86da4f337cc253e30bf5063b5fb136637341a6b71326eec032a54ef6f81011"
+   },
+   {
+    "version": "v3",
+    "role": "참고",
+    "fixed_at": "2026-12-18T01:13:06+09:00",
+    "csv_sha256": "fc2e05cd6b360edd746f2fee3e804de836944fb4784c69c183d419a83199a8c7"
+   },
+   {
+    "version": "v2",
+    "role": "참고",
+    "fixed_at": "2026-12-18T01:13:06+09:00",
+    "csv_sha256": "b3ddce668a7aaf9312b3e98b5c062977b99d3c4345e5bc82b8bdc6ea7199c49f"
+   }
+  ]
+ },
+ "calibration": {
+  "saved": null,
+  "days": [],
+  "linear_b": null
+ },
+ "judge_rule": "실시간 값을 두 방법(A: 새벽 값으로 맞춘 덧셈, B: 공연 없는 날로 맞춘 직선)으로 바꿔, 둘 다 기준 안이면 맞음, 하나만이면 환산에 따라 다름, 둘 다 밖이면 틀림",
+ "verdict_kinds": {
+  "pending": "채점 전",
+  "correct": "맞음",
+  "split": "환산에 따라 다름",
+  "wrong": "틀림",
+  "void": "무효(자료 부족)"
+ },
+ "metrics": [
+  {
+   "key": "exit_start",
+   "group": "① 언제 빠지나",
+   "name": "퇴장 시작 시각",
+   "tolerance": "±20분",
+   "conversion": "영향 없음",
+   "forecast": {
+    "2026-12-24": "22:50",
+    "2026-12-25": "21:20",
+    "2026-12-26": "20:20",
+    "2026-12-27": "19:30"
+   }
+  },
+  {
+   "key": "half",
+   "group": "① 언제 빠지나",
+   "name": "절반 빠지는 시간",
+   "tolerance": "±15분",
+   "conversion": "영향 없음",
+   "forecast": {
+    "2026-12-24": "40분",
+    "2026-12-25": "40분",
+    "2026-12-26": "30분",
+    "2026-12-27": "30분"
+   }
+  },
+  {
+   "key": "event_level",
+   "group": "② 공연이 얼마나 채우나",
+   "name": "금: 금−목 공연분 / 토·일: 공연 차량 수",
+   "tolerance": "±25%",
+   "conversion": "금: 보정값이 빠짐, 토·일: 바탕 곡선 영향",
+   "forecast": {
+    "2026-12-24": 798,
+    "2026-12-25": 789,
+    "2026-12-26": 1066,
+    "2026-12-27": 759
+   }
+  },
+  {
+   "key": "vs_institution",
+   "group": "③ 기관 예보보다 나은가",
+   "name": "기관 예보 시간대 평균 절대 오차",
+   "tolerance": "A·B 둘 다에서 우리 오차가 작으면 나음",
+   "conversion": "같은 단위로 맞춤",
+   "forecast": {
+    "2026-12-24": "해당 없음",
+    "2026-12-25": "17:00~21:00",
+    "2026-12-26": "16:00~20:00",
+    "2026-12-27": "15:00~19:00"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "key": "show_avg",
+   "name": "공연 중 평균 (80% 범위)",
+   "tolerance": "실제 값이 범위 안",
+   "forecast": {
+    "2026-12-24": {
+     "mid": 1405,
+     "lo": 899,
+     "hi": 1911
+    },
+    "2026-12-25": {
+     "mid": 1541,
+     "lo": 1030,
+     "hi": 2052
+    },
+    "2026-12-26": {
+     "mid": 1868,
+     "lo": 1338,
+     "hi": 2399
+    },
+    "2026-12-27": {
+     "mid": 1655,
+     "lo": 1121,
+     "hi": 2188
+    }
+   }
+  },
+  {
+   "key": "rise",
+   "name": "차는 시각",
+   "tolerance": "±40분",
+   "forecast": {
+    "2026-12-24": "13:30",
+    "2026-12-25": "14:20",
+    "2026-12-26": "14:20",
+    "2026-12-27": "13:50"
+   }
+  },
+  {
+   "key": "fri_event_cars",
+   "name": "금요일 공연 차량 수",
+   "tolerance": "±25%",
+   "forecast": {}
+  }
+ ],
+ "scoring_date": "2026-12-28",
+ "note": "actual과 verdicts는 끝난 날부터 채워요(analysis/export_actual.py --set forecast/sets/2026-12-24_27). 공식 기록은 analysis/verify_set.py --save예요. 판정이 없는 칸은 null",
+ "verdicts": {
+  "exit_start": {
+   "2026-12-24": "pending",
+   "2026-12-25": "pending",
+   "2026-12-26": "pending",
+   "2026-12-27": "pending"
+  },
+  "half": {
+   "2026-12-24": "pending",
+   "2026-12-25": "pending",
+   "2026-12-26": "pending",
+   "2026-12-27": "pending"
+  },
+  "event_level": {
+   "2026-12-24": "pending",
+   "2026-12-25": "pending",
+   "2026-12-26": "pending",
+   "2026-12-27": "pending"
+  },
+  "vs_institution": {
+   "2026-12-24": null,
+   "2026-12-25": "pending",
+   "2026-12-26": "pending",
+   "2026-12-27": "pending"
+  },
+  "show_avg": {
+   "2026-12-24": "pending",
+   "2026-12-25": "pending",
+   "2026-12-26": "pending",
+   "2026-12-27": "pending"
+  },
+  "rise": {
+   "2026-12-24": "pending",
+   "2026-12-25": "pending",
+   "2026-12-26": "pending",
+   "2026-12-27": "pending"
+  },
+  "fri_event_cars": {
+   "2026-12-24": null,
+   "2026-12-25": null,
+   "2026-12-26": null,
+   "2026-12-27": null
+  }
+ },
+ "actual": {
+  "exit_start": {
+   "2026-12-24": null,
+   "2026-12-25": null,
+   "2026-12-26": null,
+   "2026-12-27": null
+  },
+  "half": {
+   "2026-12-24": null,
+   "2026-12-25": null,
+   "2026-12-26": null,
+   "2026-12-27": null
+  },
+  "event_level": {
+   "2026-12-24": null,
+   "2026-12-25": null,
+   "2026-12-26": null,
+   "2026-12-27": null
+  },
+  "vs_institution": {
+   "2026-12-24": null,
+   "2026-12-25": null,
+   "2026-12-26": null,
+   "2026-12-27": null
+  },
+  "show_avg": {
+   "2026-12-24": null,
+   "2026-12-25": null,
+   "2026-12-26": null,
+   "2026-12-27": null
+  },
+  "rise": {
+   "2026-12-24": null,
+   "2026-12-25": null,
+   "2026-12-26": null,
+   "2026-12-27": null
+  },
+  "fri_event_cars": {
+   "2026-12-24": null,
+   "2026-12-25": null,
+   "2026-12-26": null,
+   "2026-12-27": null
+  }
+ }
+}

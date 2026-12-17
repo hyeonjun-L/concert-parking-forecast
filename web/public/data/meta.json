@@ -1,7 +1,7 @@
 {
  "service": "공연일 주차 예보",
  "description": "올림픽공원 공연 날, 주차장이 언제 차고 언제 빠지는지 알려 드려요",
- "generated_at": "2026-12-16T05:21:05+09:00",
+ "generated_at": "2026-12-18T01:17:18+09:00",
  "forecasts": [
   {
    "id": "2026-11-27_29",
@@ -144,6 +144,56 @@
     "scoring_a": 1007.1,
     "step_shift": -601
    }
+  },
+  {
+   "id": "2026-12-24_27",
+   "label": "2026-12-24(목)~27(일)",
+   "dates": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "first_show": "2026-12-24T19:30:00+09:00",
+   "version": "v4",
+   "versions": [
+    "v4",
+    "v3",
+    "v2"
+   ],
+   "fixed_at": "2026-12-18T01:17:09+09:00",
+   "short_hash": "8f86da4f…81011",
+   "forecast": "forecast-2026-12-24_27.json",
+   "verification": "verification-2026-12-24_27.json",
+   "actual": null,
+   "status": "upcoming",
+   "graded_days": [],
+   "conversion_b": null
+  },
+  {
+   "id": "2026-12-31_01-03",
+   "label": "2026-12-31(목)~2027-01-03(일)",
+   "dates": [
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-03"
+   ],
+   "first_show": "2026-12-31T19:30:00+09:00",
+   "version": "v4",
+   "versions": [
+    "v4",
+    "v3",
+    "v2"
+   ],
+   "fixed_at": "2026-12-18T01:17:09+09:00",
+   "short_hash": "224ea941…e6426",
+   "forecast": "forecast-2026-12-31_01-03.json",
+   "verification": "verification-2026-12-31_01-03.json",
+   "actual": null,
+   "status": "upcoming",
+   "graded_days": [],
+   "conversion_b": null
   }
  ],
  "default_set": "2026-12-18_20",
@@ -277,7 +327,7 @@
    "scoring_a": 939.7,
    "step_shift": -601
   },
-  "explain": "기관 누리집의 실시간 주차대수와 입출차 기록은 세는 기준이 달라 약 400대 차이가 나요. 그날 새벽(03~05시) 값으로 맞춰 예보와 같은 기준으로 바꿔 보여 드려요.",
+  "explain": "기관 누리집의 실시간 주차대수와 입출차 기록은 세는 기준이 달라 약 300대 차이가 나요. 그날 새벽(03~05시) 값으로 맞춰 예보와 같은 기준으로 바꿔 보여 드려요.",
   "deviation": {
    "rule": "고른 날이 오늘이고 /api/now가 ok이며 공연 전·퇴장 중일 때만 봐요. 지금 시각을 10분 단위로 내린 칸의 예보 80% 범위(lo~hi)와 비교해, 환산 A(value)와 환산 B(conversion_b로 raw를 바꾼 값)가 둘 다 범위 아래면 below, 둘 다 위면 above예요. 하나만 벗어나면 안내하지 않아요. 예보는 바꾸지 않아요.",
    "copy": {
